@@ -349,6 +349,190 @@
   </div>
 
 
+
+  <script>
+  /* VELNORA intro controller: starts as soon as this intro markup is parsed (not after the whole page finishes loading). Timing unchanged. */
+  (function () {
+// --- VELNORA Luxury Opening Animation Controller (Enriched) ---
+      const introEl = document.getElementById('velnora-intro');
+      const introGrid = document.getElementById('intro-pixel-grid');
+      const introPctEl = document.getElementById('intro-pct');
+      let introTimers = [];
+      let introRafId = null;
+
+      function buildIntroMatrix() {
+        if (!introGrid || introGrid.children.length > 0) return;
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < 256; i++) {
+          const d = document.createElement('div');
+          d.className = 'intro-dot';
+          frag.appendChild(d);
+        }
+        introGrid.appendChild(frag);
+      }
+
+      // Stylized "V" emblem + delicate frame corners + sparkles on 16x16 matrix
+      const INTRO_V_PIXELS = [
+        [2,2],[2,3],[3,2],[3,3],[4,3],[4,4],[5,3],[5,4],[6,4],[6,5],[7,4],[7,5],
+        [8,5],[8,6],[9,5],[9,6],[10,6],[10,7],[11,6],[11,7],[12,7],[12,8],[13,7],[13,8],
+        [2,12],[2,13],[3,12],[3,13],[4,11],[4,12],[5,11],[5,12],[6,10],[6,11],[7,10],[7,11],
+        [8,9],[8,10],[9,9],[9,10],[10,8],[10,9],[11,8],[11,9]
+      ];
+      const INTRO_CORNER_FRAME = [
+        [0,0],[0,1],[1,0], [0,14],[0,15],[1,15],
+        [14,0],[15,0],[15,1], [14,15],[15,14],[15,15]
+      ];
+      const INTRO_SPARKLES = [[1,7],[1,8],[14,2],[14,13],[7,1],[7,14]];
+
+      function clearIntroTimers() {
+        introTimers.forEach(id => clearTimeout(id));
+        introTimers = [];
+        if (introRafId !== null) {
+          cancelAnimationFrame(introRafId);
+          introRafId = null;
+        }
+      }
+
+      function dismissIntro() {
+        clearIntroTimers();
+        if (!introEl || introEl.classList.contains('intro-hidden')) return;
+        introEl.classList.add('intro-exit');
+        document.body.style.overflow = '';
+        introTimers.push(setTimeout(() => {
+          introEl.classList.add('intro-hidden');
+        }, 900));
+      }
+
+      function playIntroAnimation() {
+        if (!introEl || !introGrid) return;
+        clearIntroTimers();
+        buildIntroMatrix();
+        const dots = introGrid.children;
+        for (let i = 0; i < dots.length; i++) {
+          dots[i].className = 'intro-dot';
+        }
+        introGrid.classList.remove('intro-matrix-glow');
+        introEl.classList.remove('intro-hidden', 'intro-exit');
+
+        // Restart CSS animations cleanly
+        ['intro-wordmark', 'intro-line', 'intro-sub', 'intro-p1', 'intro-p2', 'intro-p3', 'intro-bar'].forEach(id => {
+          const node = document.getElementById(id);
+          if (node) {
+            node.style.animation = 'none';
+            void node.offsetWidth;
+            node.style.animation = '';
+          }
+        });
+        document.body.style.overflow = 'hidden';
+
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) {
+          INTRO_V_PIXELS.forEach(([r, c]) => {
+            const idx = r * 16 + c;
+            if (dots[idx]) dots[idx].classList.add('lit');
+          });
+          if (introPctEl) introPctEl.textContent = '100%';
+          introTimers.push(setTimeout(dismissIntro, 650));
+          return;
+        }
+
+        // Live percentage counter synced with 3.65s progress bar
+        const totalDuration = 3650;
+        const startTs = performance.now();
+        function tickPct(now) {
+          const ratio = Math.min(1, (now - startTs) / totalDuration);
+          const eased = 1 - Math.pow(1 - ratio, 2.2);
+          const pct = Math.round(eased * 100);
+          if (introPctEl) introPctEl.textContent = String(pct).padStart(2, '0') + '%';
+          if (ratio < 1) {
+            introRafId = requestAnimationFrame(tickPct);
+          } else {
+            introRafId = null;
+          }
+        }
+        introRafId = requestAnimationFrame(tickPct);
+
+        // Stage 1 (0ms - 560ms): Horizontal scanline boot sweep across all 16 rows
+        for (let row = 0; row < 16; row++) {
+          introTimers.push(setTimeout(() => {
+            for (let col = 0; col < 16; col++) {
+              const d = dots[row * 16 + col];
+              if (d && !d.classList.contains('lit')) d.classList.add('lit-scan');
+            }
+          }, 40 + row * 28));
+          introTimers.push(setTimeout(() => {
+            for (let col = 0; col < 16; col++) {
+              const d = dots[row * 16 + col];
+              if (d) d.classList.remove('lit-scan');
+            }
+          }, 190 + row * 28));
+        }
+
+        // Stage 2 (520ms - 1480ms): Corner brackets + staggered diagonal wave lighting up VELNORA "V"
+        INTRO_CORNER_FRAME.forEach(([r, c], i) => {
+          introTimers.push(setTimeout(() => {
+            const idx = r * 16 + c;
+            if (dots[idx]) dots[idx].classList.add('lit-frame');
+          }, 500 + i * 24));
+        });
+
+        INTRO_V_PIXELS.forEach(([r, c], i) => {
+          introTimers.push(setTimeout(() => {
+            const idx = r * 16 + c;
+            if (dots[idx]) dots[idx].classList.add('lit');
+          }, 600 + r * 54 + (i % 3) * 22));
+        });
+
+        // Stage 3 (1600ms - 2550ms): Specular golden shimmer sweep across the lit "V" + corner sparkles
+        INTRO_V_PIXELS.forEach(([r, c]) => {
+          const diagDelay = 1620 + (r + c) * 32;
+          introTimers.push(setTimeout(() => {
+            const idx = r * 16 + c;
+            if (dots[idx]) dots[idx].classList.add('lit-bright');
+          }, diagDelay));
+          introTimers.push(setTimeout(() => {
+            const idx = r * 16 + c;
+            if (dots[idx]) dots[idx].classList.remove('lit-bright');
+          }, diagDelay + 260));
+        });
+
+        INTRO_SPARKLES.forEach(([r, c], i) => {
+          introTimers.push(setTimeout(() => {
+            const idx = r * 16 + c;
+            if (dots[idx]) dots[idx].classList.add('lit-bright');
+          }, 1850 + i * 85));
+        });
+
+        // Gentle aura glow peak while pillars settle
+        introTimers.push(setTimeout(() => {
+          introGrid.classList.add('intro-matrix-glow');
+        }, 2150));
+
+        // Stage 4 (3800ms): Silky upward curtain exit
+        introTimers.push(setTimeout(dismissIntro, 3800));
+      }
+
+      const skipBtn = document.getElementById('intro-skip-btn');
+      if (skipBtn) skipBtn.addEventListener('click', dismissIntro);
+      const replayBtn = document.getElementById('replay-intro-btn');
+      if (replayBtn) replayBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        playIntroAnimation();
+      });
+
+      playIntroAnimation();
+
+    // The replay button is below in the document; bind it once the DOM is ready.
+    document.addEventListener('DOMContentLoaded', function () {
+      var rb = document.getElementById('replay-intro-btn');
+      if (rb) rb.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        playIntroAnimation();
+      });
+    });
+  })();
+  </script>
+
   <!-- Top Announcement Bar -->
   <div class="bg-forest-950 text-ivory-100 text-xs tracking-wide border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
@@ -6925,175 +7109,6 @@
         document.body.removeChild(ta);
         showToast('Enquiry brief copied!');
       }
-
-      // --- VELNORA Luxury Opening Animation Controller (Enriched) ---
-      const introEl = document.getElementById('velnora-intro');
-      const introGrid = document.getElementById('intro-pixel-grid');
-      const introPctEl = document.getElementById('intro-pct');
-      let introTimers = [];
-      let introRafId = null;
-
-      function buildIntroMatrix() {
-        if (!introGrid || introGrid.children.length > 0) return;
-        const frag = document.createDocumentFragment();
-        for (let i = 0; i < 256; i++) {
-          const d = document.createElement('div');
-          d.className = 'intro-dot';
-          frag.appendChild(d);
-        }
-        introGrid.appendChild(frag);
-      }
-
-      // Stylized "V" emblem + delicate frame corners + sparkles on 16x16 matrix
-      const INTRO_V_PIXELS = [
-        [2,2],[2,3],[3,2],[3,3],[4,3],[4,4],[5,3],[5,4],[6,4],[6,5],[7,4],[7,5],
-        [8,5],[8,6],[9,5],[9,6],[10,6],[10,7],[11,6],[11,7],[12,7],[12,8],[13,7],[13,8],
-        [2,12],[2,13],[3,12],[3,13],[4,11],[4,12],[5,11],[5,12],[6,10],[6,11],[7,10],[7,11],
-        [8,9],[8,10],[9,9],[9,10],[10,8],[10,9],[11,8],[11,9]
-      ];
-      const INTRO_CORNER_FRAME = [
-        [0,0],[0,1],[1,0], [0,14],[0,15],[1,15],
-        [14,0],[15,0],[15,1], [14,15],[15,14],[15,15]
-      ];
-      const INTRO_SPARKLES = [[1,7],[1,8],[14,2],[14,13],[7,1],[7,14]];
-
-      function clearIntroTimers() {
-        introTimers.forEach(id => clearTimeout(id));
-        introTimers = [];
-        if (introRafId !== null) {
-          cancelAnimationFrame(introRafId);
-          introRafId = null;
-        }
-      }
-
-      function dismissIntro() {
-        clearIntroTimers();
-        if (!introEl || introEl.classList.contains('intro-hidden')) return;
-        introEl.classList.add('intro-exit');
-        document.body.style.overflow = '';
-        introTimers.push(setTimeout(() => {
-          introEl.classList.add('intro-hidden');
-        }, 900));
-      }
-
-      function playIntroAnimation() {
-        if (!introEl || !introGrid) return;
-        clearIntroTimers();
-        buildIntroMatrix();
-        const dots = introGrid.children;
-        for (let i = 0; i < dots.length; i++) {
-          dots[i].className = 'intro-dot';
-        }
-        introGrid.classList.remove('intro-matrix-glow');
-        introEl.classList.remove('intro-hidden', 'intro-exit');
-
-        // Restart CSS animations cleanly
-        ['intro-wordmark', 'intro-line', 'intro-sub', 'intro-p1', 'intro-p2', 'intro-p3', 'intro-bar'].forEach(id => {
-          const node = document.getElementById(id);
-          if (node) {
-            node.style.animation = 'none';
-            void node.offsetWidth;
-            node.style.animation = '';
-          }
-        });
-        document.body.style.overflow = 'hidden';
-
-        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduced) {
-          INTRO_V_PIXELS.forEach(([r, c]) => {
-            const idx = r * 16 + c;
-            if (dots[idx]) dots[idx].classList.add('lit');
-          });
-          if (introPctEl) introPctEl.textContent = '100%';
-          introTimers.push(setTimeout(dismissIntro, 650));
-          return;
-        }
-
-        // Live percentage counter synced with 3.65s progress bar
-        const totalDuration = 3650;
-        const startTs = performance.now();
-        function tickPct(now) {
-          const ratio = Math.min(1, (now - startTs) / totalDuration);
-          const eased = 1 - Math.pow(1 - ratio, 2.2);
-          const pct = Math.round(eased * 100);
-          if (introPctEl) introPctEl.textContent = String(pct).padStart(2, '0') + '%';
-          if (ratio < 1) {
-            introRafId = requestAnimationFrame(tickPct);
-          } else {
-            introRafId = null;
-          }
-        }
-        introRafId = requestAnimationFrame(tickPct);
-
-        // Stage 1 (0ms - 560ms): Horizontal scanline boot sweep across all 16 rows
-        for (let row = 0; row < 16; row++) {
-          introTimers.push(setTimeout(() => {
-            for (let col = 0; col < 16; col++) {
-              const d = dots[row * 16 + col];
-              if (d && !d.classList.contains('lit')) d.classList.add('lit-scan');
-            }
-          }, 40 + row * 28));
-          introTimers.push(setTimeout(() => {
-            for (let col = 0; col < 16; col++) {
-              const d = dots[row * 16 + col];
-              if (d) d.classList.remove('lit-scan');
-            }
-          }, 190 + row * 28));
-        }
-
-        // Stage 2 (520ms - 1480ms): Corner brackets + staggered diagonal wave lighting up VELNORA "V"
-        INTRO_CORNER_FRAME.forEach(([r, c], i) => {
-          introTimers.push(setTimeout(() => {
-            const idx = r * 16 + c;
-            if (dots[idx]) dots[idx].classList.add('lit-frame');
-          }, 500 + i * 24));
-        });
-
-        INTRO_V_PIXELS.forEach(([r, c], i) => {
-          introTimers.push(setTimeout(() => {
-            const idx = r * 16 + c;
-            if (dots[idx]) dots[idx].classList.add('lit');
-          }, 600 + r * 54 + (i % 3) * 22));
-        });
-
-        // Stage 3 (1600ms - 2550ms): Specular golden shimmer sweep across the lit "V" + corner sparkles
-        INTRO_V_PIXELS.forEach(([r, c]) => {
-          const diagDelay = 1620 + (r + c) * 32;
-          introTimers.push(setTimeout(() => {
-            const idx = r * 16 + c;
-            if (dots[idx]) dots[idx].classList.add('lit-bright');
-          }, diagDelay));
-          introTimers.push(setTimeout(() => {
-            const idx = r * 16 + c;
-            if (dots[idx]) dots[idx].classList.remove('lit-bright');
-          }, diagDelay + 260));
-        });
-
-        INTRO_SPARKLES.forEach(([r, c], i) => {
-          introTimers.push(setTimeout(() => {
-            const idx = r * 16 + c;
-            if (dots[idx]) dots[idx].classList.add('lit-bright');
-          }, 1850 + i * 85));
-        });
-
-        // Gentle aura glow peak while pillars settle
-        introTimers.push(setTimeout(() => {
-          introGrid.classList.add('intro-matrix-glow');
-        }, 2150));
-
-        // Stage 4 (3800ms): Silky upward curtain exit
-        introTimers.push(setTimeout(dismissIntro, 3800));
-      }
-
-      const skipBtn = document.getElementById('intro-skip-btn');
-      if (skipBtn) skipBtn.addEventListener('click', dismissIntro);
-      const replayBtn = document.getElementById('replay-intro-btn');
-      if (replayBtn) replayBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'instant' });
-        playIntroAnimation();
-      });
-
-      playIntroAnimation();
 
       // Initialize UI
       initPixelCanvas();
