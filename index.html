@@ -2,12 +2,6 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-<!-- This site is hosted on Netlify. Anyone can build and deploy a site
-     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=862c6610-2de9-41e4-ab7b-89eae584b57f
-     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
-<!-- This site is hosted on Netlify. Anyone can build and deploy a site
-     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=862c6610-2de9-41e4-ab7b-89eae584b57f
-     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VELNORA | Smart LED Pixel Accessories &amp; Wholesale Phone Cases</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -25,20 +19,21 @@
           },
           colors: {
             forest: {
-              950: '#0A1614',
-              900: '#10231F',
-              800: '#142A26',
-              700: '#1D3B35'
+              950: '#1B2434',
+              900: '#253145',
+              800: '#34435A',
+              700: '#52627A'
             },
             ivory: {
-              50: '#FAF9F6',
-              100: '#F3F1EC',
-              200: '#E7E3DA'
+              50: '#FBFAF8',
+              100: '#F3F4F7',
+              200: '#E5E7EE'
             },
             gold: {
-              400: '#D4B36A',
-              500: '#C5A059',
-              600: '#A8843E'
+              400: '#DFC17B',
+              500: '#C6A152',
+              600: '#9B782E',
+              700: '#7A5C1F'
             }
           }
         }
@@ -47,7 +42,7 @@
   </script>
   <style>
     html { scroll-behavior: smooth; }
-    body { background-color: #FAF9F6; color: #142A26; overflow-x: hidden; }
+    body { background-color: #FAF9F6; color: #34435A; overflow-x: hidden; }
     .font-editorial { font-family: 'Playfair Display', Georgia, serif; }
     .pixel-cell {
       aspect-ratio: 1 / 1;
@@ -63,8 +58,8 @@
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: radial-gradient(circle at 50% 42%, rgba(29, 59, 53, 0.62) 0%, #0D1E1B 48%, #07100E 100%);
-      background-color: #07100E;
+      background: radial-gradient(circle at 50% 42%, rgba(37, 49, 69, 0.62) 0%, #1B2434 48%, #151D2B 100%);
+      background-color: #151D2B;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -165,7 +160,7 @@
       height: 132px;
       padding: 10px;
       border-radius: 22px;
-      background: linear-gradient(145deg, rgba(20, 42, 38, 0.96), rgba(10, 22, 20, 0.98));
+      background: linear-gradient(145deg, rgba(35, 48, 70, 0.96), rgba(24, 34, 51, 0.98));
       border: 1px solid rgba(197, 160, 89, 0.42);
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.62), 0 0 46px rgba(197, 160, 89, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       overflow: hidden;
@@ -285,19 +280,296 @@
         transform: none;
       }
     }
+
+    /* ==========================================================================
+       VELNORA × Apple HIG Editorial Design System Upgrade
+       - WCAG AA >= 4.5:1 Contrast | >= 12px Floor | 44x44pt Touch Targets
+       - Liquid Glass Chrome | Optical Typography | Tactile Spring Physics
+       ========================================================================== */
+    :root {
+      --hig-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --hig-ease-tactile: cubic-bezier(0.25, 1, 0.5, 1);
+      --hig-glass-bg: rgba(250, 249, 246, 0.78);
+      --hig-glass-bg-scrolled: rgba(250, 249, 246, 0.90);
+      --hig-hairline: rgba(35, 48, 70, 0.09);
+    }
+
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* Optical Typography & Tabular Numerals */
+    h1, h2, h3 {
+      letter-spacing: -0.022em;
+      text-wrap: balance;
+    }
+    p {
+      text-wrap: pretty;
+    }
+    .tabular-nums,
+    #intro-pct,
+    #shortlist-badge,
+    .hero-kpi-num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Accessible Skip Link */
+    .hig-skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 10000;
+      padding: 12px 18px;
+      border-radius: 9999px;
+      background: #253145;
+      color: #FAF9F6;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1.5px solid #D4B36A;
+      transition: top 0.2s var(--hig-ease-spring);
+    }
+    .hig-skip-link:focus {
+      top: 16px;
+      outline: none;
+    }
+
+    /* Global Apple-Grade Keyboard Focus Ring */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2.5px solid #C5A059;
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    /* Apple Liquid Glass Sticky Header */
+    header.velnora-glass-header {
+      background-color: var(--hig-glass-bg) !important;
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--hig-hairline) !important;
+      transition: background-color 0.28s var(--hig-ease-tactile), box-shadow 0.28s var(--hig-ease-tactile);
+    }
+    header.velnora-glass-header.is-scrolled {
+      background-color: var(--hig-glass-bg-scrolled) !important;
+      box-shadow: 0 8px 28px rgba(24, 34, 51, 0.07);
+    }
+
+    /* Tactile Spring Press Feedback (Apple HIG Respond-on-Press) */
+    button:not(:disabled),
+    a.rounded-full,
+    a.hig-hero-card {
+      transition: transform 0.22s var(--hig-ease-spring), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.25s var(--hig-ease-spring), color 0.2s ease;
+    }
+    button:not(:disabled):active,
+    a.rounded-full:active,
+    a.hig-hero-card:active {
+      transform: scale(0.975);
+    }
+
+    /* Unified Editorial Hero Gallery Cards (Calm, High-Signal, Zero Ring Clutter) */
+    a.hig-hero-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    }
+    a.hig-hero-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(212, 179, 106, 0.65);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.34);
+    }
+
+    /* Apple HIG 44x44pt Minimum Touch Targets */
+    .hig-touch-target {
+      min-height: 44px;
+      min-width: 44px;
+    }
+    @media (pointer: coarse) {
+      button,
+      nav a,
+      .mobile-nav-link,
+      .flagship-dd-link,
+      [role="button"] {
+        min-height: 44px;
+        min-width: 44px;
+      }
+      .lang-btn {
+        min-height: 38px;
+        min-width: 38px;
+        padding-left: 0.65rem;
+        padding-right: 0.65rem;
+      }
+    }
+
+    /* Comprehensive Reduced-Motion Compliance */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
+
+  <style id="velnora-apple-bright-luxury">
+    :root {
+      --vl-ivory: #FAF9F6;
+      --vl-surface: #FFFFFF;
+      --vl-pearl: #F3F1EB;
+      --vl-forest: #1B2434;
+      --vl-ink-muted: #4A5568;
+      --vl-gold: #B68F40;
+      --vl-border: rgba(27, 36, 52, 0.09);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--vl-ivory) !important;
+      color: var(--vl-forest) !important;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    /* Apple Liquid Glass Bright Frosted Header */
+    #velnora-header {
+      background: rgba(250, 249, 246, 0.84) !important;
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(27, 36, 52, 0.08) !important;
+    }
+    /* Bright Apple-Gallery Hero Poster Card */
+    .vl-hero-poster-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(27, 36, 52, 0.09);
+      box-shadow: 0 10px 30px -12px rgba(27, 36, 52, 0.10), 0 1px 3px rgba(27, 36, 52, 0.04);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.25s ease;
+    }
+    .vl-hero-poster-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(182, 143, 64, 0.55);
+      box-shadow: 0 22px 44px -16px rgba(27, 36, 52, 0.16), 0 4px 12px rgba(182, 143, 64, 0.12);
+    }
+    /* Crisp Keyboard Focus Ring (Apple HIG) */
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid #B68F40 !important;
+      outline-offset: 2px !important;
+    }
+    /* Touch Target Comfort on Mobile */
+    @media (pointer: coarse) {
+      nav a, nav button, .vl-hero-poster-card { min-height: 44px; }
+    }
+
+    /* === VELNORA Bright Pearl-Ivory & Champagne Gold Opening Animation === */
+    #velnora-intro {
+      background: radial-gradient(circle at 50% 38%, #FFFFFF 0%, #FAF8F3 52%, #EFECE3 100%) !important;
+      background-color: #FAF8F3 !important;
+      color: #1B2434 !important;
+      transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.65s ease !important;
+    }
+    #velnora-intro .intro-corner {
+      border-color: rgba(182, 143, 64, 0.55) !important;
+      width: 28px !important;
+      height: 28px !important;
+    }
+    #velnora-intro .intro-halo {
+      width: 260px !important;
+      height: 260px !important;
+      background: radial-gradient(circle, rgba(197, 160, 89, 0.28) 0%, rgba(197, 160, 89, 0.08) 48%, transparent 72%) !important;
+    }
+    #velnora-intro .intro-orbit-ring {
+      width: 184px !important;
+      height: 184px !important;
+      border-color: rgba(182, 143, 64, 0.34) !important;
+    }
+    #velnora-intro .intro-orbit-ring::before {
+      background: #B68F40 !important;
+      box-shadow: 0 0 12px rgba(182, 143, 64, 0.7) !important;
+    }
+    #velnora-intro .intro-orbit-ring-outer {
+      width: 218px !important;
+      height: 218px !important;
+      border-color: rgba(27, 36, 52, 0.12) !important;
+    }
+    #velnora-intro .intro-mote {
+      background: radial-gradient(circle, rgba(182, 143, 64, 0.85) 0%, rgba(182, 143, 64, 0.15) 70%, transparent 100%) !important;
+    }
+    /* Sculpted Pearl-White Aluminum Bezel with Recessed Forest-Green Sapphire Pixel Matrix */
+    #velnora-intro .intro-bezel {
+      position: relative;
+      z-index: 2;
+      padding: 8px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #FFFFFF 0%, #EDE9DF 100%);
+      border: 1px solid rgba(182, 143, 64, 0.35);
+      box-shadow: 0 24px 60px -16px rgba(27, 36, 52, 0.18), 0 4px 16px rgba(182, 143, 64, 0.14), inset 0 1px 0 #FFFFFF;
+    }
+    #velnora-intro .intro-matrix {
+      width: 132px !important;
+      height: 132px !important;
+      border-radius: 20px !important;
+      background: linear-gradient(145deg, #233046 0%, #182233 100%) !important;
+      border: 1px solid rgba(197, 160, 89, 0.45) !important;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45) !important;
+    }
+    #velnora-intro .intro-matrix.intro-matrix-glow {
+      box-shadow: 0 0 36px rgba(197, 160, 89, 0.32), inset 0 2px 10px rgba(0, 0, 0, 0.35) !important;
+      border-color: rgba(212, 179, 106, 0.85) !important;
+    }
+    #velnora-intro #intro-wordmark {
+      color: #1B2434 !important;
+      letter-spacing: 0.36em;
+    }
+    #velnora-intro #intro-sub {
+      color: #9A7730 !important;
+    }
+    #velnora-intro .intro-pill-bright {
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(27, 36, 52, 0.10);
+      color: #253145;
+      box-shadow: 0 4px 14px -4px rgba(27, 36, 52, 0.08);
+      backdrop-filter: blur(8px);
+    }
+    #velnora-intro .intro-pillar-4 {
+      opacity: 0;
+      animation: introSubRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.55s both;
+    }
+    #velnora-intro #intro-pct {
+      color: #9A7730 !important;
+      font-weight: 600;
+    }
+    #velnora-intro #intro-skip-btn {
+      background: rgba(255, 255, 255, 0.88) !important;
+      border: 1px solid rgba(27, 36, 52, 0.16) !important;
+      color: #1B2434 !important;
+      box-shadow: 0 6px 18px -6px rgba(27, 36, 52, 0.14);
+    }
+    #velnora-intro #intro-skip-btn:hover {
+      background: #1B2434 !important;
+      color: #FAF9F6 !important;
+      border-color: #1B2434 !important;
+    }
+
+  </style>
+
 </head>
 <body class="font-sans antialiased selection:bg-gold-500/20 selection:text-forest-900">
+  <a href="#top" class="hig-skip-link">Skip to main content</a>
 
-  <!-- VELNORA Luxury Opening Animation Overlay -->
+  <!-- VELNORA Bright Apple-Atelier Opening Animation Overlay -->
   <div id="velnora-intro" role="dialog" aria-label="VELNORA Brand Intro">
-    <!-- Architectural Corner Hairlines -->
+    <!-- Architectural Champagne-Gold Corner Hairlines -->
     <div class="intro-corner intro-corner-tl" aria-hidden="true"></div>
     <div class="intro-corner intro-corner-tr" aria-hidden="true"></div>
     <div class="intro-corner intro-corner-bl" aria-hidden="true"></div>
     <div class="intro-corner intro-corner-br" aria-hidden="true"></div>
 
-    <!-- Floating Ambient Gold Motes -->
+    <!-- Subtle Floating Warm Gold Motes -->
     <span class="intro-mote w-1.5 h-1.5 top-[22%] left-[24%]" style="animation-delay:0s" aria-hidden="true"></span>
     <span class="intro-mote w-1 h-1 top-[30%] right-[26%]" style="animation-delay:0.8s" aria-hidden="true"></span>
     <span class="intro-mote w-1.5 h-1.5 bottom-[28%] left-[30%]" style="animation-delay:1.4s" aria-hidden="true"></span>
@@ -305,47 +577,50 @@
     <span class="intro-mote w-1 h-1 top-[55%] left-[18%]" style="animation-delay:1.9s" aria-hidden="true"></span>
     <span class="intro-mote w-1.5 h-1.5 top-[48%] right-[19%]" style="animation-delay:1.1s" aria-hidden="true"></span>
 
-    <div class="relative z-10 flex flex-col items-center text-center px-6">
-      <!-- 16x16 Animated LED Pixel Emblem + Orbital Halo -->
+    <div class="relative z-10 flex flex-col items-center text-center px-6 max-w-2xl">
+      <!-- Sculpted Pearl-White Bezel + 16x16 Glowing Pixel Medallion -->
       <div class="intro-stage-wrap">
         <div class="intro-halo" aria-hidden="true"></div>
         <div class="intro-orbit-ring-outer" aria-hidden="true"></div>
         <div class="intro-orbit-ring" aria-hidden="true"></div>
-        <div id="intro-pixel-grid" class="intro-matrix" aria-hidden="true"></div>
+        <div class="intro-bezel">
+          <div id="intro-pixel-grid" class="intro-matrix" aria-hidden="true"></div>
+        </div>
       </div>
 
       <!-- Brand Wordmark -->
       <div class="overflow-hidden">
-        <p id="intro-wordmark" class="intro-wordmark-anim text-3xl sm:text-5xl font-semibold text-ivory-50 uppercase pl-[0.36em]">VELNORA</p>
+        <p id="intro-wordmark" class="intro-wordmark-anim text-3xl sm:text-5xl font-semibold uppercase pl-[0.36em]">VELNORA</p>
       </div>
 
       <!-- Gold Hairline Rule with Center Diamond -->
       <div id="intro-line" class="intro-line-anim flex items-center justify-center gap-2.5 my-4">
-        <span class="w-14 sm:w-20 h-px bg-gradient-to-r from-transparent to-gold-400"></span>
-        <span class="w-1.5 h-1.5 rotate-45 bg-gold-400 shadow-[0_0_8px_rgba(212,179,106,0.9)]"></span>
-        <span class="w-14 sm:w-20 h-px bg-gradient-to-l from-transparent to-gold-400"></span>
+        <span class="w-16 sm:w-24 h-px bg-gradient-to-r from-transparent to-gold-500"></span>
+        <span class="w-1.5 h-1.5 rotate-45 bg-gold-500 shadow-[0_0_8px_rgba(182,143,64,0.65)]"></span>
+        <span class="w-16 sm:w-24 h-px bg-gradient-to-l from-transparent to-gold-500"></span>
       </div>
 
       <!-- Subtitle -->
-      <p id="intro-sub" class="intro-sub-anim text-[11px] sm:text-xs tracking-[0.28em] uppercase text-gold-400/95 font-medium" data-i18n="intro_tagline">Smart Screen · B2B Wholesale · 2026</p>
+      <p id="intro-sub" class="intro-sub-anim text-xs tracking-[0.26em] uppercase font-semibold" data-i18n="intro_tagline">AI Smart Cases · Interactive Power · 2026</p>
 
-      <!-- 3-Pillar Series Showcase Strip -->
-      <div class="mt-5 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-[10px] sm:text-[11px] tracking-[0.14em] uppercase text-ivory-200/80">
-        <span id="intro-p1" class="intro-pillar-1 px-3 py-1 rounded-full border border-gold-400/25 bg-white/[0.04]" data-i18n="intro_pillar_1">16×16 LED Pixel</span>
-        <span id="intro-p2" class="intro-pillar-2 px-3 py-1 rounded-full border border-gold-400/25 bg-white/[0.04]" data-i18n="intro_pillar_2">4.0&quot; NFC E-Ink</span>
-        <span id="intro-p3" class="intro-pillar-3 px-3 py-1 rounded-full border border-gold-400/25 bg-white/[0.04]" data-i18n="intro_pillar_3">Smart Touch &amp; Cooling</span>
+      <!-- 4-Flagship Glass Pill Showcase Strip -->
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 text-xs tracking-[0.1em] uppercase font-medium">
+        <span id="intro-p1" class="intro-pillar-1 intro-pill-bright px-3.5 py-1.5 rounded-full">AI Smart Touch Case</span>
+        <span id="intro-p2" class="intro-pillar-2 intro-pill-bright px-3.5 py-1.5 rounded-full">Light-Up Pixel Case</span>
+        <span id="intro-p3" class="intro-pillar-3 intro-pill-bright px-3.5 py-1.5 rounded-full">Pixel DIY Series</span>
+        <span id="intro-p4" class="intro-pillar-4 intro-pill-bright px-3.5 py-1.5 rounded-full">AI Pixel Power Bank</span>
       </div>
     </div>
 
-    <!-- Bottom Progress Counter & Slim Bar -->
-    <div class="absolute bottom-6 left-6 text-[11px] font-mono tracking-[0.2em] text-gold-400/80 select-none">
+    <!-- Bottom Progress Counter & Slim Champagne Bar -->
+    <div class="absolute bottom-6 left-6 text-xs font-mono tracking-[0.2em] select-none">
       <span id="intro-pct">00%</span>
     </div>
-    <div class="absolute bottom-0 left-0 right-0 h-[2px] bg-white/10">
-      <div id="intro-bar" class="intro-bar-anim h-full bg-gradient-to-r from-gold-600 via-gold-400 to-ivory-50"></div>
+    <div class="absolute bottom-0 left-0 right-0 h-[3px] bg-forest-900/10">
+      <div id="intro-bar" class="intro-bar-anim h-full bg-gradient-to-r from-gold-500 via-gold-400 to-forest-900"></div>
     </div>
     <!-- Skip Button -->
-    <button id="intro-skip-btn" type="button" class="absolute bottom-5 right-6 px-4 py-1.5 rounded-full border border-white/20 bg-white/5 hover:bg-white/15 text-ivory-200 text-xs tracking-wider uppercase transition-colors" data-i18n="intro_skip">Skip</button>
+    <button id="intro-skip-btn" type="button" class="hig-touch-target absolute bottom-5 right-6 px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-colors" data-i18n="intro_skip">Skip</button>
   </div>
 
 
@@ -415,7 +690,7 @@
         introEl.classList.remove('intro-hidden', 'intro-exit');
 
         // Restart CSS animations cleanly
-        ['intro-wordmark', 'intro-line', 'intro-sub', 'intro-p1', 'intro-p2', 'intro-p3', 'intro-bar'].forEach(id => {
+        ['intro-wordmark', 'intro-line', 'intro-sub', 'intro-p1', 'intro-p2', 'intro-p3', 'intro-p4', 'intro-bar'].forEach(id => {
           const node = document.getElementById(id);
           if (node) {
             node.style.animation = 'none';
@@ -542,7 +817,7 @@
           <i data-lucide="play" class="w-3 h-3"></i>
           <span data-i18n="replay_intro">Replay Intro</span>
         </button>
-        <a href="#contact" class="text-gold-400 hover:text-gold-500 font-medium inline-flex items-center gap-1 transition-colors">
+        <a href="#contact" class="text-gold-400 hover:text-gold-600 font-medium inline-flex items-center gap-1 transition-colors">
           <span data-i18n="top_cta">Wholesale Enquiries Welcome</span>
           <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
         </a>
@@ -551,12 +826,12 @@
   </div>
 
   <!-- Sticky Header -->
-  <header class="sticky top-0 z-40 bg-ivory-50/95 backdrop-blur-md border-b border-ivory-200">
+  <header id="velnora-header" class="velnora-glass-header sticky top-0 z-40 border-b border-ivory-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <!-- Brand -->
       <a href="#top" class="flex items-baseline gap-2 group shrink-0">
         <span class="text-xl font-semibold tracking-[0.22em] text-forest-900">VELNORA</span>
-        <span class="hidden sm:inline-block text-[10px] tracking-[0.18em] uppercase text-forest-700/70 font-medium" data-i18n="brand_sub">B2B Wholesale</span>
+        <span class="hidden sm:inline-block text-xs tracking-[0.18em] uppercase text-forest-700/70 font-medium" data-i18n="brand_sub">B2B Wholesale</span>
       </a>
 
       <!-- Desktop Nav (Clean 5-item bar so Language Switcher is ALWAYS visible) -->
@@ -603,10 +878,10 @@
         </div>
 
         <!-- Enquiry Shortlist Trigger -->
-        <button id="open-drawer-btn" type="button" class="relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-forest-900/15 bg-white hover:border-forest-900/40 text-forest-900 text-xs sm:text-sm font-medium transition-all shrink-0">
+        <button id="open-drawer-btn" type="button" class="relative inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-full border border-forest-900/15 bg-white hover:border-forest-900/40 text-forest-900 text-xs sm:text-sm font-medium transition-all shrink-0">
           <i data-lucide="shopping-bag" class="w-4 h-4"></i>
           <span class="hidden sm:inline" data-i18n="enquiry_list">Enquiry</span>
-          <span id="shortlist-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-forest-900 text-ivory-50 text-[11px] font-semibold">0</span>
+          <span id="shortlist-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-forest-900 text-ivory-50 text-xs font-semibold">0</span>
         </button>
 
         <!-- Direct Contact CTA -->
@@ -616,7 +891,7 @@
         </a>
 
         <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-forest-900 hover:bg-ivory-100 shrink-0" aria-label="Toggle Menu">
+        <button id="mobile-menu-btn" type="button" class="hig-touch-target lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-forest-900 hover:bg-ivory-100 shrink-0" aria-label="Toggle Menu">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
@@ -628,16 +903,16 @@
       <a href="#pixel-case" class="mobile-nav-link block py-2 text-forest-900 hover:text-gold-600" data-i18n="nav_pixel_case">Pixel Cases</a>
       <a href="#cooling-stand" class="mobile-nav-link block py-2 text-forest-900 hover:text-gold-600" data-i18n="nav_cooling_stand">Cooling Stand</a>
       <a href="#power-bank" class="mobile-nav-link block py-2 text-forest-900 hover:text-gold-600" data-i18n="nav_power_bank">Power Bank</a>
-      <a href="#eink-case" class="mobile-nav-link block py-2 text-gold-600 hover:text-gold-500 font-semibold" data-i18n="nav_smart_screen">E-Ink &amp; Touch</a>
-      <a href="#m10-armor" class="mobile-nav-link block py-2 text-gold-600 hover:text-gold-500 font-semibold" data-i18n="nav_m10_armor">M10 Armor</a>
-      <a href="#xperia-lock" class="mobile-nav-link block py-2 text-gold-600 hover:text-gold-500 font-semibold" data-i18n="nav_xperia_lock">Xperia 360°</a>
-      <a href="#rog9-shield" class="mobile-nav-link block py-2 text-gold-600 hover:text-gold-500 font-semibold" data-i18n="nav_rog9_shield">ROG 9 Shield</a>
-      <a href="#armor-triproof" class="mobile-nav-link block py-2 text-gold-600 hover:text-gold-500 font-semibold" data-i18n="nav_tri_armor">Tri-Proof</a>
-      <a href="#mag-lens-stand" class="mobile-nav-link block py-2 text-gold-600 hover:text-gold-500 font-semibold" data-i18n="nav_maglens">MagLens Stand</a>
-      <a href="#mecha-armor" class="mobile-nav-link block py-2 text-gold-600 hover:text-gold-500 font-semibold" data-i18n="nav_mecha">Mecha Armor</a>
-      <a href="#sculpt-aluminum" class="mobile-nav-link block py-2 text-gold-600 hover:text-gold-500 font-semibold" data-i18n="nav_sculpt">Sculpt Metal</a>
-      <a href="#p1-smart-screen" class="mobile-nav-link block py-2 text-gold-600 hover:text-gold-500 font-semibold" data-i18n="nav_p1">P1 Smart Screen</a>
-      <a href="#aroma-stand" class="mobile-nav-link block py-2 text-gold-600 hover:text-gold-500 font-semibold" data-i18n="nav_aroma">Aroma 5-in-1</a>
+      <a href="#eink-case" class="mobile-nav-link block py-2 text-gold-600 hover:text-gold-600 font-semibold" data-i18n="nav_smart_screen">E-Ink &amp; Touch</a>
+      <a href="#m10-armor" class="mobile-nav-link block py-2 text-gold-600 hover:text-gold-600 font-semibold" data-i18n="nav_m10_armor">M10 Armor</a>
+      <a href="#xperia-lock" class="mobile-nav-link block py-2 text-gold-600 hover:text-gold-600 font-semibold" data-i18n="nav_xperia_lock">Xperia 360°</a>
+      <a href="#rog9-shield" class="mobile-nav-link block py-2 text-gold-600 hover:text-gold-600 font-semibold" data-i18n="nav_rog9_shield">ROG 9 Shield</a>
+      <a href="#armor-triproof" class="mobile-nav-link block py-2 text-gold-600 hover:text-gold-600 font-semibold" data-i18n="nav_tri_armor">Tri-Proof</a>
+      <a href="#mag-lens-stand" class="mobile-nav-link block py-2 text-gold-600 hover:text-gold-600 font-semibold" data-i18n="nav_maglens">MagLens Stand</a>
+      <a href="#mecha-armor" class="mobile-nav-link block py-2 text-gold-600 hover:text-gold-600 font-semibold" data-i18n="nav_mecha">Mecha Armor</a>
+      <a href="#sculpt-aluminum" class="mobile-nav-link block py-2 text-gold-600 hover:text-gold-600 font-semibold" data-i18n="nav_sculpt">Sculpt Metal</a>
+      <a href="#p1-smart-screen" class="mobile-nav-link block py-2 text-gold-600 hover:text-gold-600 font-semibold" data-i18n="nav_p1">P1 Smart Screen</a>
+      <a href="#aroma-stand" class="mobile-nav-link block py-2 text-gold-600 hover:text-gold-600 font-semibold" data-i18n="nav_aroma">Aroma 5-in-1</a>
       <a href="#classic-cases" class="mobile-nav-link block py-2 text-forest-900 hover:text-gold-600" data-i18n="nav_classic">Classic Cases (46)</a>
       <a href="#factory" class="mobile-nav-link block py-2 text-forest-900 hover:text-gold-600" data-i18n="nav_factory">Factory &amp; Patents</a>
       <a href="#contact" class="mobile-nav-link block py-2 text-gold-600 font-semibold" data-i18n="nav_contact">Contact</a>
@@ -646,263 +921,139 @@
 
   <main id="top">
     <!-- Hero Section: Minimalist Luxury Dark Emerald -->
-    <section class="bg-forest-900 text-ivory-50 relative overflow-hidden">
-      <div class="absolute inset-0 opacity-20 pointer-events-none" style="background: radial-gradient(circle at 80% 20%, rgba(197,160,89,0.35), transparent 55%), radial-gradient(circle at 15% 85%, rgba(45,106,95,0.45), transparent 50%);"></div>
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 relative z-10">
+    <section id="top" class="relative overflow-hidden bg-gradient-to-b from-[#FAF9F6] via-[#F4F1EA] to-[#FAF9F6] text-forest-950 border-b border-ivory-200/80">
+      <!-- Subtle Architectural Warm Champagne Glow (Zero Black) -->
+      <div class="pointer-events-none absolute -top-24 left-1/4 w-[520px] h-[520px] rounded-full bg-gold-400/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 right-1/4 w-[480px] h-[480px] rounded-full bg-forest-900/[0.04] blur-3xl"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <!-- Hero Copy -->
-          <div class="lg:col-span-6 space-y-6">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-gold-400 text-xs font-medium tracking-wider uppercase">
-              <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
-              <span data-i18n="hero_eyebrow">2026 Flagship Innovation · Wholesale &amp; OEM</span>
+          <!-- Left: Crisp Apple-Style Editorial Positioning -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-forest-900/10 shadow-sm text-xs font-semibold tracking-[0.16em] uppercase text-forest-800">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
+              <span data-i18n="hero_badge">Official B2B Factory · OEM &amp; ODM</span>
             </div>
-            <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] leading-[1.08] font-semibold tracking-tight">
-              <span data-i18n="hero_title_1">Dynamic LED Pixel</span><br />
-              <span class="font-editorial italic font-normal text-gold-400" data-i18n="hero_title_2">Built for Modern Brands.</span>
+
+            <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.025em] leading-[1.08] text-forest-950" data-i18n="hero_title">
+              Precision Smart Cases &amp; Interactive Power.
             </h1>
-            <p class="text-ivory-200/85 text-base sm:text-lg leading-relaxed max-w-xl" data-i18n="hero_desc">
-              Lead your market with VELNORA’s flagship 16×16 LED Pixel Screen series, new StarGrid breathable 360° cooling stand cases, and LED Pixel Power Banks—backed by 46 classic styles and direct factory manufacturing.
+
+            <p class="text-base sm:text-lg leading-relaxed text-[#4A5568]" data-i18n="hero_sub">
+              Direct manufacturer of AI smart touch screen cases, 16×16 RGB pixel display cases, and UN38.3 certified LED pixel power banks—engineered for global retail and OEM partners.
             </p>
-            <div class="flex flex-wrap items-center gap-3 pt-2">
-              <a href="#pixel-studio" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold-500 hover:bg-gold-400 text-forest-950 font-semibold text-sm transition-all shadow-lg shadow-black/20">
-                <i data-lucide="sparkles" class="w-4 h-4"></i>
-                <span data-i18n="hero_cta_studio">Try 16×16 Live Studio</span>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#flagship-gallery" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-forest-900 hover:bg-forest-800 text-ivory-50 text-sm font-semibold shadow-md transition-all">
+                <span data-i18n="hero_cta_catalog">Explore Flagships</span>
+                <i data-lucide="arrow-down" class="w-4 h-4"></i>
               </a>
-              <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/25 hover:border-white/50 text-ivory-50 font-medium text-sm transition-all">
-                <span data-i18n="hero_cta_secondary">Request Wholesale Quote</span>
+              <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-ivory-100 text-forest-900 border border-forest-900/15 text-sm font-semibold shadow-sm transition-all">
+                <span data-i18n="hero_cta_quote">Request B2B Quote</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-gold-600"></i>
               </a>
             </div>
 
-            <!-- Key B2B Trust Strip -->
-            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10">
+            <!-- Clean Engineering Metrics -->
+            <div class="grid grid-cols-3 gap-5 pt-6 border-t border-forest-900/10">
               <div>
-                <p class="text-xl sm:text-2xl font-semibold text-ivory-50">16×16</p>
-                <p class="text-xs text-ivory-200/70 mt-0.5" data-i18n="hero_stat_1">App-Controlled RGB Pixels</p>
+                <p class="text-2xl sm:text-3xl font-semibold tracking-tight text-forest-950">16×16</p>
+                <p class="text-xs text-[#5C697C] mt-1" data-i18n="hero_stat_1">App-Controlled RGB Pixels</p>
               </div>
-              <div>
-                <p class="text-xl sm:text-2xl font-semibold text-ivory-50">300K+</p>
-                <p class="text-xs text-ivory-200/70 mt-0.5" data-i18n="hero_stat_2">Monthly Factory Capacity</p>
+              <div class="border-l border-forest-900/10 pl-4">
+                <p class="text-2xl sm:text-3xl font-semibold tracking-tight text-forest-950">300K+</p>
+                <p class="text-xs text-[#5C697C] mt-1" data-i18n="hero_stat_2">Monthly Factory Capacity</p>
               </div>
-              <div>
-                <p class="text-xl sm:text-2xl font-semibold text-ivory-50">UK·US·EU</p>
-                <p class="text-xs text-ivory-200/70 mt-0.5" data-i18n="hero_stat_3">Registered Design Patents</p>
+              <div class="border-l border-forest-900/10 pl-4">
+                <p class="text-2xl sm:text-3xl font-semibold tracking-tight text-forest-950">UK·US·EU</p>
+                <p class="text-xs text-[#5C697C] mt-1" data-i18n="hero_stat_3">Registered Design Patents</p>
               </div>
             </div>
           </div>
 
-          <!-- Hero 2x2 Flagship Cards -->
-          <div class="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-3">
-            <!-- Flagship 1: Original Pro Stand Pixel Case -->
-            <a href="#pixel-case" class="group bg-white rounded-2xl p-3 shadow-2xl shadow-black/30 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
-              <div class="flex items-center justify-between gap-1 mb-2">
-                <span class="text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-forest-900 text-gold-400" data-i18n="badge_flagship_1">Flagship 01</span>
-                <span class="text-[10px] font-mono text-forest-700/70">Pro Stand</span>
+          <!-- Right: Bright Apple-Style 4-Product Featured Showcase (2x2 Gallery) -->
+          <div class="lg:col-span-7">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Featured 01: AI Smart Touch Screen Case -->
+              <div class="vl-hero-poster-card group rounded-2xl p-3 flex flex-col">
+                <div class="flex items-center justify-between gap-2 mb-2 px-0.5">
+                  <span class="text-xs font-semibold uppercase tracking-[0.14em] text-gold-600">01 · AI SMART TOUCH</span>
+                  <button type="button" onclick="if(typeof openLightbox==='function'){openLightbox('assets/inline/hero-1-ai-smart-touch.jpg', 'VELNORA AI Smart Touch Screen Case');}" class="text-xs text-[#5C697C] hover:text-forest-950 inline-flex items-center gap-1" title="Zoom">
+                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+                <a href="#smart-touch-case" class="block relative aspect-[4/3] rounded-xl overflow-hidden bg-[#F5F3EE] flex items-center justify-center">
+                  <img src="assets/inline/hero-1-ai-smart-touch.jpg" alt="VELNORA AI Smart Touch Screen Case" class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500" />
+                </a>
+                <a href="#smart-touch-case" class="mt-2.5 px-0.5 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="text-sm font-semibold text-forest-950 truncate">AI Smart Touch Screen Case</p>
+                    <p class="text-xs text-[#5C697C] truncate">1.52" HD Circular Display · Magnetic Stand</p>
+                  </div>
+                  <i data-lucide="arrow-right" class="w-4 h-4 text-gold-600 shrink-0 group-hover:translate-x-0.5 transition-transform"></i>
+                </a>
               </div>
-              <div class="relative aspect-[5/4] rounded-xl overflow-hidden bg-white flex items-center justify-center">
-                <span class="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-full bg-forest-950/85 border border-gold-400/70 text-ivory-50 text-[8px] font-semibold tracking-[0.18em] uppercase pointer-events-none select-none shadow-sm">VELNORA</span>
-                <img decoding="async" loading="lazy" src="assets/inline/cc13391b96abd118.webp" alt="VELNORA Pixel Phone Case Pro Stand" class="w-full h-full object-contain p-1 group-hover:scale-[1.03] transition-transform duration-500" />
-              </div>
-              <div class="pt-2">
-                <h2 class="text-xs sm:text-sm font-semibold text-forest-900 leading-snug" data-i18n="hero_card1_title">Pixel Case · Pro Stand</h2>
-                <p class="text-[11px] text-forest-700/75 mt-0.5" data-i18n="hero_card1_sub">135° Lens Stand · Magnetic</p>
-              </div>
-            </a>
 
-            <!-- Flagship 2: MagSafe & Sound Rhythm Pixel Case -->
-            <a href="#pixel-case-magsafe" class="group bg-white rounded-2xl p-3 shadow-2xl shadow-black/30 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
-              <div class="flex items-center justify-between gap-1 mb-2">
-                <span class="text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-forest-900 text-gold-400" data-i18n="badge_flagship_2">Flagship 02</span>
-                <span class="text-[10px] font-mono text-forest-700/70">MagSafe</span>
+              <!-- Featured 02: Light-Up Pixel Phone Case -->
+              <div class="vl-hero-poster-card group rounded-2xl p-3 flex flex-col">
+                <div class="flex items-center justify-between gap-2 mb-2 px-0.5">
+                  <span class="text-xs font-semibold uppercase tracking-[0.14em] text-gold-600">02 · LIGHT-UP PIXEL</span>
+                  <button type="button" onclick="if(typeof openLightbox==='function'){openLightbox('assets/inline/hero-2-lightup-pixel.jpg', 'VELNORA Light-Up Pixel Phone Case');}" class="text-xs text-[#5C697C] hover:text-forest-950 inline-flex items-center gap-1" title="Zoom">
+                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+                <a href="#pixel-case-magsafe" class="block relative aspect-[4/3] rounded-xl overflow-hidden bg-[#F5F3EE] flex items-center justify-center">
+                  <img src="assets/inline/hero-2-lightup-pixel.jpg" alt="VELNORA Light-Up Pixel Phone Case" class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500" />
+                </a>
+                <a href="#pixel-case-magsafe" class="mt-2.5 px-0.5 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="text-sm font-semibold text-forest-950 truncate">Light-Up Pixel Phone Case</p>
+                    <p class="text-xs text-[#5C697C] truncate">Custom Pixel Screen · MagSafe · Built-In Stand</p>
+                  </div>
+                  <i data-lucide="arrow-right" class="w-4 h-4 text-gold-600 shrink-0 group-hover:translate-x-0.5 transition-transform"></i>
+                </a>
               </div>
-              <div class="relative aspect-[5/4] rounded-xl overflow-hidden bg-ivory-50 flex items-center justify-center">
-                <span class="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-full bg-forest-950/85 border border-gold-400/70 text-ivory-50 text-[8px] font-semibold tracking-[0.18em] uppercase pointer-events-none select-none shadow-sm">VELNORA</span>
-                <img decoding="async" loading="lazy" src="assets/inline/5ccdd00c9bdd34db.webp" alt="VELNORA Pixel Phone Case MagSafe Rhythm" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500" />
-              </div>
-              <div class="pt-2">
-                <h2 class="text-xs sm:text-sm font-semibold text-forest-900 leading-snug" data-i18n="hero_card_mag_title">Pixel Case · MagSafe</h2>
-                <p class="text-[11px] text-forest-700/75 mt-0.5" data-i18n="hero_card_mag_sub">3 Colors · Mic Rhythm</p>
-              </div>
-            </a>
 
-            <!-- Flagship 3 (NEW): StarGrid Cooling & Magnetic Stand Series -->
-            <a href="#cooling-stand" class="group bg-white rounded-2xl p-3 shadow-2xl shadow-black/30 ring-2 ring-gold-400/70 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
-              <div class="flex items-center justify-between gap-1 mb-2">
-                <span class="text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold-500 text-forest-950" data-i18n="badge_flagship_new">NEW · Cooling</span>
-                <span class="text-[10px] font-mono text-forest-700/70">R2 / R4</span>
+              <!-- Featured 03: Pixel Screen DIY Series -->
+              <div class="vl-hero-poster-card group rounded-2xl p-3 flex flex-col">
+                <div class="flex items-center justify-between gap-2 mb-2 px-0.5">
+                  <span class="text-xs font-semibold uppercase tracking-[0.14em] text-gold-600">03 · PIXEL DIY SERIES</span>
+                  <button type="button" onclick="if(typeof openLightbox==='function'){openLightbox('assets/inline/hero-3-pixel-diy.jpg', 'VELNORA Pixel Screen DIY Series');}" class="text-xs text-[#5C697C] hover:text-forest-950 inline-flex items-center gap-1" title="Zoom">
+                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+                <a href="#pixel-case" class="block relative aspect-[4/3] rounded-xl overflow-hidden bg-[#F5F3EE] flex items-center justify-center">
+                  <img src="assets/inline/hero-3-pixel-diy.jpg" alt="VELNORA Pixel Screen DIY Series" class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500" />
+                </a>
+                <a href="#pixel-case" class="mt-2.5 px-0.5 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="text-sm font-semibold text-forest-950 truncate">Pixel Screen DIY Animations</p>
+                    <p class="text-xs text-[#5C697C] truncate">iPhone 16 Pro – 18 Pro Max · Wireless App</p>
+                  </div>
+                  <i data-lucide="arrow-right" class="w-4 h-4 text-gold-600 shrink-0 group-hover:translate-x-0.5 transition-transform"></i>
+                </a>
               </div>
-              <div class="relative aspect-[5/4] rounded-xl overflow-hidden bg-forest-900 flex items-center justify-center">
-                <span class="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-full bg-forest-950/85 border border-gold-400/70 text-ivory-50 text-[8px] font-semibold tracking-[0.18em] uppercase pointer-events-none select-none shadow-sm">VELNORA</span>
-                <img decoding="async" loading="lazy" src="assets/inline/5d6addfb99133f7a.webp" alt="VELNORA StarGrid Breathable Cooling Magnetic Stand Case" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500" />
-              </div>
-              <div class="pt-2">
-                <h2 class="text-xs sm:text-sm font-semibold text-forest-900 leading-snug" data-i18n="hero_card_sg_title">StarGrid Cooling Stand</h2>
-                <p class="text-[11px] text-forest-700/75 mt-0.5" data-i18n="hero_card_sg_sub">360° Ring · Detachable Lens</p>
-              </div>
-            </a>
 
-            <!-- Flagship 4: Mini Pixel Power Bank -->
-            <a href="#power-bank" class="group bg-white rounded-2xl p-3 shadow-2xl shadow-black/30 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
-              <div class="flex items-center justify-between gap-1 mb-2">
-                <span class="text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-forest-900 text-gold-400" data-i18n="badge_flagship_4">Flagship 04</span>
-                <span class="text-[10px] font-mono text-forest-700/70">5K / 10K</span>
+              <!-- Featured 04: AI LED Pixel Power Bank -->
+              <div class="vl-hero-poster-card group rounded-2xl p-3 flex flex-col">
+                <div class="flex items-center justify-between gap-2 mb-2 px-0.5">
+                  <span class="text-xs font-semibold uppercase tracking-[0.14em] text-gold-600">04 · AI PIXEL POWER</span>
+                  <button type="button" onclick="if(typeof openLightbox==='function'){openLightbox('assets/inline/hero-4-ai-powerbank.jpg', 'VELNORA AI LED Pixel Power Bank');}" class="text-xs text-[#5C697C] hover:text-forest-950 inline-flex items-center gap-1" title="Zoom">
+                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+                <a href="#power-bank" class="block relative aspect-[4/3] rounded-xl overflow-hidden bg-[#F5F3EE] flex items-center justify-center">
+                  <img src="assets/inline/hero-4-ai-powerbank.jpg" alt="VELNORA AI LED Pixel Power Bank" class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500" />
+                </a>
+                <a href="#power-bank" class="mt-2.5 px-0.5 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="text-sm font-semibold text-forest-950 truncate">AI LED Pixel Power Bank</p>
+                    <p class="text-xs text-[#5C697C] truncate">5,000 / 10,000 mAh · Built-In Cable · UN38.3</p>
+                  </div>
+                  <i data-lucide="arrow-right" class="w-4 h-4 text-gold-600 shrink-0 group-hover:translate-x-0.5 transition-transform"></i>
+                </a>
               </div>
-              <div class="relative aspect-[5/4] rounded-xl overflow-hidden bg-ivory-50 flex items-center justify-center">
-                <span class="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-full bg-forest-950/85 border border-gold-400/70 text-ivory-50 text-[8px] font-semibold tracking-[0.18em] uppercase pointer-events-none select-none shadow-sm">VELNORA</span>
-                <img decoding="async" loading="lazy" src="assets/inline/6167a76a9db786ed.webp" alt="VELNORA LED Pixel Mini Power Bank" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500" />
-              </div>
-              <div class="pt-2">
-                <h2 class="text-xs sm:text-sm font-semibold text-forest-900 leading-snug" data-i18n="hero_card2_title">LED Pixel Power Bank</h2>
-                <p class="text-[11px] text-forest-700/75 mt-0.5" data-i18n="hero_card2_sub">Built-in Cable · UN38.3</p>
-              </div>
-            </a>
-            <!-- Flagship 5 (NEW): 4.0" Passive NFC E-Ink DIY Case -->
-            <a href="#eink-case" class="group bg-white rounded-2xl p-3 shadow-2xl shadow-black/30 ring-2 ring-gold-400/70 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
-              <div class="flex items-center justify-between gap-1 mb-2">
-                <span class="whitespace-nowrap text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold-500 text-forest-950" data-i18n="badge_flagship_5">NEW · E-Ink</span>
-                <span class="whitespace-nowrap text-[10px] font-mono text-forest-700/70">4.0&quot; NFC</span>
-              </div>
-              <div class="relative aspect-[5/4] rounded-xl overflow-hidden bg-white flex items-center justify-center">
-                <span class="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-full bg-forest-950/85 border border-gold-400/70 text-ivory-50 text-[8px] font-semibold tracking-[0.18em] uppercase pointer-events-none select-none shadow-sm">VELNORA</span>
-                <img decoding="async" loading="lazy" src="assets/inline/2cd711af1e307716.webp" alt="VELNORA 4.0-inch NFC E-Ink DIY Phone Case" class="w-full h-full object-contain p-1 group-hover:scale-[1.03] transition-transform duration-500" />
-              </div>
-              <div class="pt-2">
-                <h2 class="text-xs sm:text-sm font-semibold text-forest-900 leading-snug" data-i18n="hero_card_eink_title">NFC E-Ink DIY Case</h2>
-                <p class="text-[11px] text-forest-700/75 mt-0.5" data-i18n="hero_card_eink_sub">Zero Battery · 4 Colors</p>
-              </div>
-            </a>
-
-            <!-- Flagship 6 (NEW): Smart Interactive Touch Screen Series -->
-            <a href="#smart-touch-case" class="group bg-white rounded-2xl p-3 shadow-2xl shadow-black/30 ring-2 ring-gold-400/70 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
-              <div class="flex items-center justify-between gap-1 mb-2">
-                <span class="whitespace-nowrap text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold-500 text-forest-950" data-i18n="badge_flagship_6">NEW · Touch</span>
-                <span class="whitespace-nowrap text-[10px] font-mono text-forest-700/70">1.85&quot;/1.52&quot;</span>
-              </div>
-              <div class="relative aspect-[5/4] rounded-xl overflow-hidden bg-white flex items-center justify-center">
-                <span class="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-full bg-forest-950/85 border border-gold-400/70 text-ivory-50 text-[8px] font-semibold tracking-[0.18em] uppercase pointer-events-none select-none shadow-sm">VELNORA</span>
-                <img decoding="async" loading="lazy" src="assets/inline/7ad18623795b7d90.webp" alt="VELNORA Smart Interactive Touch Screen Case" class="w-full h-full object-contain p-1 group-hover:scale-[1.03] transition-transform duration-500" />
-              </div>
-              <div class="pt-2">
-                <h2 class="text-xs sm:text-sm font-semibold text-forest-900 leading-snug" data-i18n="hero_card_smart_title">Smart Touch Screen</h2>
-                <p class="text-[11px] text-forest-700/75 mt-0.5" data-i18n="hero_card_smart_sub">Selfie Preview · Ring Stand</p>
-              </div>
-            </a>
-
-            <!-- Flagship 7: M10 CNC Aluminum Armor -->
-            <a href="#m10-armor" class="group bg-white rounded-2xl p-3 shadow-2xl shadow-black/30 ring-2 ring-gold-400/70 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
-              <div class="flex items-center justify-between gap-1 mb-2">
-                <span class="whitespace-nowrap text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold-500 text-forest-950" data-i18n="badge_flagship_7">NEW · M10</span>
-                <span class="whitespace-nowrap text-[10px] font-mono text-forest-700/70">17/18 Pro</span>
-              </div>
-              <div class="relative aspect-[5/4] rounded-xl overflow-hidden bg-forest-950 flex items-center justify-center">
-                <img decoding="async" loading="lazy" src="assets/inline/b1c6c41a0f73a32d.webp" alt="VELNORA M10 CNC Aluminum Alloy Case" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
-              </div>
-              <div class="pt-2">
-                <h2 class="text-xs sm:text-sm font-semibold text-forest-900 leading-snug" data-i18n="hero_card_m10_title">M10 Aluminum Stand</h2>
-                <p class="text-[11px] text-forest-700/75 mt-0.5" data-i18n="hero_card_m10_sub">5 Core Colors · 360° Ring</p>
-              </div>
-            </a>
-
-            <!-- Flagship 8: Sony Xperia 1-8 Security Lock 360° Glass -->
-            <a href="#xperia-lock" class="group bg-white rounded-2xl p-3 shadow-2xl shadow-black/30 ring-2 ring-gold-400/70 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
-              <div class="flex items-center justify-between gap-1 mb-2">
-                <span class="whitespace-nowrap text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold-500 text-forest-950" data-i18n="badge_flagship_8">NEW · Xperia</span>
-                <span class="whitespace-nowrap text-[10px] font-mono text-forest-700/70">1–8 Lock</span>
-              </div>
-              <div class="relative aspect-[5/4] rounded-xl overflow-hidden bg-forest-950 flex items-center justify-center">
-                <img decoding="async" loading="lazy" src="assets/inline/45a3aec6c34bcf49.webp" alt="VELNORA Sony Xperia 1-8 Security Lock 360° Glass Case" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
-              </div>
-              <div class="pt-2">
-                <h2 class="text-xs sm:text-sm font-semibold text-forest-900 leading-snug" data-i18n="hero_card_xperia_title">Xperia 360° Glass</h2>
-                <p class="text-[11px] text-forest-700/75 mt-0.5" data-i18n="hero_card_xperia_sub">Security Lock · 3 Colors</p>
-              </div>
-            </a>
-
-            <!-- Flagship 9: ASUS ROG Phone 9 Pro Magic Shield Graphene Cooling -->
-            <a href="#rog9-shield" class="group bg-white rounded-2xl p-3 shadow-2xl shadow-black/30 ring-2 ring-gold-400/70 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
-              <div class="flex items-center justify-between gap-1 mb-2">
-                <span class="whitespace-nowrap text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold-500 text-forest-950" data-i18n="badge_flagship_9">NEW · ROG 9</span>
-                <span class="whitespace-nowrap text-[10px] font-mono text-forest-700/70">Graphene</span>
-              </div>
-              <div class="relative aspect-[5/4] rounded-xl overflow-hidden bg-forest-950 flex items-center justify-center">
-                <img decoding="async" loading="lazy" src="assets/inline/39fdfded42820b36.webp" alt="VELNORA ASUS ROG Phone 9 Pro Magic Shield Graphene Cooling Case" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
-              </div>
-              <div class="pt-2">
-                <h2 class="text-xs sm:text-sm font-semibold text-forest-900 leading-snug" data-i18n="hero_card_rog9_title">ROG 9 Pro Shield</h2>
-                <p class="text-[11px] text-forest-700/75 mt-0.5" data-i18n="hero_card_rog9_sub">Graphene Cooling · Lock</p>
-              </div>
-            </a>
-
-            <!-- Flagship 10: Screw-Free Snap-Lock Tri-Proof Armor Case -->
-            <a href="#armor-triproof" class="group bg-white rounded-2xl p-2.5 shadow-2xl shadow-black/30 ring-1 ring-gold-400/60 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
-              <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-forest-950 flex items-center justify-center">
-                <span class="whitespace-nowrap absolute top-2 left-2 z-10 text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-forest-900/90 text-gold-400" data-i18n="badge_flagship_10">NEW · Tri-Proof</span>
-                <img decoding="async" loading="lazy" src="assets/inline/db3910772a2e1f22.webp" alt="VELNORA Screw-Free Snap-Lock Tri-Proof Armor Case" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
-              </div>
-              <div class="pt-2">
-                <h2 class="text-xs sm:text-sm font-semibold text-forest-900 leading-snug" data-i18n="hero_card_tri_title">Tri-Proof Armor</h2>
-                <p class="text-[11px] text-forest-700/75 mt-0.5" data-i18n="hero_card_tri_sub">Snap-Lock · Kickstand</p>
-              </div>
-            </a>
-
-            <!-- Flagship 11: Multi-Functional Magnetic Shockproof Case -->
-            <a href="#mag-lens-stand" class="group bg-white rounded-2xl p-2.5 shadow-2xl shadow-black/30 ring-1 ring-gold-400/60 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
-              <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-forest-950 flex items-center justify-center">
-                <span class="whitespace-nowrap absolute top-2 left-2 z-10 text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-forest-900/90 text-gold-400" data-i18n="badge_flagship_11">NEW · MagLens</span>
-                <img decoding="async" loading="lazy" src="assets/inline/2b175725a24c578f.webp" alt="VELNORA Multi-Functional Magnetic Shockproof Case" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
-              </div>
-              <div class="pt-2">
-                <h2 class="text-xs sm:text-sm font-semibold text-forest-900 leading-snug" data-i18n="hero_card_maglens_title">MagLens Stand</h2>
-                <p class="text-[11px] text-forest-700/75 mt-0.5" data-i18n="hero_card_maglens_sub">Dual-Buckle · 0–60°</p>
-              </div>
-            </a>
-
-            <!-- Flagship 12: Mechanical Aesthetics Metal Armor Case -->
-            <a href="#mecha-armor" class="group bg-white rounded-2xl p-2.5 shadow-2xl shadow-black/30 ring-2 ring-gold-400/90 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
-              <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-forest-950 flex items-center justify-center">
-                <span class="whitespace-nowrap absolute top-2 left-2 z-10 text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold-500 text-forest-950" data-i18n="badge_flagship_12">NEW · Mecha</span>
-                <img decoding="async" loading="lazy" src="assets/inline/c91aec804fae1fc6.webp" alt="VELNORA Mechanical Aesthetics Metal Armor Case" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
-              </div>
-              <div class="pt-2">
-                <h2 class="text-xs sm:text-sm font-semibold text-forest-900 leading-snug" data-i18n="hero_card_mecha_title">Mecha Armor</h2>
-                <p class="text-[11px] text-forest-700/75 mt-0.5" data-i18n="hero_card_mecha_sub">CNC Arm · Screw-Lock</p>
-              </div>
-            </a>
-
-            <!-- Flagship 13: Frameless CNC Sculptural Aluminum Series -->
-            <a href="#sculpt-aluminum" class="group bg-white rounded-2xl p-2.5 shadow-2xl shadow-black/30 ring-1 ring-gold-400/60 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
-              <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-forest-950 flex items-center justify-center">
-                <span class="whitespace-nowrap absolute top-2 left-2 z-10 text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-forest-900/90 text-gold-400" data-i18n="badge_flagship_13">NEW · Sculpt CNC</span>
-                <img decoding="async" loading="lazy" src="assets/inline/c574d519a388841f.webp" alt="VELNORA Frameless CNC Sculptural Aluminum Series" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
-              </div>
-              <div class="pt-2">
-                <h2 class="text-xs sm:text-sm font-semibold text-forest-900 leading-snug" data-i18n="hero_card_sculpt_title">Sculptural CNC</h2>
-                <p class="text-[11px] text-forest-700/75 mt-0.5" data-i18n="hero_card_sculpt_sub">Watch-Dial &amp; Skull</p>
-              </div>
-            </a>
-
-            <!-- Flagship 14: P1 Smart Rear-Screen Magnetic Case -->
-            <a href="#p1-smart-screen" class="group bg-white rounded-2xl p-2.5 shadow-2xl shadow-black/30 ring-1 ring-gold-400/60 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
-              <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-forest-950 flex items-center justify-center">
-                <span class="whitespace-nowrap absolute top-2 left-2 z-10 text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-forest-900/90 text-gold-400" data-i18n="badge_flagship_14">NEW · P1 Smart</span>
-                <img decoding="async" loading="lazy" src="assets/inline/03f7cc713097524e.webp" alt="VELNORA P1 Smart Rear-Screen Magnetic Case" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
-              </div>
-              <div class="pt-2">
-                <h2 class="text-xs sm:text-sm font-semibold text-forest-900 leading-snug" data-i18n="hero_card_p1_title">P1 Smart Screen</h2>
-                <p class="text-[11px] text-forest-700/75 mt-0.5" data-i18n="hero_card_p1_sub">DIY Display · Preview</p>
-              </div>
-            </a>
-
-            <!-- Flagship 15: 5-in-1 Aroma Magnetic Cooling Stand Case -->
-            <a href="#aroma-stand" class="group bg-white rounded-2xl p-2.5 shadow-2xl shadow-black/30 ring-2 ring-gold-400/90 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
-              <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-forest-950 flex items-center justify-center">
-                <span class="whitespace-nowrap absolute top-2 left-2 z-10 text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold-500 text-forest-950" data-i18n="badge_flagship_15">NEW · Aroma 5-in-1</span>
-                <img decoding="async" loading="lazy" src="assets/inline/2f604b243203ca9d.webp" alt="VELNORA 5-in-1 Aroma Magnetic Cooling Stand Case" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
-              </div>
-              <div class="pt-2">
-                <h2 class="text-xs sm:text-sm font-semibold text-forest-900 leading-snug" data-i18n="hero_card_aroma_title">Aroma 5-in-1 Stand</h2>
-                <p class="text-[11px] text-forest-700/75 mt-0.5" data-i18n="hero_card_aroma_sub">Aroma · Cooling · Stand</p>
-              </div>
-            </a>
+            </div>
           </div>
         </div>
       </div>
@@ -915,7 +1066,7 @@
         <!-- Studio Header -->
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
           <div class="space-y-2.5 max-w-2xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/40 text-gold-400 text-[11px] font-semibold uppercase tracking-[0.2em]">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/40 text-gold-400 text-xs font-semibold uppercase tracking-[0.2em]">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
               <span data-i18n="studio_eyebrow">LIVE INTERACTIVE EXPERIENCE · 256 RGB LEDS</span>
             </div>
@@ -948,8 +1099,8 @@
                   <div class="w-7 h-7 rounded-full bg-gradient-to-br from-zinc-700 via-zinc-900 to-black border border-white/20 flex items-center justify-center"><div class="w-3 h-3 rounded-full bg-indigo-950/90 border border-sky-400/30"></div></div>
                 </div>
                 <div class="text-right pt-1">
-                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-forest-950/90 border border-gold-400/60 text-gold-400 text-[9px] font-semibold tracking-[0.22em] uppercase">VELNORA</span>
-                  <p class="text-[10px] font-mono text-ivory-200/50 mt-1.5">16×16 RGB</p>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-forest-950/90 border border-gold-400/60 text-gold-400 text-xs font-semibold tracking-[0.22em] uppercase">VELNORA</span>
+                  <p class="text-xs font-mono text-ivory-200/75 mt-1.5">16×16 RGB</p>
                 </div>
               </div>
 
@@ -959,8 +1110,8 @@
               </div>
 
               <!-- Case Finish Selector below phone -->
-              <div class="flex items-center justify-between mt-4 pt-3 border-t border-white/10 text-[11px]">
-                <span class="text-ivory-200/65" data-i18n="studio_shell_label">Case Finish:</span>
+              <div class="flex items-center justify-between mt-4 pt-3 border-t border-white/10 text-xs">
+                <span class="text-ivory-200/80" data-i18n="studio_shell_label">Case Finish:</span>
                 <div class="flex items-center gap-2">
                   <button type="button" data-shell="black" class="shell-btn w-5 h-5 rounded-full bg-zinc-900 border-2 border-gold-400 transition" aria-label="Obsidian Black Case"></button>
                   <button type="button" data-shell="emerald" class="shell-btn w-5 h-5 rounded-full bg-[#13332C] border-2 border-white/25 hover:border-white transition" aria-label="Emerald Case"></button>
@@ -968,7 +1119,7 @@
                 </div>
               </div>
             </div>
-            <p class="text-[11px] text-ivory-200/55 mt-3 text-center" data-i18n="studio_drag_hint">Click or drag across the LEDs to paint · Supports touch &amp; mouse</p>
+            <p class="text-xs text-ivory-200/75 mt-3 text-center" data-i18n="studio_drag_hint">Click or drag across the LEDs to paint · Supports touch &amp; mouse</p>
           </div>
 
           <!-- Right: Rich Interactive Creator Controls -->
@@ -977,7 +1128,7 @@
             <div class="space-y-2">
               <label for="pixel-text-input" class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-gold-400">
                 <span data-i18n="studio_marquee_label">1. Type Custom Scrolling Marquee Text</span>
-                <span class="text-[10px] font-normal text-ivory-200/55" data-i18n="studio_marquee_hint">Brand name, slogan, or initials</span>
+                <span class="text-xs font-normal text-ivory-200/75" data-i18n="studio_marquee_hint">Brand name, slogan, or initials</span>
               </label>
               <div class="flex flex-wrap sm:flex-nowrap gap-2">
                 <input id="pixel-text-input" type="text" maxlength="18" value="VELNORA" placeholder="Type text e.g. VELNORA" class="flex-1 min-w-[160px] px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 focus:border-gold-400 focus:outline-none text-sm text-ivory-50 placeholder-ivory-200/35 uppercase tracking-wider font-mono" />
@@ -1303,7 +1454,7 @@
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
             <div class="inline-flex items-center gap-2 mb-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-gold-500 text-forest-950 text-[10px] font-bold uppercase tracking-wider" data-i18n="sg_new_badge">NEW LAUNCH</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-gold-500 text-forest-950 text-xs font-bold uppercase tracking-wider" data-i18n="sg_new_badge">NEW LAUNCH</span>
               <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600" data-i18n="sg_eyebrow">FLAGSHIP 03 · BREATHABLE COOLING &amp; STAND SERIES</p>
             </div>
             <h2 class="text-3xl sm:text-4xl font-semibold text-forest-900 tracking-tight" data-i18n="sg_title">VELNORA Cooling &amp; Magnetic Stand Collection</h2>
@@ -1351,13 +1502,13 @@
                   <span class="w-2 h-2 rounded-full bg-gold-400"></span>
                   <h3 class="text-sm font-semibold tracking-wide" data-i18n="sg_video_heading">Hands-On Product Demo Videos</h3>
                 </div>
-                <div class="inline-flex bg-white/10 p-0.5 rounded-full text-[11px] font-medium">
+                <div class="inline-flex bg-white/10 p-0.5 rounded-full text-xs font-medium">
                   <button type="button" id="sg-vid-btn-1" class="px-3 py-1 rounded-full bg-gold-500 text-forest-950 font-semibold transition" data-i18n="sg_vid_1">Video 01 · Pearl White</button>
                   <button type="button" id="sg-vid-btn-2" class="px-3 py-1 rounded-full text-ivory-200/80 hover:text-ivory-50 transition" data-i18n="sg_vid_2">Video 02 · 6 Colors &amp; Cherry</button>
                 </div>
               </div>
               <div class="relative rounded-xl overflow-hidden bg-black aspect-video border border-white/10">
-                <span class="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-forest-950/85 border border-gold-400/75 text-ivory-50 text-[9px] font-semibold tracking-[0.2em] uppercase pointer-events-none select-none">VELNORA</span>
+                <span class="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-forest-950/85 border border-gold-400/75 text-ivory-50 text-xs font-semibold tracking-[0.2em] uppercase pointer-events-none select-none">VELNORA</span>
                 <video id="sg-video-player" controls playsinline preload="metadata" poster="assets/inline/0da3984adb56a505.webp" class="w-full h-full object-contain bg-black">
                   <source id="sg-video-source" src="" type="video/mp4" />
                 </video>
@@ -1429,7 +1580,7 @@
                     <span class="w-4 h-4 rounded-full bg-orange-500 border border-black/20" title="Orange"></span>
                   </div>
                 </div>
-                <span class="px-2.5 py-1 rounded-full bg-ivory-100 text-forest-800 text-[11px] font-medium" data-i18n="quote_on_request">Quote on Request</span>
+                <span class="px-2.5 py-1 rounded-full bg-ivory-100 text-forest-800 text-xs font-medium" data-i18n="quote_on_request">Quote on Request</span>
               </div>
 
               <!-- Model Compatibility Accordion / Tabs (24 Model Groups: Apple 14 + Samsung 10) -->
@@ -1439,7 +1590,7 @@
                     <i data-lucide="smartphone" class="w-3.5 h-3.5 text-gold-600"></i>
                     <span data-i18n="sg_compat_title">In-Stock Model Coverage (24 Model Groups)</span>
                   </p>
-                  <div class="inline-flex bg-white p-0.5 rounded-full border border-ivory-200 text-[11px] font-semibold">
+                  <div class="inline-flex bg-white p-0.5 rounded-full border border-ivory-200 text-xs font-semibold">
                     <button type="button" id="sg-compat-apple" class="px-2.5 py-1 rounded-full bg-forest-900 text-ivory-50 transition">iPhone (14)</button>
                     <button type="button" id="sg-compat-samsung" class="px-2.5 py-1 rounded-full text-forest-800/75 hover:text-forest-900 transition">Samsung (10)</button>
                   </div>
@@ -1650,7 +1801,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-600 text-[11px] font-semibold uppercase tracking-widest mb-2.5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-600 text-xs font-semibold uppercase tracking-widest mb-2.5">
               <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
               <span data-i18n="sg_new_badge">NEW LAUNCH</span>
             </div>
@@ -1668,7 +1819,7 @@
             <div class="relative bg-ivory-50 rounded-2xl border border-ivory-200 p-3 sm:p-4 shadow-sm">
               <div class="relative h-[420px] sm:h-[500px] rounded-xl bg-white flex items-center justify-center overflow-hidden">
                 <img decoding="async" loading="lazy" id="eink-main-img" src="assets/inline/b4877f49e42e92b2.webp" alt="VELNORA 4.0-inch Passive NFC E-Ink Phone Case" class="w-full h-full object-contain p-3 cursor-zoom-in transition-all duration-300" />
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-forest-950/85 border border-gold-400/70 text-ivory-50 text-[10px] font-semibold tracking-[0.18em] uppercase pointer-events-none select-none shadow-sm">VELNORA</span>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-forest-950/85 border border-gold-400/70 text-ivory-50 text-xs font-semibold tracking-[0.18em] uppercase pointer-events-none select-none shadow-sm">VELNORA</span>
                 <button id="eink-prev-btn" type="button" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/95 shadow border border-ivory-200 flex items-center justify-center text-forest-900 hover:bg-forest-900 hover:text-white transition" aria-label="Previous image">
                   <i data-lucide="chevron-left" class="w-4 h-4"></i>
                 </button>
@@ -1761,7 +1912,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-600 text-[11px] font-semibold uppercase tracking-widest mb-2.5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-600 text-xs font-semibold uppercase tracking-widest mb-2.5">
               <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
               <span data-i18n="sg_new_badge">NEW LAUNCH</span>
             </div>
@@ -1778,7 +1929,7 @@
             <div class="relative bg-white rounded-2xl border border-ivory-200 p-3 sm:p-4 shadow-sm">
               <div class="relative h-[420px] sm:h-[500px] rounded-xl bg-ivory-50 flex items-center justify-center overflow-hidden">
                 <img decoding="async" loading="lazy" id="smart-main-img" src="assets/inline/7ad18623795b7d90.webp" alt="VELNORA Smart Interactive Touch Screen Phone Case" class="w-full h-full object-contain p-3 cursor-zoom-in transition-all duration-300" />
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-forest-950/85 border border-gold-400/70 text-ivory-50 text-[10px] font-semibold tracking-[0.18em] uppercase pointer-events-none select-none shadow-sm">VELNORA</span>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-forest-950/85 border border-gold-400/70 text-ivory-50 text-xs font-semibold tracking-[0.18em] uppercase pointer-events-none select-none shadow-sm">VELNORA</span>
                 <button id="smart-prev-btn" type="button" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/95 shadow border border-ivory-200 flex items-center justify-center text-forest-900 hover:bg-forest-900 hover:text-white transition" aria-label="Previous image">
                   <i data-lucide="chevron-left" class="w-4 h-4"></i>
                 </button>
@@ -1843,7 +1994,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-600 text-[11px] font-semibold uppercase tracking-widest mb-2.5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-600 text-xs font-semibold uppercase tracking-widest mb-2.5">
               <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
               <span data-i18n="m10_stock_badge">NEW LAUNCH</span>
             </div>
@@ -1885,7 +2036,7 @@
                 <span class="text-xs font-mono uppercase tracking-wider text-gold-600 font-semibold">SKU: VN-M10-ARMOR · MODEL M10</span>
                 <h3 class="text-xl font-semibold text-forest-900 mt-1" data-i18n="m10_card_heading">Select Anodized Finish</h3>
               </div>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-forest-900 text-gold-400 text-[11px] font-semibold tracking-wider uppercase" data-i18n="m10_quote_badge">Quote on Request</span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-forest-900 text-gold-400 text-xs font-semibold tracking-wider uppercase" data-i18n="m10_quote_badge">Quote on Request</span>
             </div>
 
             <div>
@@ -1952,7 +2103,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-600 text-[11px] font-semibold uppercase tracking-widest mb-2.5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-600 text-xs font-semibold uppercase tracking-widest mb-2.5">
               <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
               <span data-i18n="xperia_stock_badge">NEW LAUNCH · 3 FINISHES</span>
             </div>
@@ -1994,7 +2145,7 @@
                 <span class="text-xs font-mono uppercase tracking-wider text-gold-600 font-semibold">SKU: VN-XP-LOCK360 · SONY XPERIA 1–8</span>
                 <h3 class="text-xl font-semibold text-forest-900 mt-1" data-i18n="xperia_card_heading">Select Colorway &amp; Engineering View</h3>
               </div>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-forest-900 text-gold-400 text-[11px] font-semibold tracking-wider uppercase" data-i18n="m10_quote_badge">Quote on Request</span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-forest-900 text-gold-400 text-xs font-semibold tracking-wider uppercase" data-i18n="m10_quote_badge">Quote on Request</span>
             </div>
 
             <div>
@@ -2057,7 +2208,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-600 text-[11px] font-semibold uppercase tracking-widest mb-2.5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-600 text-xs font-semibold uppercase tracking-widest mb-2.5">
               <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
               <span data-i18n="rog9_badge">NEW LAUNCH · GAMING COOLING</span>
             </div>
@@ -2099,7 +2250,7 @@
                 <span class="text-xs font-mono uppercase tracking-wider text-gold-600 font-semibold">SKU: VN-ROG9-SHIELD · ASUS ROG PHONE 9 PRO</span>
                 <h3 class="text-xl font-semibold text-forest-900 mt-1" data-i18n="rog9_card_heading">Select Finish &amp; Architecture View</h3>
               </div>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-forest-900 text-gold-400 text-[11px] font-semibold tracking-wider uppercase" data-i18n="m10_quote_badge">Quote on Request</span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-forest-900 text-gold-400 text-xs font-semibold tracking-wider uppercase" data-i18n="m10_quote_badge">Quote on Request</span>
             </div>
 
             <div>
@@ -2162,7 +2313,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-600 text-[11px] font-semibold uppercase tracking-widest mb-2.5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-600 text-xs font-semibold uppercase tracking-widest mb-2.5">
               <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
               <span data-i18n="tri_badge">NEW LAUNCH · OUTDOOR TRI-PROOF</span>
             </div>
@@ -2204,7 +2355,7 @@
                 <span class="text-xs font-mono uppercase tracking-wider text-gold-600 font-semibold">SKU: VN-TRI-ARMOR · TRI-PROOF SERIES</span>
                 <h3 class="text-xl font-semibold text-forest-900 mt-1" data-i18n="tri_card_heading">Select Colorway &amp; Protection View</h3>
               </div>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-forest-900 text-gold-400 text-[11px] font-semibold tracking-wider uppercase" data-i18n="m10_quote_badge">Quote on Request</span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-forest-900 text-gold-400 text-xs font-semibold tracking-wider uppercase" data-i18n="m10_quote_badge">Quote on Request</span>
             </div>
 
             <div>
@@ -2760,7 +2911,7 @@
       <div class="flex flex-col md:flex-row gap-3 md:items-center justify-between mb-6">
         <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
         <div class="relative shrink-0 w-full md:w-64">
-          <i data-lucide="search" class="w-4 h-4 text-forest-700/50 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <i data-lucide="search" class="w-4 h-4 text-forest-700/80 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
           <input id="catalog-search" type="search" placeholder="Search code (e.g. VN-24778)..." class="w-full pl-9 pr-4 py-2 rounded-full bg-white border border-ivory-200 focus:border-forest-900 focus:outline-none text-sm text-forest-900" />
         </div>
       </div>
@@ -2827,7 +2978,7 @@
               <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400 mb-1.5" data-i18n="patent_eyebrow">DOCUMENT LIBRARY</p>
               <h3 class="text-2xl font-semibold" data-i18n="patent_title">Registered Design &amp; Patent Certificates</h3>
             </div>
-            <p class="text-xs text-ivory-200/65 max-w-md" data-i18n="patent_note">
+            <p class="text-xs text-ivory-200/80 max-w-md" data-i18n="patent_note">
               Proprietor: Shenzhen Boer Epoxy Co., Ltd. Design registrations apply to the specific designs documented in each certificate.
             </p>
           </div>
@@ -2835,12 +2986,12 @@
           <div class="grid md:grid-cols-3 gap-5">
             <!-- UK Patent -->
             <div class="bg-white/5 border border-white/10 rounded-2xl p-5 flex gap-4 items-center hover:border-gold-400/50 transition">
-              <img decoding="async" loading="lazy" src="https://velnora-phone-cases.netlify.app/documents/uk-design.webp" alt="UK Registered Design 6361185" class="w-16 h-22 object-cover rounded-lg border border-white/15 bg-white shrink-0" />
+              <img decoding="async" loading="lazy" src="documents/uk-design.webp" alt="UK Registered Design 6361185" class="w-16 h-22 object-cover rounded-lg border border-white/15 bg-white shrink-0" />
               <div class="space-y-1 min-w-0">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-gold-400">UK Registered Design</span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-gold-400">UK Registered Design</span>
                 <p class="text-base font-semibold">6361185</p>
                 <p class="text-xs text-ivory-200/70">Registered: 2024-04-23 · 5 pages</p>
-                <a href="https://velnora-phone-cases.netlify.app/documents/uk-design-6361185.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-ivory-50 hover:text-gold-400 pt-1 transition">
+                <a href="documents/uk-design-6361185.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-ivory-50 hover:text-gold-400 pt-1 transition">
                   <span data-i18n="open_pdf">Open PDF</span>
                   <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                 </a>
@@ -2849,12 +3000,12 @@
 
             <!-- US Patent -->
             <div class="bg-white/5 border border-white/10 rounded-2xl p-5 flex gap-4 items-center hover:border-gold-400/50 transition">
-              <img decoding="async" loading="lazy" src="https://velnora-phone-cases.netlify.app/documents/us-design.webp" alt="US Design Patent US D1,091,519 S" class="w-16 h-22 object-cover rounded-lg border border-white/15 bg-white shrink-0" />
+              <img decoding="async" loading="lazy" src="documents/us-design.webp" alt="US Design Patent US D1,091,519 S" class="w-16 h-22 object-cover rounded-lg border border-white/15 bg-white shrink-0" />
               <div class="space-y-1 min-w-0">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-gold-400">US Design Patent</span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-gold-400">US Design Patent</span>
                 <p class="text-base font-semibold">US D1,091,519 S</p>
                 <p class="text-xs text-ivory-200/70">Granted: 2025-09-02 · 9 pages</p>
-                <a href="https://velnora-phone-cases.netlify.app/documents/us-design-d1091519s.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-ivory-50 hover:text-gold-400 pt-1 transition">
+                <a href="documents/us-design-d1091519s.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-ivory-50 hover:text-gold-400 pt-1 transition">
                   <span data-i18n="open_pdf">Open PDF</span>
                   <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                 </a>
@@ -2863,12 +3014,12 @@
 
             <!-- EU Patent -->
             <div class="bg-white/5 border border-white/10 rounded-2xl p-5 flex gap-4 items-center hover:border-gold-400/50 transition">
-              <img decoding="async" loading="lazy" src="https://velnora-phone-cases.netlify.app/documents/eu-design.webp" alt="EU Registered Design 015057911-0001" class="w-16 h-22 object-cover rounded-lg border border-white/15 bg-white shrink-0" />
+              <img decoding="async" loading="lazy" src="documents/eu-design.webp" alt="EU Registered Design 015057911-0001" class="w-16 h-22 object-cover rounded-lg border border-white/15 bg-white shrink-0" />
               <div class="space-y-1 min-w-0">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-gold-400">EU Registered Design</span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-gold-400">EU Registered Design</span>
                 <p class="text-base font-semibold">015057911-0001</p>
                 <p class="text-xs text-ivory-200/70">Registered: 2024-04-19 · 6 pages</p>
-                <a href="https://velnora-phone-cases.netlify.app/documents/eu-design-015057911-0001.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-ivory-50 hover:text-gold-400 pt-1 transition">
+                <a href="documents/eu-design-015057911-0001.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-ivory-50 hover:text-gold-400 pt-1 transition">
                   <span data-i18n="open_pdf">Open PDF</span>
                   <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                 </a>
@@ -2899,7 +3050,7 @@
                   <i data-lucide="message-circle" class="w-5 h-5"></i>
                 </div>
                 <div>
-                  <p class="text-[11px] uppercase tracking-wider text-ivory-200/70">WhatsApp / Phone</p>
+                  <p class="text-xs uppercase tracking-wider text-ivory-200/70">WhatsApp / Phone</p>
                   <p class="font-semibold text-sm">+86 137 9328 8345</p>
                 </div>
               </div>
@@ -2912,11 +3063,11 @@
                   <i data-lucide="mail" class="w-5 h-5"></i>
                 </div>
                 <div>
-                  <p class="text-[11px] uppercase tracking-wider text-forest-700/60" data-i18n="email_label">Email</p>
+                  <p class="text-xs uppercase tracking-wider text-forest-700/80" data-i18n="email_label">Email</p>
                   <p class="font-semibold text-sm text-forest-900">jiyucheng480990@gmail.com</p>
                 </div>
               </div>
-              <i data-lucide="arrow-up-right" class="w-4 h-4 text-forest-700/60"></i>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-forest-700/80"></i>
             </a>
 
             <a href="https://www.facebook.com/p/Velnora-Phone-Cases-61596040974393/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl bg-white border border-ivory-200 hover:border-forest-900/40 transition">
@@ -2925,11 +3076,11 @@
                   <i data-lucide="globe" class="w-5 h-5"></i>
                 </div>
                 <div>
-                  <p class="text-[11px] uppercase tracking-wider text-forest-700/60">Facebook Page</p>
+                  <p class="text-xs uppercase tracking-wider text-forest-700/80">Facebook Page</p>
                   <p class="font-semibold text-sm text-forest-900">Velnora Phone Cases</p>
                 </div>
               </div>
-              <i data-lucide="arrow-up-right" class="w-4 h-4 text-forest-700/60"></i>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-forest-700/80"></i>
             </a>
           </div>
         </div>
@@ -2990,7 +3141,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
       <div class="flex items-center gap-3">
         <span class="text-base font-semibold tracking-[0.22em] text-ivory-50">VELNORA</span>
-        <span class="text-ivory-200/40">|</span>
+        <span class="text-ivory-200/75">|</span>
         <span data-i18n="footer_tag">Protection Meets Smart Innovation.</span>
       </div>
       <div class="flex flex-wrap items-center gap-4">
@@ -3013,7 +3164,7 @@
         <div class="md:col-span-7 space-y-3">
           <div class="relative aspect-square rounded-xl bg-ivory-50 border border-ivory-200 overflow-hidden flex items-center justify-center">
             <img decoding="async" loading="lazy" id="modal-main-img" src="" alt="VELNORA Product Photo" class="w-full h-full object-contain" />
-            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-forest-950/85 border border-gold-400/70 text-ivory-50 text-[10px] font-semibold tracking-[0.22em] uppercase pointer-events-none select-none shadow">VELNORA</span>
+            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-forest-950/85 border border-gold-400/70 text-ivory-50 text-xs font-semibold tracking-[0.22em] uppercase pointer-events-none select-none shadow">VELNORA</span>
             <button id="modal-prev" type="button" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 shadow flex items-center justify-center text-forest-900">
               <i data-lucide="chevron-left" class="w-4 h-4"></i>
             </button>
@@ -3064,7 +3215,7 @@
     <div class="bg-white w-full max-w-md h-full shadow-2xl flex flex-col">
       <div class="p-5 border-b border-ivory-200 flex items-center justify-between">
         <div>
-          <p class="text-[11px] font-semibold uppercase tracking-widest text-gold-600" data-i18n="drawer_eyebrow">WHOLESALE SHORTLIST</p>
+          <p class="text-xs font-semibold uppercase tracking-widest text-gold-600" data-i18n="drawer_eyebrow">WHOLESALE SHORTLIST</p>
           <h3 class="text-lg font-semibold text-forest-900" data-i18n="drawer_title">Your Enquiry List</h3>
         </div>
         <button id="close-drawer-btn" type="button" class="w-8 h-8 rounded-full bg-ivory-100 hover:bg-ivory-200 flex items-center justify-center text-forest-900">
@@ -3091,7 +3242,7 @@
     window.VELNORA_CATALOG = {"categories":[{"id":"motif-stripe","name":"3D Motif & Glitter Stripe","zh":"波点与闪粉条纹","description":"3D metallic & pearl relief motifs and fine-glitter vertical stripes with full-edge camera bezel protection."},{"id":"pearl","name":"Mother of Pearl","zh":"天然贝母","description":"Iridescent depth. A naturally distinctive finish."},{"id":"leather","name":"Leather Textures","zh":"皮革纹理","description":"Tactile finishes with a refined point of view."},{"id":"clear","name":"Clear Essentials","zh":"透明系列","description":"Clean lines. A fresh perspective on everyday protection."},{"id":"tortoise","name":"Tortoiseshell","zh":"玳瑁纹理","description":"Expressive patterns with timeless character."},{"id":"glitter","name":"Glitter & Shine","zh":"闪粉系列","description":"A little light. A lot of personality."},{"id":"faux-pearl","name":"Pearl Effects","zh":"仿贝母系列","description":"Soft colour and luminous, pearl-inspired patterns."},{"id":"aramid","name":"Aramid Fiber","zh":"芳纶纤维","description":"A distinctive woven look for a considered collection."},{"id":"carbon","name":"Carbon Fiber","zh":"碳纤维系列","description":"Rich texture with a technical aesthetic."},{"id":"rhinestone","name":"Rhinestone Details","zh":"水钻系列","description":"Sparkling accents. Standout details."},{"id":"mirror","name":"Mirror Finishes","zh":"镜面系列","description":"Reflective details made to catch the eye."},{"id":"holographic","name":"Holographic","zh":"幻彩电镀","description":"Colour that changes with your perspective."},{"id":"sublimation","name":"Sublimation Blanks","zh":"热转印系列","description":"A starting point for your creative collection."},{"id":"uv","name":"UV Print Blanks","zh":"UV 印刷系列","description":"Explore printable finishes for your next design."},{"id":"glass","name":"Glass Fiber","zh":"玻纤板系列","description":"Textured detail with a polished finish."}],"products":[{"id":"vn-1215-dt","code":"VN-1215-DT","category":"motif-stripe","name":"3D Dot & Motif Series (DT-01–DT-06)","zh":"3D 波点图案系列 (6款)","cover":"assets/inline/2f86d301e0c9c838.webp","photos":["assets/inline/2f86d301e0c9c838.webp","assets/inline/43420778f283035b.webp","assets/inline/82acd0cb09c11979.webp"]},{"id":"vn-1215-st","code":"VN-1215-ST","category":"motif-stripe","name":"Glitter Vertical Stripe Series (ST-01–ST-05)","zh":"闪粉竖条纹系列 (5款)","cover":"assets/inline/82acd0cb09c11979.webp","photos":["assets/inline/82acd0cb09c11979.webp","assets/inline/43420778f283035b.webp","assets/inline/2f86d301e0c9c838.webp"]},{"id":"vn-1215-all","code":"VN-1215-ALL","category":"motif-stripe","name":"Motif & Stripe Line Sheet (11 Designs)","zh":"波点 & 竖条纹 11 款新品册","fit":"contain","cover":"assets/inline/43420778f283035b.webp","photos":["assets/inline/43420778f283035b.webp","assets/inline/2f86d301e0c9c838.webp","assets/inline/82acd0cb09c11979.webp"]},{"id":"223824778","code":"VN-24778","category":"faux-pearl","name":"Pearl Effects","zh":"仿贝母系列","cover":"assets/cover-223824778.webp?v=2","photos":["assets/photo-223824778-1.webp?v=2","assets/photo-223824778-2.webp?v=2","assets/photo-223824778-3.webp?v=2","assets/photo-223824778-4.webp?v=2"]},{"id":"223822726","code":"VN-22726","category":"leather","name":"Leather Textures","zh":"皮革纹理","cover":"assets/cover-223822726.webp?v=2","photos":["assets/photo-223822726-1.webp?v=2","assets/photo-223822726-2.webp?v=2","assets/photo-223822726-3.webp?v=2","assets/photo-223822726-4.webp?v=2"]},{"id":"223866961","code":"VN-66961","category":"tortoise","name":"Tortoiseshell","zh":"玳瑁纹理","cover":"assets/cover-223866961.webp?v=2","photos":["assets/photo-223866961-1.webp?v=2","assets/photo-223866961-2.webp?v=2","assets/photo-223866961-3.webp?v=2","assets/photo-223866961-4.webp?v=2"]},{"id":"223640794","code":"VN-40794","category":"pearl","name":"Mother of Pearl","zh":"天然贝母","cover":"assets/cover-223640794.webp?v=2","photos":["assets/photo-223640794-1.webp?v=2","assets/photo-223640794-2.webp?v=2","assets/photo-223640794-3.webp?v=2","assets/photo-223640794-4.webp?v=2","assets/photo-223640794-5.webp?v=2","assets/photo-223640794-6.webp?v=2","assets/photo-223640794-7.webp?v=2","assets/photo-223640794-8.webp?v=2","assets/photo-223640794-9.webp?v=2","assets/photo-223640794-10.webp?v=2","assets/photo-223640794-11.webp?v=2","assets/photo-223640794-12.webp?v=2","assets/photo-223640794-13.webp?v=2","assets/photo-223640794-14.webp?v=2"]},{"id":"224316843","code":"VN-16843","category":"clear","name":"Clear Essentials","zh":"透明系列","cover":"assets/cover-224316843.webp?v=2","photos":["assets/photo-224316843-1.webp?v=2","assets/photo-224316843-2.webp?v=2","assets/photo-224316843-3.webp?v=2","assets/photo-224316843-4.webp?v=2","assets/photo-224316843-5.webp?v=2","assets/photo-224316843-6.webp?v=2","assets/photo-224316843-7.webp?v=2","assets/photo-224316843-8.webp?v=2"]},{"id":"224642172","code":"VN-42172","category":"aramid","name":"Aramid Fiber","zh":"芳纶纤维","cover":"assets/cover-224642172.webp?v=2","photos":["assets/photo-224642172-1.webp?v=2","assets/photo-224642172-2.webp?v=2","assets/photo-224642172-3.webp?v=2","assets/photo-224642172-4.webp?v=2"]},{"id":"223603386","code":"VN-03386","category":"glitter","name":"Glitter & Shine","zh":"闪粉系列","cover":"assets/cover-223603386.webp?v=2","photos":["assets/photo-223603386-1.webp?v=2","assets/photo-223603386-2.webp?v=2","assets/photo-223603386-3.webp?v=2","assets/photo-223603386-4.webp?v=2","assets/photo-223603386-5.webp?v=2","assets/photo-223603386-6.webp?v=2","assets/photo-223603386-7.webp?v=2","assets/photo-223603386-8.webp?v=2","assets/photo-223603386-9.webp?v=2","assets/photo-223603386-10.webp?v=2","assets/photo-223603386-11.webp?v=2","assets/photo-223603386-12.webp?v=2","assets/photo-223603386-13.webp?v=2","assets/photo-223603386-14.webp?v=2","assets/photo-223603386-15.webp?v=2","assets/photo-223603386-16.webp?v=2","assets/photo-223603386-17.webp?v=2"]},{"id":"223824071","code":"VN-24071","category":"mirror","name":"Mirror Finishes","zh":"镜面系列","cover":"assets/cover-223824071.webp?v=2","photos":["assets/photo-223824071-1.webp?v=2","assets/photo-223824071-2.webp?v=2","assets/photo-223824071-3.webp?v=2","assets/photo-223824071-4.webp?v=2","assets/photo-223824071-5.webp?v=2","assets/photo-223824071-6.webp?v=2"]},{"id":"223824762","code":"VN-24762","category":"faux-pearl","name":"Pearl Effects","zh":"仿贝母系列","cover":"assets/cover-223824762.webp?v=2","photos":["assets/photo-223824762-1.webp?v=2","assets/photo-223824762-2.webp?v=2","assets/photo-223824762-3.webp?v=2","assets/photo-223824762-4.webp?v=2"]},{"id":"223823530","code":"VN-23530","category":"leather","name":"Leather Textures","zh":"皮革纹理","cover":"assets/cover-223823530.webp?v=2","photos":["assets/photo-223823530-1.webp?v=2","assets/photo-223823530-2.webp?v=2","assets/photo-223823530-3.webp?v=2","assets/photo-223823530-4.webp?v=2"]},{"id":"223867495","code":"VN-67495","category":"rhinestone","name":"Rhinestone Details","zh":"水钻系列","cover":"assets/cover-223867495.webp?v=2","photos":["assets/photo-223867495-1.webp?v=2","assets/photo-223867495-2.webp?v=2"]},{"id":"224323909","code":"VN-23909","category":"sublimation","name":"Sublimation Blanks","zh":"热转印系列","cover":"assets/cover-224323909.webp?v=2","photos":["assets/photo-224323909-1.webp?v=2","assets/photo-224323909-2.webp?v=2"]},{"id":"224940270","code":"VN-40270","category":"glass","name":"Glass Fiber","zh":"玻纤板系列","cover":"assets/cover-224940270.webp?v=2","photos":["assets/photo-224940270-1.webp?v=2","assets/photo-224940270-2.webp?v=2","assets/photo-224940270-3.webp?v=2","assets/photo-224940270-4.webp?v=2"]},{"id":"224323889","code":"VN-23889","category":"sublimation","name":"Sublimation Blanks","zh":"热转印系列","cover":"assets/cover-224323889.webp?v=2","photos":["assets/photo-224323889-1.webp?v=2","assets/photo-224323889-2.webp?v=2"]},{"id":"224323867","code":"VN-23867","category":"sublimation","name":"Sublimation Blanks","zh":"热转印系列","cover":"assets/cover-224323867.webp?v=2","photos":["assets/photo-224323867-1.webp?v=2","assets/photo-224323867-2.webp?v=2","assets/photo-224323867-3.webp?v=2","assets/photo-224323867-4.webp?v=2","assets/photo-224323867-5.webp?v=2","assets/photo-224323867-6.webp?v=2","assets/photo-224323867-7.webp?v=2","assets/photo-224323867-8.webp?v=2","assets/photo-224323867-9.webp?v=2","assets/photo-224323867-10.webp?v=2"]},{"id":"224323830","code":"VN-23830","category":"sublimation","name":"Sublimation Blanks","zh":"热转印系列","cover":"assets/cover-224323830.webp?v=2","photos":["assets/photo-224323830-1.webp?v=2","assets/photo-224323830-2.webp?v=2"]},{"id":"224323845","code":"VN-23845","category":"sublimation","name":"Sublimation Blanks","zh":"热转印系列","cover":"assets/cover-224323845.webp?v=2","photos":["assets/photo-224323845-1.webp?v=2","assets/photo-224323845-2.webp?v=2","assets/photo-224323845-3.webp?v=2","assets/photo-224323845-4.webp?v=2"]},{"id":"223867754","code":"VN-67754","category":"rhinestone","name":"Rhinestone Details","zh":"水钻系列","cover":"assets/cover-223867754.webp?v=2","photos":["assets/photo-223867754-1.webp?v=2","assets/photo-223867754-2.webp?v=2","assets/photo-223867754-3.webp?v=2","assets/photo-223867754-4.webp?v=2","assets/photo-223867754-5.webp?v=2"]},{"id":"223867479","code":"VN-67479","category":"rhinestone","name":"Rhinestone Details","zh":"水钻系列","cover":"assets/cover-223867479.webp?v=2","photos":["assets/photo-223867479-1.webp?v=2","assets/photo-223867479-2.webp?v=2"]},{"id":"223867467","code":"VN-67467","category":"rhinestone","name":"Rhinestone Details","zh":"水钻系列","cover":"assets/cover-223867467.webp?v=2","photos":["assets/photo-223867467-1.webp?v=2","assets/photo-223867467-2.webp?v=2"]},{"id":"223867453","code":"VN-67453","category":"rhinestone","name":"Rhinestone Details","zh":"水钻系列","cover":"assets/cover-223867453.webp?v=2","photos":["assets/photo-223867453-1.webp?v=2","assets/photo-223867453-2.webp?v=2"]},{"id":"223633186","code":"VN-33186","category":"pearl","name":"Mother of Pearl","zh":"天然贝母","cover":"assets/cover-223633186.webp?v=2","photos":["assets/photo-223633186-1.webp?v=2","assets/photo-223633186-2.webp?v=2","assets/photo-223633186-3.webp?v=2","assets/photo-223633186-4.webp?v=2","assets/photo-223633186-5.webp?v=2","assets/photo-223633186-6.webp?v=2","assets/photo-223633186-7.webp?v=2","assets/photo-223633186-8.webp?v=2","assets/photo-223633186-9.webp?v=2","assets/photo-223633186-10.webp?v=2","assets/photo-223633186-11.webp?v=2","assets/photo-223633186-12.webp?v=2","assets/photo-223633186-13.webp?v=2","assets/photo-223633186-14.webp?v=2"]},{"id":"223633157","code":"VN-33157","category":"pearl","name":"Mother of Pearl","zh":"天然贝母","cover":"assets/cover-223633157.webp?v=2","photos":["assets/photo-223633157-1.webp?v=2","assets/photo-223633157-2.webp?v=2","assets/photo-223633157-3.webp?v=2","assets/photo-223633157-4.webp?v=2","assets/photo-223633157-5.webp?v=2","assets/photo-223633157-6.webp?v=2","assets/photo-223633157-7.webp?v=2","assets/photo-223633157-8.webp?v=2","assets/photo-223633157-9.webp?v=2","assets/photo-223633157-10.webp?v=2","assets/photo-223633157-11.webp?v=2","assets/photo-223633157-12.webp?v=2","assets/photo-223633157-13.webp?v=2","assets/photo-223633157-14.webp?v=2"]},{"id":"223633135","code":"VN-33135","category":"pearl","name":"Mother of Pearl","zh":"天然贝母","cover":"assets/cover-223633135.webp?v=2","photos":["assets/photo-223633135-1.webp?v=2","assets/photo-223633135-2.webp?v=2","assets/photo-223633135-3.webp?v=2","assets/photo-223633135-4.webp?v=2","assets/photo-223633135-5.webp?v=2","assets/photo-223633135-6.webp?v=2","assets/photo-223633135-7.webp?v=2","assets/photo-223633135-8.webp?v=2","assets/photo-223633135-9.webp?v=2","assets/photo-223633135-10.webp?v=2","assets/photo-223633135-11.webp?v=2","assets/photo-223633135-12.webp?v=2","assets/photo-223633135-13.webp?v=2","assets/photo-223633135-14.webp?v=2"]},{"id":"224322672","code":"VN-22672","category":"uv","name":"UV Print Blanks","zh":"UV 印刷系列","cover":"assets/cover-224322672.webp?v=2","photos":["assets/photo-224322672-1.webp?v=2"]},{"id":"224322651","code":"VN-22651","category":"uv","name":"UV Print Blanks","zh":"UV 印刷系列","cover":"assets/cover-224322651.webp?v=2","photos":["assets/photo-224322651-1.webp?v=2","assets/photo-224322651-2.webp?v=2","assets/photo-224322651-3.webp?v=2","assets/photo-224322651-4.webp?v=2","assets/photo-224322651-5.webp?v=2","assets/photo-224322651-6.webp?v=2","assets/photo-224322651-7.webp?v=2","assets/photo-224322651-8.webp?v=2"]},{"id":"224322618","code":"VN-22618","category":"uv","name":"UV Print Blanks","zh":"UV 印刷系列","cover":"assets/cover-224322618.webp?v=2","photos":["assets/photo-224322618-1.webp?v=2"]},{"id":"224322562","code":"VN-22562","category":"uv","name":"UV Print Blanks","zh":"UV 印刷系列","cover":"assets/cover-224322562.webp?v=2","photos":["assets/photo-224322562-1.webp?v=2","assets/photo-224322562-2.webp?v=2"]},{"id":"223866923","code":"VN-66923","category":"tortoise","name":"Tortoiseshell","zh":"玳瑁纹理","cover":"assets/cover-223866923.webp?v=2","photos":["assets/photo-223866923-1.webp?v=2","assets/photo-223866923-2.webp?v=2","assets/photo-223866923-3.webp?v=2","assets/photo-223866923-4.webp?v=2"]},{"id":"223822702","code":"VN-22702","category":"leather","name":"Leather Textures","zh":"皮革纹理","cover":"assets/cover-223822702.webp?v=2","photos":["assets/photo-223822702-1.webp?v=2","assets/photo-223822702-2.webp?v=2","assets/photo-223822702-3.webp?v=2","assets/photo-223822702-4.webp?v=2"]},{"id":"224421560","code":"VN-21560","category":"holographic","name":"Holographic","zh":"幻彩电镀","cover":"assets/cover-224421560.webp?v=2","photos":["assets/photo-224421560-1.webp?v=2","assets/photo-224421560-2.webp?v=2","assets/photo-224421560-3.webp?v=2","assets/photo-224421560-4.webp?v=2"]},{"id":"224320423","code":"VN-20423","category":"carbon","name":"Carbon Fiber","zh":"碳纤维系列","cover":"assets/cover-224320423.webp?v=2","photos":["assets/photo-224320423-1.webp?v=2","assets/photo-224320423-2.webp?v=2","assets/photo-224320423-3.webp?v=2","assets/photo-224320423-4.webp?v=2"]},{"id":"223824773","code":"VN-24773","category":"faux-pearl","name":"Pearl Effects","zh":"仿贝母系列","cover":"assets/cover-223824773.webp?v=2","photos":["assets/photo-223824773-1.webp?v=2","assets/photo-223824773-2.webp?v=2","assets/photo-223824773-3.webp?v=2","assets/photo-223824773-4.webp?v=2"]},{"id":"223824734","code":"VN-24734","category":"faux-pearl","name":"Pearl Effects","zh":"仿贝母系列","cover":"assets/cover-223824734.webp?v=2","photos":["assets/photo-223824734-1.webp?v=2","assets/photo-223824734-2.webp?v=2","assets/photo-223824734-3.webp?v=2","assets/photo-223824734-4.webp?v=2"]},{"id":"223603420","code":"VN-03420","category":"glitter","name":"Glitter & Shine","zh":"闪粉系列","cover":"assets/cover-223603420.webp?v=2","photos":["assets/photo-223603420-2.webp?v=2","assets/photo-223603420-3.webp?v=2","assets/photo-223603420-4.webp?v=2","assets/photo-223603420-5.webp?v=2","assets/photo-223603420-6.webp?v=2","assets/photo-223603420-7.webp?v=2","assets/photo-223603420-8.webp?v=2","assets/photo-223603420-9.webp?v=2","assets/photo-223603420-10.webp?v=2","assets/photo-223603420-11.webp?v=2","assets/photo-223603420-12.webp?v=2","assets/photo-223603420-13.webp?v=2","assets/photo-223603420-14.webp?v=2","assets/photo-223603420-15.webp?v=2","assets/photo-223603420-16.webp?v=2","assets/photo-223603420-17.webp?v=2","assets/photo-223603420-18.webp?v=2"]},{"id":"223603405","code":"VN-03405","category":"glitter","name":"Glitter & Shine","zh":"闪粉系列","cover":"assets/cover-223603405.webp?v=2","photos":["assets/photo-223603405-1.webp?v=2","assets/photo-223603405-2.webp?v=2","assets/photo-223603405-3.webp?v=2","assets/photo-223603405-4.webp?v=2","assets/photo-223603405-5.webp?v=2","assets/photo-223603405-6.webp?v=2","assets/photo-223603405-7.webp?v=2","assets/photo-223603405-8.webp?v=2","assets/photo-223603405-9.webp?v=2","assets/photo-223603405-10.webp?v=2","assets/photo-223603405-11.webp?v=2","assets/photo-223603405-12.webp?v=2","assets/photo-223603405-13.webp?v=2","assets/photo-223603405-14.webp?v=2","assets/photo-223603405-15.webp?v=2","assets/photo-223603405-16.webp?v=2","assets/photo-223603405-17.webp?v=2"]},{"id":"223603360","code":"VN-03360","category":"glitter","name":"Glitter & Shine","zh":"闪粉系列","cover":"assets/cover-223603360.webp?v=2","photos":["assets/photo-223603360-2.webp?v=2","assets/photo-223603360-3.webp?v=2","assets/photo-223603360-4.webp?v=2","assets/photo-223603360-5.webp?v=2","assets/photo-223603360-6.webp?v=2","assets/photo-223603360-7.webp?v=2","assets/photo-223603360-8.webp?v=2","assets/photo-223603360-9.webp?v=2","assets/photo-223603360-10.webp?v=2","assets/photo-223603360-11.webp?v=2","assets/photo-223603360-12.webp?v=2","assets/photo-223603360-13.webp?v=2","assets/photo-223603360-14.webp?v=2","assets/photo-223603360-15.webp?v=2","assets/photo-223603360-16.webp?v=2","assets/photo-223603360-17.webp?v=2","assets/photo-223603360-18.webp?v=2"]},{"id":"223867971","code":"VN-67971","category":"clear","name":"Clear Essentials","zh":"透明系列","cover":"assets/cover-223867971.webp?v=2","photos":["assets/photo-223867971-1.webp?v=2","assets/photo-223867971-2.webp?v=2","assets/photo-223867971-3.webp?v=2","assets/photo-223867971-4.webp?v=2","assets/photo-223867971-5.webp?v=2","assets/photo-223867971-6.webp?v=2"]},{"id":"223867960","code":"VN-67960","category":"clear","name":"Clear Essentials","zh":"透明系列","cover":"assets/cover-223867960.webp?v=2","photos":["assets/photo-223867960-1.webp?v=2","assets/photo-223867960-2.webp?v=2","assets/photo-223867960-3.webp?v=2","assets/photo-223867960-4.webp?v=2"]},{"id":"224316731","code":"VN-16731","category":"clear","name":"Clear Essentials","zh":"透明系列","cover":"assets/cover-224316731.webp?v=2","photos":["assets/photo-224316731-1.webp?v=2","assets/photo-224316731-2.webp?v=2","assets/photo-224316731-3.webp?v=2","assets/photo-224316731-4.webp?v=2","assets/photo-224316731-5.webp?v=2","assets/photo-224316731-6.webp?v=2","assets/photo-224316731-7.webp?v=2","assets/photo-224316731-8.webp?v=2","assets/photo-224316731-9.webp?v=2","assets/photo-224316731-10.webp?v=2"]},{"id":"223824063","code":"VN-24063","category":"mirror","name":"Mirror Finishes","zh":"镜面系列","cover":"assets/cover-223824063.webp?v=2","photos":["assets/photo-223824063-1.webp?v=2","assets/photo-223824063-2.webp?v=2","assets/photo-223824063-3.webp?v=2","assets/photo-223824063-4.webp?v=2","assets/photo-223824063-5.webp?v=2","assets/photo-223824063-6.webp?v=2"]},{"id":"223824054","code":"VN-24054","category":"mirror","name":"Mirror Finishes","zh":"镜面系列","cover":"assets/cover-223824054.webp?v=2","photos":["assets/photo-223824054-1.webp?v=2","assets/photo-223824054-2.webp?v=2","assets/photo-223824054-3.webp?v=2","assets/photo-223824054-4.webp?v=2","assets/photo-223824054-5.webp?v=2","assets/photo-223824054-6.webp?v=2"]},{"id":"223824041","code":"VN-24041","category":"mirror","name":"Mirror Finishes","zh":"镜面系列","cover":"assets/cover-223824041.webp?v=2","photos":["assets/photo-223824041-1.webp?v=2","assets/photo-223824041-2.webp?v=2","assets/photo-223824041-3.webp?v=2","assets/photo-223824041-4.webp?v=2","assets/photo-223824041-5.webp?v=2","assets/photo-223824041-6.webp?v=2"]}]};
 
 
-    const IMG_BASE = 'https://velnora-phone-cases.netlify.app/';
+    const IMG_BASE = '';
     const resolveImgUrl = (u) => (!u ? '' : (u.startsWith('data:') || u.startsWith('http://') || u.startsWith('https://') || u.startsWith('/') || u.startsWith('assets/inline/') ? u : IMG_BASE + u));
 
     const CASE_GALLERY = [
@@ -5090,7 +5241,7 @@
 
       document.getElementById('pb-spec-grid').innerHTML = spec.rows.map(r => `
         <div class="py-2 border-b border-ivory-100">
-          <p class="text-[11px] uppercase tracking-wider text-forest-700/65">${r.k[state.lang] || r.k.en}</p>
+          <p class="text-xs uppercase tracking-wider text-forest-700/80">${r.k[state.lang] || r.k.en}</p>
           <p class="font-medium text-forest-900 mt-0.5">${r.v}</p>
         </div>
       `).join('');
@@ -5151,7 +5302,7 @@
         : 'px-3.5 py-1.5 rounded-full text-forest-800/75 hover:text-forest-900 transition-all';
       document.getElementById('sg-spec-grid').innerHTML = spec.rows.map(r => `
         <div class="py-2 border-b border-ivory-100">
-          <p class="text-[11px] uppercase tracking-wider text-forest-700/65">${r.k[state.lang] || r.k.en}</p>
+          <p class="text-xs uppercase tracking-wider text-forest-700/80">${r.k[state.lang] || r.k.en}</p>
           <p class="font-medium text-forest-900 mt-0.5">${r.v}</p>
         </div>
       `).join('');
@@ -5168,7 +5319,7 @@
         ? 'px-2.5 py-1 rounded-full bg-forest-900 text-ivory-50 transition'
         : 'px-2.5 py-1 rounded-full text-forest-800/75 hover:text-forest-900 transition';
       document.getElementById('sg-compat-list').innerHTML = list.map(m =>
-        `<span class="px-2.5 py-1 rounded-full bg-white border border-ivory-200 text-[11px] font-medium text-forest-800">${m}</span>`
+        `<span class="px-2.5 py-1 rounded-full bg-white border border-ivory-200 text-xs font-medium text-forest-800">${m}</span>`
       ).join('');
     }
 
@@ -5725,7 +5876,7 @@
       if (!grid) return;
       grid.innerHTML = rows.map(([label, val]) => `
         <div class="p-3.5 rounded-xl bg-white border border-ivory-200">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-gold-600 mb-1">${label}</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-gold-600 mb-1">${label}</p>
           <p class="text-xs sm:text-[13px] font-medium text-forest-900 leading-snug">${val}</p>
         </div>
       `).join('');
@@ -5791,7 +5942,7 @@
       if (!grid) return;
       grid.innerHTML = rows.map(([label, val]) => `
         <div class="p-3.5 rounded-xl bg-ivory-50 border border-ivory-200">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-gold-600 mb-1">${label}</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-gold-600 mb-1">${label}</p>
           <p class="text-xs sm:text-[13px] font-medium text-forest-900 leading-snug">${val}</p>
         </div>
       `).join('');
@@ -5857,7 +6008,7 @@
       if (!grid) return;
       grid.innerHTML = rows.map(([label, val]) => `
         <div class="p-3.5 rounded-xl bg-white border border-ivory-200">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-gold-600 mb-1">${label}</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-gold-600 mb-1">${label}</p>
           <p class="text-xs sm:text-[13px] font-medium text-forest-900 leading-snug">${val}</p>
         </div>
       `).join('');
@@ -5924,7 +6075,7 @@
       if (!grid) return;
       grid.innerHTML = rows.map(([label, val]) => `
         <div class="p-3.5 rounded-xl bg-ivory-50 border border-ivory-200">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-gold-600 mb-1">${label}</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-gold-600 mb-1">${label}</p>
           <p class="text-xs sm:text-[13px] font-medium text-forest-900 leading-snug">${val}</p>
         </div>
       `).join('');
@@ -5999,7 +6150,7 @@
       if (!grid) return;
       grid.innerHTML = rows.map(([label, val]) => `
         <div class="p-3.5 rounded-xl bg-white border border-ivory-200">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-gold-600 mb-1">${label}</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-gold-600 mb-1">${label}</p>
           <p class="text-xs sm:text-[13px] font-medium text-forest-900 leading-snug">${val}</p>
         </div>
       `).join('');
@@ -6073,7 +6224,7 @@
       if (!grid) return;
       grid.innerHTML = rows.map(([label, val]) => `
         <div class="p-3.5 rounded-xl bg-ivory-50 border border-ivory-200">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-gold-600 mb-1">${label}</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-gold-600 mb-1">${label}</p>
           <p class="text-xs sm:text-[13px] font-medium text-forest-900 leading-snug">${val}</p>
         </div>
       `).join('');
@@ -6148,7 +6299,7 @@
       if (!grid) return;
       grid.innerHTML = rows.map(([label, val]) => `
         <div class="p-3.5 rounded-xl bg-white border border-ivory-200">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-gold-600 mb-1">${label}</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-gold-600 mb-1">${label}</p>
           <p class="text-xs sm:text-[13px] font-medium text-forest-900 leading-snug">${val}</p>
         </div>
       `).join('');
@@ -6223,7 +6374,7 @@
       if (!grid) return;
       grid.innerHTML = rows.map(([label, val]) => `
         <div class="p-3.5 rounded-xl bg-ivory-50 border border-ivory-200">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-gold-600 mb-1">${label}</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-gold-600 mb-1">${label}</p>
           <p class="text-xs sm:text-[13px] font-medium text-forest-900 leading-snug">${val}</p>
         </div>
       `).join('');
@@ -6298,7 +6449,7 @@
       if (!grid) return;
       grid.innerHTML = rows.map(([label, val]) => `
         <div class="p-3.5 rounded-xl bg-white border border-ivory-200">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-gold-600 mb-1">${label}</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-gold-600 mb-1">${label}</p>
           <p class="text-xs sm:text-[13px] font-medium text-forest-900 leading-snug">${val}</p>
         </div>
       `).join('');
@@ -6399,7 +6550,7 @@
       const rows = SMART_SPECS[ed][state.lang] || SMART_SPECS[ed].en;
       document.getElementById('smart-spec-grid').innerHTML = rows.map(([k, v]) => `
         <div class="p-3.5 rounded-xl bg-ivory-50 border border-ivory-200/80">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-gold-600 mb-1">${k}</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-gold-600 mb-1">${k}</p>
           <p class="text-xs text-forest-900 font-medium leading-relaxed">${v}</p>
         </div>
       `).join('');
@@ -6464,13 +6615,13 @@
           <article class="group bg-white rounded-2xl border border-ivory-200 overflow-hidden hover:shadow-md hover:border-forest-900/25 transition flex flex-col">
             <button type="button" data-open-prod="${p.id}" class="relative aspect-[4/5] bg-ivory-50 overflow-hidden w-full text-left">
               <img src="${resolveImgUrl(p.cover)}" alt="VELNORA ${p.name} ${p.code}" loading="lazy" class="w-full h-full ${p.fit === 'contain' ? 'object-contain bg-[#F6F3EC] p-2' : 'object-cover'} group-hover:scale-[1.03] transition-transform duration-500" />
-              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-white/90 text-forest-900 text-[10px] font-medium shadow-xs">${p.photos.length} ${t('photos_word')}</span>
-              <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-forest-950/85 border border-gold-400/70 text-ivory-50 text-[9px] font-semibold tracking-[0.2em] uppercase pointer-events-none select-none shadow-sm">VELNORA</span>
+              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-white/90 text-forest-900 text-xs font-medium shadow-xs">${p.photos.length} ${t('photos_word')}</span>
+              <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-forest-950/85 border border-gold-400/70 text-ivory-50 text-xs font-semibold tracking-[0.2em] uppercase pointer-events-none select-none shadow-sm">VELNORA</span>
             </button>
             <div class="p-3.5 flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <p class="text-xs font-semibold text-forest-900 truncate">${catTitle}</p>
-                <p class="text-[11px] font-mono text-forest-700/70">${p.code}</p>
+                <p class="text-xs font-mono text-forest-700/70">${p.code}</p>
               </div>
               <button type="button" data-toggle-shortlist="${p.code}" class="w-8 h-8 rounded-full shrink-0 flex items-center justify-center transition ${inList ? 'bg-gold-500 text-forest-950' : 'bg-ivory-100 hover:bg-forest-900 hover:text-ivory-50 text-forest-900'}" title="${t('add_to_enquiry')}">
                 <i data-lucide="${inList ? 'check' : 'plus'}" class="w-4 h-4"></i>
@@ -6572,7 +6723,7 @@
             <p class="text-xs font-mono font-semibold text-gold-600">${item.code}</p>
             <p class="text-sm font-medium text-forest-900 truncate">${item.name}</p>
           </div>
-          <button type="button" data-remove-idx="${i}" class="p-1.5 rounded-lg text-forest-700/60 hover:text-red-600 hover:bg-red-50 transition" aria-label="Remove">
+          <button type="button" data-remove-idx="${i}" class="p-1.5 rounded-lg text-forest-700/80 hover:text-red-600 hover:bg-red-50 transition" aria-label="Remove">
             <i data-lucide="trash-2" class="w-4 h-4"></i>
           </button>
         </div>
@@ -7116,6 +7267,18 @@
       applyLanguage('en');
       lucide.createIcons();
     });
+  </script>
+  <script>
+    (function () {
+      var hdr = document.getElementById('velnora-header');
+      if (!hdr) return;
+      var onScroll = function () {
+        if (window.scrollY > 12) hdr.classList.add('is-scrolled');
+        else hdr.classList.remove('is-scrolled');
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
   </script>
 </body>
 </html>
