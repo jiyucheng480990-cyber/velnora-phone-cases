@@ -421,7 +421,15 @@
         transition-duration: 0.01ms !important;
       }
     }
-  </style>
+  
+  /* Smooth image load transition (prevents abrupt pop-in delay look) */
+  img { transition: opacity 0.25s ease; }
+  .aspect-square, .aspect-\[4\/3\], .aspect-\[5\/4\] {
+    background-color: #10231F;
+  }
+  .bg-\[\#F5F3EE\] { background-color: #F5F3EE !important; }
+
+</style>
 
   <style id="velnora-apple-bright-luxury">
     :root {
@@ -880,6 +888,8 @@
           <button type="button" data-lang="zh" class="lang-btn whitespace-nowrap px-2 py-1 rounded-full transition-all text-forest-800/70 hover:text-forest-900">中文</button>
           <button type="button" data-lang="de" class="lang-btn whitespace-nowrap px-2 py-1 rounded-full transition-all text-forest-800/70 hover:text-forest-900">DE</button>
           <button type="button" data-lang="fr" class="lang-btn whitespace-nowrap px-2 py-1 rounded-full transition-all text-forest-800/70 hover:text-forest-900">FR</button>
+          <button type="button" data-lang="pt" class="lang-btn whitespace-nowrap px-2 py-1 rounded-full transition-all text-forest-800/70 hover:text-forest-900">PT</button>
+          <button type="button" data-lang="ar" class="lang-btn whitespace-nowrap px-2 py-1 rounded-full transition-all text-forest-800/70 hover:text-forest-900">AR</button>
         </div>
 
         <!-- Enquiry Shortlist Trigger -->
@@ -988,7 +998,7 @@
                 <div class="flex-1 min-w-0 w-full">
                   <div class="flex items-center justify-between gap-2 mb-1.5">
                     <span class="text-xs font-semibold uppercase tracking-[0.14em] text-gold-600" data-i18n="hero_c1_tag">01 · NEW · AI TRANSLATION</span>
-                    <button type="button" onclick="if(typeof openLightbox==='function'){openLightbox(state.lang==='zh'?'assets/k1l/k1l-01-hero-zh.webp':'assets/k1l/k1l-01-hero.webp', 'VELNORA AI Smart Translation Phone Case (Dual Built-In Earbuds)');}" class="text-xs text-[#5C697C] hover:text-forest-950 inline-flex items-center gap-1" title="Zoom">
+                    <button type="button" onclick="if(typeof openLightbox==='function'){openLightbox(getK1lSrc(K1L_GALLERY[0]), 'VELNORA AI Smart Translation Phone Case (Dual Built-In Earbuds)');}" class="text-xs text-[#5C697C] hover:text-forest-950 inline-flex items-center gap-1" title="Zoom">
                       <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
                     </button>
                   </div>
@@ -1271,7 +1281,7 @@
           <div class="lg:col-span-6">
             <div class="bg-white rounded-3xl p-4 sm:p-6 border border-ivory-200 shadow-sm">
               <div class="relative aspect-square rounded-2xl overflow-hidden bg-forest-950 flex items-center justify-center group">
-                <img decoding="async" loading="lazy" id="k1l-main-img" src="assets/k1l/k1l-01-hero.webp" alt="VELNORA AI Smart Translation Phone Case with Dual Built-In Earbuds (Leather Edition)" class="w-full h-full object-contain cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.02]" />
+                <img decoding="async" loading="eager" decoding="async" id="k1l-main-img" src="assets/k1l/k1l-01-hero.webp" alt="VELNORA AI Smart Translation Phone Case with Dual Built-In Earbuds (Leather Edition)" class="w-full h-full object-contain cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.02]" />
                 <button id="k1l-prev-btn" type="button" aria-label="Previous image" class="hig-touch-target absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-forest-950/80 hover:bg-forest-900 border border-white/15 flex items-center justify-center text-ivory-50 shadow-md transition">
                   <i data-lucide="chevron-left" class="w-5 h-5"></i>
                 </button>
@@ -1353,6 +1363,43 @@
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- 4-in-1 Emerald Architectural Pillars Band -->
+        <div class="mt-10 rounded-3xl bg-forest-950 text-ivory-50 p-6 sm:p-8 lg:p-10 border border-gold-500/30 shadow-lg">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400" data-i18n="k1l_pillars_eyebrow">4-IN-1 HARDWARE ARCHITECTURE</p>
+              <h3 class="font-serif text-2xl sm:text-3xl text-ivory-50 mt-1" data-i18n="k1l_pillars_title">One Case. Four Everyday Superpowers.</h3>
+            </div>
+            <span class="text-xs font-medium text-gold-400/90 border border-gold-400/35 bg-gold-500/10 rounded-full px-3 py-1 self-start sm:self-auto" data-i18n="k1l_pillars_tag">No Monthly / Annual Fee</span>
+          </div>
+          <div id="k1l-pillars-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+
+        <!-- 3-Column Feature Deep-Dive: Translation / Acoustics & Touch / Charging & Docks -->
+        <div id="k1l-deep-dive" class="mt-8 grid md:grid-cols-3 gap-5"></div>
+
+        <!-- Full 12-Row Technical Specification Table -->
+        <div class="mt-8 rounded-3xl bg-white border border-ivory-200 p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-ivory-200">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gold-600" data-i18n="k1l_table_eyebrow">TECHNICAL SPECIFICATIONS · VN-AI-K1L</p>
+              <h3 class="font-serif text-xl sm:text-2xl text-forest-950 mt-1" data-i18n="k1l_table_title">Complete Hardware Parameter Sheet</h3>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-ivory-100 border border-ivory-200 text-forest-900 text-xs font-semibold" data-i18n="quote_on_request">Quote on Request</span>
+          </div>
+          <div id="k1l-full-table" class="grid sm:grid-cols-2 gap-x-8 gap-y-2"></div>
+        </div>
+
+        <!-- Mobile Quick-Jump Strip (only visible on tablet/mobile) -->
+        <div class="mt-6 lg:hidden flex items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1">
+          <a href="#pixel-studio" class="shrink-0 px-3.5 py-2 rounded-full bg-forest-900 text-ivory-50 text-xs font-semibold" data-i18n="nav_pixel_studio">16×16 Studio</a>
+          <a href="#pixel-case" class="shrink-0 px-3.5 py-2 rounded-full bg-white border border-ivory-200 text-forest-900 text-xs font-semibold" data-i18n="nav_pixel_case">Pixel Cases</a>
+          <a href="#smart-touch-case" class="shrink-0 px-3.5 py-2 rounded-full bg-white border border-ivory-200 text-forest-900 text-xs font-semibold" data-i18n="nav_smart_screen">E-Ink &amp; Touch</a>
+          <a href="#power-bank" class="shrink-0 px-3.5 py-2 rounded-full bg-white border border-ivory-200 text-forest-900 text-xs font-semibold" data-i18n="nav_power_bank">Power Bank</a>
+          <a href="#classic-cases" class="shrink-0 px-3.5 py-2 rounded-full bg-white border border-ivory-200 text-forest-900 text-xs font-semibold" data-i18n="nav_classic">Classic (46)</a>
+          <a href="#factory" class="shrink-0 px-3.5 py-2 rounded-full bg-white border border-ivory-200 text-forest-900 text-xs font-semibold" data-i18n="nav_factory">Factory</a>
         </div>
       </div>
     </section>
@@ -3564,7 +3611,7 @@
     const SCULPT_GALLERY = [{"key": "chronos", "src": "assets/inline/de16d3dc72fe9983.webp", "caption": {"en": "VELNORA Chronos Watch-Dial Edition — Frameless CNC Aluminum with Fluted Gold Bezel (Deep Navy / Lunar Silver / Cosmic Orange)", "zh": "VELNORA 腕表表盘镂空金属壳 — CNC 铝合金无边框设计配金色齿纹表圈（星瀚蓝 / 皓月银 / 星宇橙）", "de": "VELNORA Chronos Zifferblatt-Edition — Rahmenloses CNC-Aluminium mit geriffelter Goldlünette", "fr": "Édition Cadran Chronos VELNORA — Aluminium CNC sans cadre avec lunette dorée cannelée"}}, {"key": "skeleton", "src": "assets/inline/cfa9d82f15fd941d.webp", "caption": {"en": "Skeletonized Frameless Chassis — Hollow CNC Aluminum Alloy with 4-Corner Shock-Absorbing Impact Guards", "zh": "镂空无边框金属骨架 — 精密中空铝合金结构，四角加固防摔护角兼顾裸机散热手感", "de": "Skelettiertes Rahmenloses Chassis — CNC-Aluminiumlegierung mit 4-Ecken-Aufprallschutz", "fr": "Châssis Squelette Sans Cadre — Alliage d'aluminium CNC ajouré avec 4 coins antichoc"}}, {"key": "skull_angle", "src": "assets/inline/56087ebe3adff186.webp", "caption": {"en": "VELNORA Cyber Skull Relief Edition — 3D CNC-Machined Sculptural Aluminum with Open-Side Bare-Metal Grip", "zh": "VELNORA 立体骷髅浮雕金属壳 — 3D CNC 精雕几何骷髅背板，无边框裸机金属握持手感", "de": "VELNORA Cyber Skull Relief-Edition — 3D-CNC-gefrästes Aluminium mit offenem Rahmen-Griff", "fr": "Édition Relief Crâne Cyber VELNORA — Aluminium sculpté CNC 3D à prise en main ouverte"}}, {"key": "skull_lineup", "src": "assets/inline/003fb1bbb63ffa70.webp", "caption": {"en": "Three Anodized Metallic Finishes — Deep Navy, Lunar Silver & Cosmic Orange with Raised Camera Frame", "zh": "三款阳极氧化金属配色 — 深邃星瀚蓝、皓月银与星宇橙，加高镜头全框保护", "de": "Drei Eloxierte Metallfarben — Tiefblau, Lunar Silber & Cosmic Orange mit erhöhtem Kamerarahmen", "fr": "Trois Finitions Métalliques Anodisées — Bleu Nuit, Argent Lunaire et Orange Cosmique"}}];
     const P1_GALLERY = [{"key": "lineup", "src": "assets/inline/9dd2f0c34d4b87af.webp", "caption": {"en": "VELNORA P1 Smart Rear-Screen Case — 4 Finishes (Cosmic Orange / Crystal Clear / Obsidian Black / Titanium Gray) & Retail Box", "zh": "VELNORA P1 智能后置小屏手机壳 — 橙色 / 透明 / 黑色 / 灰色四色可选及 VELNORA 定制包装", "de": "VELNORA P1 Smart-Rückdisplay-Hülle — 4 Farben (Orange / Transparent / Schwarz / Grau) mit Verpackung", "fr": "Coque Écran Arrière Intelligent P1 VELNORA — 4 Coloris (Orange / Transparent / Noir / Gris) et Coffret"}}, {"key": "screen", "src": "assets/inline/f418a89475a819b2.webp", "caption": {"en": "Built-In Rear Smart Mini-Screen — Live Notifications, One-Tap Voice Recorder, Camera Preview & Quick Controls", "zh": "后置全彩智能小屏 — 支持消息通知、快捷录音、后置拍照预览与亮度控制，可玩性拉满", "de": "Integriertes Smart-Mini-Display — Benachrichtigungen, Sprachaufnahme, Kamera-Vorschau & Steuerung", "fr": "Mini-Écran Intelligent Intégré — Notifications, Enregistreur Vocal, Aperçu Caméra et Commandes Rapides"}}, {"key": "frame", "src": "assets/inline/846214e5b79ceb19.webp", "caption": {"en": "Crystal Shockproof Soft-Edge Frame — Live Rear Camera Preview, Raised Lens Protection & MagSafe Charging Ring", "zh": "清透软边防摔边框 — 后置实时拍照预览、加高镜头防护与内置强力磁吸无线充电环", "de": "Transparenter Stoßschutz-Rahmen — Live-Kamera-Vorschau, erhöhter Linsenschutz & MagSafe-Ring", "fr": "Cadre Antichoc Transparent — Aperçu Caméra en Direct, Protection Objectif et Anneau MagSafe"}}, {"key": "diy", "src": "assets/inline/037fdbac4330c0d3.webp", "caption": {"en": "Custom DIY Wallpapers & Clock Faces — Personalize the Full-Color Rear Display Across All 4 Finishes", "zh": "DIY 个性壁纸随心设置 — 四色壳体均支持自定义全彩后置壁纸与时钟表盘", "de": "Individuelle DIY-Hintergründe — Personalisierbares Farb-Rückdisplay in allen 4 Ausführungen", "fr": "Fonds d'Écran DIY Personnalisables — Écran arrière couleur personnalisable sur les 4 finitions"}}];
     const AROMA_GALLERY = [{"key": "overview", "src": "assets/inline/e8fef6bd41490667.webp", "caption": {"en": "VELNORA 5-in-1 Aroma Magnetic Case — Aromatherapy, Hidden Kickstand, MagSafe, Thermal Cooling & Drop Protection", "zh": "VELNORA 香薰磁吸支架五合一手机壳 — 香薰、支架、磁吸、散热、防摔一机多能", "de": "VELNORA 5-in-1 Aroma-Magnethülle — Aromatherapie, Ständer, MagSafe, Kühlung & Fallschutz", "fr": "Coque Magnétique Arôme 5-en-1 VELNORA — Aromathérapie, Béquille, MagSafe, Refroidissement et Antichoc"}}, {"key": "aroma", "src": "assets/inline/97e4c7b26d2b8ca8.webp", "caption": {"en": "Frosted Matte Aroma Diffuser — Built-In Fragrance Tablet with Silky Anti-Fingerprint Touch", "zh": "磨砂质感背板内置芳香片 — 持久自然留香，细腻亲肤不留指纹", "de": "Mattierter Aroma-Diffuser — Integriertes Duftplättchen mit seidiger Anti-Fingerprint-Oberfläche", "fr": "Diffuseur d'Arôme Mat — Pastille parfumée intégrée et toucher soyeux anti-traces"}}, {"key": "stand", "src": "assets/inline/2c6975f151c708ac.webp", "caption": {"en": "Hidden Multi-Angle Kickstand — Flush Fold-Away Support for Hands-Free Streaming & Office Calls", "zh": "隐形折叠多角度支架 — 横竖屏自由切换，收纳平整不突兀，追剧办公解放双手", "de": "Versteckter Multi-Winkel-Ständer — Flach einklappbare Stütze für Hoch- & Querformat", "fr": "Béquille Invisible Multi-Angles — Support pliable affleurant pour streaming et bureau mains libres"}}, {"key": "cooling", "src": "assets/inline/e5c6cc26f43606e1.webp", "caption": {"en": "Magnetic Rapid Thermal Cooling — Strong MagSafe Alignment & Perforated Metal Heat-Sink Grille", "zh": "磁吸稳固快充与金属散热格栅 — 强磁吸附不移位，导热散热玩机不烫手", "de": "Magnetische Schnellkühlung — Starker MagSafe-Halt & perforiertes Metall-Kühlgitter", "fr": "Refroidissement Magnétique Rapide — Alignement MagSafe puissant et grille métallique thermique"}}, {"key": "drop", "src": "assets/inline/ebfe2d25f0b6d28b.webp", "caption": {"en": "Upgraded Drop Defense — 4-Corner Shock Airbags & Precision Raised Camera Bezel Protection", "zh": "升级防摔保护 — 四角气囊缓冲防撞 + 加高镜头护圈，日常使用更安心", "de": "Verstärkter Fallschutz — 4-Ecken-Airbags & erhöhter Kamerarahmen", "fr": "Protection Antichute Renforcée — Airbags 4 coins et rebord caméra surélevé"}}];
-    const K1L_GALLERY = [{"key": "hero", "src": "assets/k1l/k1l-01-hero.webp", "src_zh": "assets/k1l/k1l-01-hero-zh.webp", "caption": {"en": "VELNORA K1 Leather AI Translation Case — Dual Built-In Magnetic Earbuds, 165+ Languages & Pogo-Pin Self-Charging", "zh": "VELNORA K1 皮革款 AI 智能翻译手机壳 — 自带两枚磁吸翻译耳机，165+ 语种同声传译，磁吸触点随充", "de": "VELNORA K1 Leder KI-Übersetzungshülle — 2 integrierte magnetische Ohrhörer, 165+ Sprachen & Pogo-Pin-Ladung", "fr": "Coque Traduction IA Cuir K1 VELNORA — 2 écouteurs magnétiques intégrés, 165+ langues et charge Pogo-Pin"}}, {"key": "dock", "src": "assets/k1l/k1l-02-dual-dock.webp", "caption": {"en": "Symmetrical Dual-Side Magnetic Dock — Blind One-Hand Retrieval, Gold Pogo-Pin Charging & Feather-Grain Leather", "zh": "左右双侧对称隐形收纳仓 — 单手盲操轻推即取，金属触点放入即充，仿生羽毛皮革压纹", "de": "Symmetrisches Doppel-Magnetdock — Einhändige Entnahme, Gold-Pogo-Pins & Federstruktur-Leder", "fr": "Dock Magnétique Double Côté Symétrique — Prise à une main, broches dorées et grain cuir plume"}}, {"key": "finishes", "src": "assets/k1l/k1l-03-finishes.webp", "caption": {"en": "Three Signature Finishes — Obsidian Black, Sky Blue & Sakura Pink in Seamless Anti-Yellowing PC + Leather Texture", "zh": "三色随心选 — 曜石黑、天空蓝、浅樱粉，抗黄聚碳酸酯与细腻连续皮革纹理", "de": "Drei Signatur-Farben — Obsidianschwarz, Himmelblau & Kirschblütenrosa in vergilbungsfreiem PC", "fr": "Trois Finitions Signature — Noir Obsidienne, Bleu Ciel & Rose Sakura en PC anti-jaunissement"}}, {"key": "translation", "src": "assets/k1l/k1l-04-translation.webp", "caption": {"en": "165+ Languages Face-to-Face Real-Time Translation — Dual Earbuds Sharing with Lifetime AI Rights (No Subscription)", "zh": "165+ 语种面对面同声传译 — 双耳机一人一只实时双向对话，购壳享终身 AI 翻译权益，无月租年费", "de": "165+ Sprachen Echtzeit-Übersetzung — Zwei Ohrhörer zum Teilen, lebenslange KI-Nutzung ohne Abo", "fr": "Traduction Temps Réel 165+ Langues — Deux écouteurs à partager, IA incluse à vie sans abonnement"}}, {"key": "shutter", "src": "assets/k1l/k1l-05-shutter.webp", "caption": {"en": "One-Tap Remote Selfie Shutter — Tap Either Earbud to Capture Effortless Travel & Group Photos Without a Selfie Stick", "zh": "一触即拍远程快门 — 轻敲耳机即可远程遥控拍照，合影、旅行构图告别自拍杆", "de": "Ein-Tipp-Fernauslöser — Tippen auf den Ohrhörer für mühelose Gruppenfotos ohne Selfie-Stick", "fr": "Déclencheur Photo à Distance — Un tap sur l’écouteur pour vos photos de groupe sans perche à selfie"}}, {"key": "black", "src": "assets/k1l/k1l-06-dual-black.webp", "caption": {"en": "Studio Authentic View — Obsidian Black Dual-Side Dock Edition (2× Built-In Translation Earbuds)", "zh": "棚拍实景 — 曜石黑双侧卡槽款（自带左右两枚磁吸翻译耳机）", "de": "Studio-Ansicht — Obsidianschwarz Dual-Dock Edition (2 integrierte Ohrhörer)", "fr": "Vue Studio — Édition Double Dock Noir Obsidienne (2 écouteurs intégrés)"}}, {"key": "blue", "src": "assets/k1l/k1l-07-dual-blue.webp", "caption": {"en": "Studio Authentic View — Sky Blue Dual-Side Dock Edition (2× Built-In Translation Earbuds)", "zh": "棚拍实景 — 天空蓝双侧卡槽款（自带左右两枚磁吸翻译耳机）", "de": "Studio-Ansicht — Himmelblau Dual-Dock Edition (2 integrierte Ohrhörer)", "fr": "Vue Studio — Édition Double Dock Bleu Ciel (2 écouteurs intégrés)"}}, {"key": "pink", "src": "assets/k1l/k1l-08-dual-pink.webp", "caption": {"en": "Studio Authentic View — Sakura Pink Dual-Side Dock Edition (2× Built-In Translation Earbuds)", "zh": "棚拍实景 — 浅樱粉双侧卡槽款（自带左右两枚磁吸翻译耳机）", "de": "Studio-Ansicht — Kirschblütenrosa Dual-Dock Edition (2 integrierte Ohrhörer)", "fr": "Vue Studio — Édition Double Dock Rose Sakura (2 écouteurs intégrés)"}}];
+    const K1L_GALLERY = [{"key": "hero", "src": "assets/k1l/k1l-01-hero.webp", "src_zh": "assets/k1l/k1l-01-hero-zh.webp", "src_de": "assets/k1l/k1l-01-hero-de.webp", "src_fr": "assets/k1l/k1l-01-hero-fr.webp", "caption": {"en": "VELNORA K1 Leather AI Translation Case — Dual Built-In Magnetic Earbuds, 165+ Languages & Pogo-Pin Self-Charging", "zh": "VELNORA K1 皮革款 AI 智能翻译手机壳 — 自带两枚磁吸翻译耳机，165+ 语种同声传译，磁吸触点随充", "de": "VELNORA K1 Leder KI-Übersetzungshülle — 2 integrierte magnetische Ohrhörer, 165+ Sprachen & Pogo-Pin-Ladung", "fr": "Coque Traduction IA Cuir K1 VELNORA — 2 écouteurs magnétiques intégrés, 165+ langues et charge Pogo-Pin", "pt": "Capa Tradução IA em Couro K1 VELNORA — 2 fones magnéticos integrados, 165+ idiomas e recarga Pogo-Pin", "ar": "حافظة الترجمة الذكية بالجلد K1 من VELNORA — سماعتان مغناطيسيتان مدمجتان، أكثر من 165 لغة وشحن Pogo-Pin"}}, {"key": "dock", "src": "assets/k1l/k1l-02-dual-dock.webp", "caption": {"en": "Symmetrical Dual-Side Magnetic Dock — Blind One-Hand Retrieval, Gold Pogo-Pin Charging & Feather-Grain Leather", "zh": "左右双侧对称隐形收纳仓 — 单手盲操轻推即取，金属触点放入即充，仿生羽毛皮革压纹", "de": "Symmetrisches Doppel-Magnetdock — Einhändige Entnahme, Gold-Pogo-Pins & Federstruktur-Leder", "fr": "Dock Magnétique Double Côté Symétrique — Prise à une main, broches dorées et grain cuir plume", "pt": "Dock Magnético Duplo Simétrico — Retirada com uma mão, pinos dourados e textura de couro pluma", "ar": "منفذ مغناطيسي مزدوج متماثل — سحب بيد واحدة، نقاط شحن ذهبية وملمس جلد فاخر"}}, {"key": "finishes", "src": "assets/k1l/k1l-03-finishes.webp", "caption": {"en": "Three Signature Finishes — Obsidian Black, Sky Blue & Sakura Pink in Seamless Anti-Yellowing PC + Leather Texture", "zh": "三色随心选 — 曜石黑、天空蓝、浅樱粉，抗黄聚碳酸酯与细腻连续皮革纹理", "de": "Drei Signatur-Farben — Obsidianschwarz, Himmelblau & Kirschblütenrosa in vergilbungsfreiem PC", "fr": "Trois Finitions Signature — Noir Obsidienne, Bleu Ciel & Rose Sakura en PC anti-jaunissement", "pt": "Três Acabamentos Exclusivos — Preto Obsidiana, Azul Céu e Rosa Sakura em PC antiamarelamento", "ar": "ثلاثة ألوان فاخرة — الأسود الأوبسيدياني والأزرق السماوي والوردي الساكورا بخامة مقاومة للاصفرار"}}, {"key": "translation", "src": "assets/k1l/k1l-04-translation.webp", "caption": {"en": "165+ Languages Face-to-Face Real-Time Translation — Dual Earbuds Sharing with Lifetime AI Rights (No Subscription)", "zh": "165+ 语种面对面同声传译 — 双耳机一人一只实时双向对话，购壳享终身 AI 翻译权益，无月租年费", "de": "165+ Sprachen Echtzeit-Übersetzung — Zwei Ohrhörer zum Teilen, lebenslange KI-Nutzung ohne Abo", "fr": "Traduction Temps Réel 165+ Langues — Deux écouteurs à partager, IA incluse à vie sans abonnement", "pt": "Tradução Simultânea em 165+ Idiomas — Dois fones para compartilhar, IA vitalícia sem assinatura", "ar": "ترجمة فورية لأكثر من 165 لغة — سماعتان للمشاركة المباشرة مع ذكاء اصطناعي مدى الحياة بدون اشتراك"}}, {"key": "shutter", "src": "assets/k1l/k1l-05-shutter.webp", "caption": {"en": "One-Tap Remote Selfie Shutter — Tap Either Earbud to Capture Effortless Travel & Group Photos Without a Selfie Stick", "zh": "一触即拍远程快门 — 轻敲耳机即可远程遥控拍照，合影、旅行构图告别自拍杆", "de": "Ein-Tipp-Fernauslöser — Tippen auf den Ohrhörer für mühelose Gruppenfotos ohne Selfie-Stick", "fr": "Déclencheur Photo à Distance — Un tap sur l’écouteur pour vos photos de groupe sans perche à selfie", "pt": "Obturador Remoto com Um Toque — Toque no fone para fotos em grupo sem pau de selfie", "ar": "زر تصوير عن بُعد بلمسة واحدة — انقر على السماعة لالتقاط الصور الجماعية بسهولة"}}, {"key": "black", "src": "assets/k1l/k1l-06-dual-black.webp", "caption": {"en": "Studio Authentic View — Obsidian Black Dual-Side Dock Edition (2× Built-In Translation Earbuds)", "zh": "棚拍实景 — 曜石黑双侧卡槽款（自带左右两枚磁吸翻译耳机）", "de": "Studio-Ansicht — Obsidianschwarz Dual-Dock Edition (2 integrierte Ohrhörer)", "fr": "Vue Studio — Édition Double Dock Noir Obsidienne (2 écouteurs intégrés)", "pt": "Foto de Estúdio — Preto Obsidiana Double Dock (2 fones de tradução integrados)", "ar": "لقطة استوديو — الأسود الأوبسيدياني (سماعتا ترجمة مدمجتان)"}}, {"key": "blue", "src": "assets/k1l/k1l-07-dual-blue.webp", "caption": {"en": "Studio Authentic View — Sky Blue Dual-Side Dock Edition (2× Built-In Translation Earbuds)", "zh": "棚拍实景 — 天空蓝双侧卡槽款（自带左右两枚磁吸翻译耳机）", "de": "Studio-Ansicht — Himmelblau Dual-Dock Edition (2 integrierte Ohrhörer)", "fr": "Vue Studio — Édition Double Dock Bleu Ciel (2 écouteurs intégrés)", "pt": "Foto de Estúdio — Azul Céu Double Dock (2 fones de tradução integrados)", "ar": "لقطة استوديو — الأزرق السماوي (سماعتا ترجمة مدمجتان)"}}, {"key": "pink", "src": "assets/k1l/k1l-08-dual-pink.webp", "caption": {"en": "Studio Authentic View — Sakura Pink Dual-Side Dock Edition (2× Built-In Translation Earbuds)", "zh": "棚拍实景 — 浅樱粉双侧卡槽款（自带左右两枚磁吸翻译耳机）", "de": "Studio-Ansicht — Kirschblütenrosa Dual-Dock Edition (2 integrierte Ohrhörer)", "fr": "Vue Studio — Édition Double Dock Rose Sakura (2 écouteurs intégrés)", "pt": "Foto de Estúdio — Rosa Sakura Double Dock (2 fones de tradução integrados)", "ar": "لقطة استوديو — الوردي الساكورا (سماعتا ترجمة مدمجتان)"}}];
 
     const I18N = {
       en: {
@@ -3805,6 +3852,13 @@
         k1l_v6: 'Obsidian Black',
         k1l_v7: 'Sky Blue',
         k1l_v8: 'Sakura Pink',
+        k1l_pillars_eyebrow: '4-IN-1 HARDWARE ARCHITECTURE',
+        k1l_pillars_title: 'One Case. Four Everyday Superpowers.',
+        k1l_pillars_tag: 'No Monthly / Annual Fee',
+        k1l_table_eyebrow: 'TECHNICAL SPECIFICATIONS · VN-AI-K1L',
+        k1l_table_title: 'Complete Hardware Parameter Sheet',
+        mob_bar_top: 'K1 AI',
+        mob_bar_enquiry: 'Enquiry List',
         badge_flagship_15: 'NEW · Aroma 5-in-1',
         hero_card_aroma_title: 'Aroma 5-in-1 Stand',
         hero_card_aroma_sub: 'Aroma · Cooling · Stand',
@@ -4259,6 +4313,13 @@
         k1l_v6: '曜石黑（双槽）',
         k1l_v7: '天空蓝（双槽）',
         k1l_v8: '浅樱粉（双槽）',
+        k1l_pillars_eyebrow: '四合一硬件架构',
+        k1l_pillars_title: '一壳四用 · 沟通、出行、创作全覆盖',
+        k1l_pillars_tag: '无月租 / 无年费 · 终身权益',
+        k1l_table_eyebrow: '核心规格参数 · VN-AI-K1L',
+        k1l_table_title: '完整硬件技术参数表',
+        mob_bar_top: 'AI翻译壳',
+        mob_bar_enquiry: '询盘清单',
         badge_flagship_15: '新品 · 香薰支架',
         hero_card_aroma_title: '香薰磁吸支架壳',
         hero_card_aroma_sub: '香薰 · 散热 · 隐形支架',
@@ -4670,6 +4731,20 @@
         p1_v3: 'Live-Vorschau & Rahmen',
         p1_v4: 'DIY-Hintergründe',
         nav_aroma: 'Aroma 5-in-1',
+        add_mag_enquiry: 'MagSafe Pixel-Hülle anfragen',
+        mag_card_heading: 'Technische Daten & Highlights',
+        mag_colors_label: '3 Farben:',
+        mag_eyebrow: 'FLAGGSCHIFF 02 · MAGSAFE- & SOUND-REAKTIVE SERIE',
+        mag_f1_d: 'Hochempfindliches Mikrofon erkennt Beats in Echtzeit mit latenzarmen Spektrum- & Tanz-Animationen.',
+        mag_f1_t: 'Integrierter Musik-Rhythmus',
+        mag_f2_d: 'Nahtlose MagSafe-Kompatibilität in schlankem PC+TPU-Gehäuse (68,55 g, 168×83×13±1 mm).',
+        mag_f2_t: 'MagSafe-kompatibel',
+        mag_f3_d: 'Energiesparende 16×16-LED-Matrix mit eigener Ein/Aus-Taste, Uhr/Datum und DIY-Graffiti.',
+        mag_f3_t: '300mAh Energiespar-Akku',
+        mag_f4_d: 'Klappbarer Ständer (hoch/schräg), 4-Ecken-Airbags und kratzfeste PC-Rückseite.',
+        mag_f4_t: 'Klappständer & 4-Ecken-Airbag',
+        mag_subtitle: 'Eigenständiges 3-Farben-MagSafe-Design mit integriertem Mikrofon für echtzeitfähigen Pixel-Rhythmus und klappbarem Ständer.',
+        mag_title: 'Pixel-Hülle · MagSafe',
         nav_k1l: '★ KI-Übersetzung (2 Ohrhörer)',
         add_to_shortlist: 'Zur Anfrageliste',
         cta_whatsapp_quote: 'WhatsApp-Angebot',
@@ -4713,6 +4788,13 @@
         k1l_v6: 'Obsidianschwarz',
         k1l_v7: 'Himmelblau',
         k1l_v8: 'Kirschblütenrosa',
+        k1l_pillars_eyebrow: '4-IN-1 HARDWARE-ARCHITEKTUR',
+        k1l_pillars_title: 'Eine Hülle. Vier Alltags-Talente.',
+        k1l_pillars_tag: 'Keine Monats- / Jahresgebühr',
+        k1l_table_eyebrow: 'TECHNISCHE DATEN · VN-AI-K1L',
+        k1l_table_title: 'Vollständiges Parameterblatt',
+        mob_bar_top: 'K1 KI',
+        mob_bar_enquiry: 'Anfrageliste',
         badge_flagship_15: 'NEU · Aroma 5-in-1',
         hero_card_aroma_title: 'Aroma 5-in-1 Ständer',
         hero_card_aroma_sub: 'Aroma · Kühlung · Ständer',
@@ -5106,6 +5188,20 @@
         p1_v3: 'Cadre & Aperçu Direct',
         p1_v4: 'Fonds d’Écran DIY',
         nav_aroma: 'Arôme 5-en-1',
+        add_mag_enquiry: 'Demander la coque Pixel MagSafe',
+        mag_card_heading: 'Spécifications & Points Forts',
+        mag_colors_label: '3 Finitions :',
+        mag_eyebrow: 'FLAGSHIP 02 · SÉRIE MAGSAFE & RÉACTIVE AU SON',
+        mag_f1_d: 'Micro haute sensibilité détectant le rythme en temps réel avec animations lumineuses ultra-fluides.',
+        mag_f1_t: 'Rythme Musical Intégré',
+        mag_f2_d: 'Compatibilité MagSafe parfaite dans un boîtier fin PC + TPU (68,55 g, 168×83×13±1 mm).',
+        mag_f2_t: 'Compatible MagSafe',
+        mag_f3_d: 'Matrice LED 16×16 économe avec bouton dédié, heure/date en direct et graffitis DIY.',
+        mag_f3_t: 'Batterie Basse Conso 300mAh',
+        mag_f4_d: 'Béquille pliable multi-angles, airbags antichoc 4 coins et dos PC anti-rayures.',
+        mag_f4_t: 'Béquille & Airbags 4 Coins',
+        mag_subtitle: 'Un design MagSafe 3 coloris avec micro haute sensibilité intégré pour un rythme pixel en temps réel et béquille pliable.',
+        mag_title: 'Coque Pixel · MagSafe',
         nav_k1l: '★ Traduction IA (2 Écouteurs)',
         add_to_shortlist: 'Ajouter à la sélection',
         cta_whatsapp_quote: 'Devis WhatsApp',
@@ -5149,6 +5245,13 @@
         k1l_v6: 'Noir Obsidienne',
         k1l_v7: 'Bleu Ciel',
         k1l_v8: 'Rose Sakura',
+        k1l_pillars_eyebrow: 'ARCHITECTURE MATÉRIELLE 4-EN-1',
+        k1l_pillars_title: 'Une Coque. Quatre Fonctions Clés.',
+        k1l_pillars_tag: 'Sans Frais Mensuels / Annuels',
+        k1l_table_eyebrow: 'SPÉCIFICATIONS TECHNIQUES · VN-AI-K1L',
+        k1l_table_title: 'Fiche Complète des Paramètres',
+        mob_bar_top: 'K1 IA',
+        mob_bar_enquiry: 'Sélection Devis',
         badge_flagship_15: 'NOUVEAU · Arôme',
         hero_card_aroma_title: 'Coque Arôme 5-en-1',
         hero_card_aroma_sub: 'Arôme · Refroidissement · Stand',
@@ -5346,7 +5449,183 @@
         drawer_empty: 'Votre liste est vide. Ajoutez un produit phare ou un style classique.',
         photos_word: 'photos',
         showing_fmt: '{shown} sur {total} modèles affichés'
-      }
+      },
+      pt: {
+        "intro_tagline": "Telas Inteligentes · Atacado B2B · 2026",
+        "intro_skip": "Pular",
+        "replay_intro": "Rever Abertura",
+        "intro_pillar_1": "Pixel LED 16×16",
+        "intro_pillar_2": "E-Ink NFC 4,0\"",
+        "intro_pillar_3": "Toque IA & Refrigeração",
+        "nav_pixel_studio": "Estúdio 16×16",
+        "nav_flagships_menu": "Destaques (16)",
+        "nav_k1l": "★ Capa Tradução IA (2 Fones)",
+        "nav_pixel_case": "Capas Pixel",
+        "nav_cooling_stand": "Suporte Térmico",
+        "nav_power_bank": "Power Bank",
+        "nav_smart_screen": "E-Ink & Touch",
+        "nav_m10_armor": "Armadura M10",
+        "nav_xperia_lock": "Xperia 360°",
+        "nav_rog9_shield": "ROG 9 Shield",
+        "nav_tri_armor": "Blindada Tri-Proof",
+        "nav_maglens": "Suporte MagLens",
+        "nav_mecha": "Armadura Mecha",
+        "nav_sculpt": "Metal CNC",
+        "nav_p1": "Tela Smart P1",
+        "nav_aroma": "Aroma 5-em-1",
+        "nav_classic": "Clássicos (46)",
+        "nav_factory": "Fábrica",
+        "nav_contact": "Contato",
+        "enquiry_list": "Orçamento",
+        "quote_on_request": "Cotação sob Consulta",
+        "add_to_shortlist": "Adicionar ao Orçamento",
+        "cta_whatsapp_quote": "Cotação via WhatsApp",
+        "zoom_btn": "Ampliar",
+        "sg_vid_desc_1": "Vídeo de Demonstração do Produto",
+        "hero_badge": "Fábrica Oficial B2B · OEM & ODM",
+        "hero_title": "Capas Inteligentes de Precisão & Energia Interativa.",
+        "hero_sub": "Fabricante direto de capas com tradução IA de 2 fones, capas touch inteligentes, capas Pixel RGB 16×16 e power banks Pixel certificados UN38.3 — desenvolvidos para varejo global e parceiros OEM.",
+        "hero_cta_catalog": "Explorar Destaques",
+        "hero_cta_quote": "Solicitar Cotação B2B",
+        "hero_cta_studio": "Testar Estúdio 16×16",
+        "hero_stat_1": "Pixels RGB via App",
+        "hero_stat_2": "Capacidade Mensal",
+        "hero_stat_3": "Patentes Registradas",
+        "hero_c1_tag": "01 · NOVO · TRADUÇÃO IA",
+        "hero_c1_title": "Capa Tradução IA (Couro · 2 Fones)",
+        "hero_c1_sub": "2 fones magnéticos integrados · 165+ idiomas em tempo real · Sem assinatura · Selfie remota",
+        "hero_c1_cta": "Ver Detalhes",
+        "hero_c2_tag": "02 · TOUCH INTELIGENTE IA",
+        "hero_c2_title": "Capa com Tela Touch Inteligente IA",
+        "hero_c2_sub": "Tela Redonda HD 1,52\" · Suporte Magnético",
+        "hero_c3_tag": "03 · PIXEL LUMINOSO",
+        "hero_c3_title": "Capa Pixel Luminosa MagSafe",
+        "hero_c3_sub": "Tela Pixel Personalizada · MagSafe · Suporte",
+        "hero_c4_tag": "04 · SÉRIE PIXEL DIY",
+        "hero_c4_title": "Animações DIY em Tela Pixel",
+        "hero_c4_sub": "iPhone 16 Pro – 18 Pro Max · App sem fio",
+        "hero_c5_tag": "05 · ENERGIA PIXEL IA",
+        "hero_c5_title": "Power Bank LED Pixel IA",
+        "hero_c5_sub": "5.000 / 10.000 mAh · Cabo Integrado · UN38.3",
+        "k1l_eyebrow": "NOVO DESTAQUE 01 · SÉRIE CAPA DE TRADUÇÃO IA COM 2 FONES",
+        "k1l_title": "Capa de Tradução IA Inteligente (Edição Couro)",
+        "k1l_sub": "Hardware inteligente 4-em-1 com dois fones magnéticos de tradução integrados, assistente de voz IA e obturador remoto para selfies — acabamento sem costura em textura de couro pluma com recarga Pogo-Pin. Suporta 165+ idiomas com IA vitalícia e zero mensalidade.",
+        "k1l_badge_1": "2 Fones Integrados",
+        "k1l_badge_2": "165+ Idiomas",
+        "k1l_badge_3": "Sem Assinatura",
+        "k1l_sku_label": "SKU · VN-AI-K1L",
+        "k1l_card_title": "Capa Tradução IA com 2 Fones K1",
+        "k1l_view_label": "Explore os Recursos e Acabamentos",
+        "k1l_v1": "Visão Geral",
+        "k1l_v2": "Dock Duplo",
+        "k1l_v3": "3 Cores",
+        "k1l_v4": "Tradução 165+",
+        "k1l_v5": "Selfie Remota",
+        "k1l_v6": "Preto Obsidiana",
+        "k1l_v7": "Azul Céu",
+        "k1l_v8": "Rosa Sakura",
+        "studio_eyebrow": "EXPERIÊNCIA INTERATIVA AO VIVO · 256 LEDS RGB",
+        "studio_title": "Crie Sua Própria Capa Pixel 16×16",
+        "studio_desc": "Experimente a matriz RGB 16×16 real das nossas capas LED Pixel e power banks. Desenhe na traseira, digite texto rolante, teste efeitos de luz e envie sua criação direto para nossa equipe OEM.",
+        "studio_shell_label": "Acabamento:",
+        "aroma_eyebrow": "DESTAQUE 16 · SÉRIE 5-EM-1 AROMA, REFRIGERAÇÃO E SUPORTE",
+        "aroma_title": "Capa Magnética Aromaterapia e Suporte 5-em-1",
+        "aroma_sub": "Difusor de aroma, suporte oculto, alinhamento MagSafe, grade metálica de dissipação térmica e airbags nos 4 cantos.",
+        "classic_eyebrow": "CATÁLOGO CLÁSSICO · 46 MODELOS",
+        "classic_title": "Coleções Clássicas de Capas",
+        "factory_eyebrow": "FÁBRICA & CERTIFICAÇÕES",
+        "factory_title": "Qualidade Certificada SGS & Patentes Globais",
+        "contact_eyebrow": "ATENDIMENTO ATACADO B2B & OEM",
+        "contact_title": "Solicite Sua Cotação Direta da Fábrica"
+      },
+      ar: {
+        "intro_tagline": "شاشات ذكية · بيع بالجملة B2B · 2026",
+        "intro_skip": "تخطي",
+        "replay_intro": "إعادة العرض",
+        "intro_pillar_1": "بيكسل LED 16×16",
+        "intro_pillar_2": "حبر إلكتروني NFC 4.0\"",
+        "intro_pillar_3": "شاشة لمس وتبريد",
+        "nav_pixel_studio": "استوديو 16×16",
+        "nav_flagships_menu": "الإصدارات المميزة (16)",
+        "nav_k1l": "★ حافظة ترجمة ذكية (سماعتان)",
+        "nav_pixel_case": "حافظات البيكسل",
+        "nav_cooling_stand": "حامل التبريد",
+        "nav_power_bank": "باور بانك",
+        "nav_smart_screen": "شاشة حبر ولمس",
+        "nav_m10_armor": "درع M10",
+        "nav_xperia_lock": "إكسبيريا 360°",
+        "nav_rog9_shield": "درع ROG 9",
+        "nav_tri_armor": "درع ثلاثي الحماية",
+        "nav_maglens": "حامل MagLens",
+        "nav_mecha": "درع ميكا",
+        "nav_sculpt": "معدن CNC",
+        "nav_p1": "شاشة ذكية P1",
+        "nav_aroma": "عطرية 5 في 1",
+        "nav_classic": "الكلاسيكية (46)",
+        "nav_factory": "المصنع",
+        "nav_contact": "اتصل بنا",
+        "enquiry_list": "قائمة الطلب",
+        "quote_on_request": "السعر عند الطلب",
+        "add_to_shortlist": "أضف إلى قائمة الطلب",
+        "cta_whatsapp_quote": "تسعيرة عبر واتساب",
+        "zoom_btn": "تكبير",
+        "sg_vid_desc_1": "فيديو استعراض المنتج",
+        "hero_badge": "مصنع B2B رسمي · تصنيع OEM و ODM",
+        "hero_title": "حافظات ذكية دقيقة وطاقة تفاعلية.",
+        "hero_sub": "مُصنّع مباشر لحافظات الترجمة الذكية بسماعتين مدمجتين، وحافظات الشاشة اللمسية الذكية، وحافظات البيكسل RGB 16×16، وبطاريات البيكسل المعتمدة UN38.3 لشركاء التجزئة العالميين و OEM.",
+        "hero_cta_catalog": "استكشف الإصدارات",
+        "hero_cta_quote": "اطلب تسعيرة جملة",
+        "hero_cta_studio": "جرّب استوديو 16×16",
+        "hero_stat_1": "بيكسل RGB بالتطبيق",
+        "hero_stat_2": "الطاقة الشهرية",
+        "hero_stat_3": "براءات مسجلة",
+        "hero_c1_tag": "01 · جديد · ترجمة ذكية",
+        "hero_c1_title": "حافظة الترجمة الذكية (جلد · سماعتان)",
+        "hero_c1_sub": "سماعتان مغناطيسيتان مدمجتان · 165+ لغة فورية · بدون اشتراك · تصوير عن بُعد",
+        "hero_c1_cta": "عرض التفاصيل",
+        "hero_c2_tag": "02 · لمس ذكي",
+        "hero_c2_title": "حافظة الشاشة اللمسية الذكية",
+        "hero_c2_sub": "شاشة دائرية HD 1.52\" · حامل مغناطيسي",
+        "hero_c3_tag": "03 · بيكسل مضيء",
+        "hero_c3_title": "حافظة البيكسل المضيئة MagSafe",
+        "hero_c3_sub": "شاشة بيكسل مخصصة · MagSafe · حامل مدمج",
+        "hero_c4_tag": "04 · بيكسل DIY",
+        "hero_c4_title": "حافظة رسوم البيكسل DIY",
+        "hero_c4_sub": "iPhone 16 Pro – 18 Pro Max · تطبيق لاسلكي",
+        "hero_c5_tag": "05 · طاقة بيكسل ذكية",
+        "hero_c5_title": "باور بانك بيكسل LED ذكي",
+        "hero_c5_sub": "5,000 / 10,000 mAh · كابل مدمج · UN38.3",
+        "k1l_eyebrow": "الإصدار المميز 01 · حافظة الترجمة الذكية بسماعتين مدمجتين",
+        "k1l_title": "حافظة الترجمة الذكية بالذكاء الاصطناعي (إصدار الجلد)",
+        "k1l_sub": "جهاز ذكي 4 في 1 يضم سماعتي ترجمة مغناطيسيتين مدمجتين ومساعداً صوتياً ذكياً وزر تصوير عن بُعد — بلمسة جلد فاخر سلسة ومنفذ شحن ذاتي Pogo-Pin. تدعم أكثر من 165 لغة مدى الحياة بدون أي اشتراكات.",
+        "k1l_badge_1": "سماعتان مدمجتان",
+        "k1l_badge_2": "165+ لغة",
+        "k1l_badge_3": "بدون اشتراك",
+        "k1l_sku_label": "رمز المنتج · VN-AI-K1L",
+        "k1l_card_title": "حافظة K1 للترجمة الذكية بسماعتين",
+        "k1l_view_label": "استكشف المميزات والألوان",
+        "k1l_v1": "نظرة عامة",
+        "k1l_v2": "منفذ مزدوج",
+        "k1l_v3": "3 ألوان",
+        "k1l_v4": "ترجمة 165+",
+        "k1l_v5": "تصوير عن بُعد",
+        "k1l_v6": "أسود أوبسيدياني",
+        "k1l_v7": "أزرق سماوي",
+        "k1l_v8": "وردي ساكورا",
+        "studio_eyebrow": "تجربة تفاعلية مباشرة · 256 مصباح RGB",
+        "studio_title": "صمّم حافظة البيكسل 16×16 الخاصة بك",
+        "studio_desc": "جرّب مصفوفة LED RGB 16×16 الحقيقية مباشرة على ظهر الحافظة، ارسم أو اكتب نصاً متحركاً وأرسل تصميمك مباشرة لفريق OEM.",
+        "studio_shell_label": "اللون:",
+        "aroma_eyebrow": "الإصدار 16 · حافظة عطرية وتبريد وحامل 5 في 1",
+        "aroma_title": "حافظة مغناطيسية عطرية بحامل 5 في 1",
+        "aroma_sub": "موزع عطر مدمج، حامل مخفي، توافق MagSafe، شبكة تبريد معدنية وحماية هوائية للزوايا الأربع.",
+        "classic_eyebrow": "المجموعة الكلاسيكية · 46 موديلاً",
+        "classic_title": "تشكيلة الحافظات الكلاسيكية",
+        "factory_eyebrow": "المصنع والشهادات",
+        "factory_title": "جودة معتمدة من SGS وبراءات عالمية",
+        "contact_eyebrow": "طلبات الجملة B2B و OEM",
+        "contact_title": "اطلب تسعيرة مباشرة من المصنع"
+      },
     };
 
     const state = {
@@ -5411,10 +5690,12 @@
 
     function applyLanguage(lang) {
       state.lang = lang;
-      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : (lang === 'pt' ? 'pt-BR' : lang);
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (I18N[lang] && I18N[lang][key]) el.textContent = I18N[lang][key];
+        const val = (I18N[lang] && I18N[lang][key]) || (I18N.en && I18N.en[key]);
+        if (val) el.textContent = val;
       });
       
       // Flagships (16) dropdown click toggle & auto-close
@@ -5479,6 +5760,7 @@
       renderAromaSpecs();
       renderK1lGallery();
       renderK1lSpecs();
+      renderK1lRichSections();
       renderCategoryFilters();
       renderClassicGrid();
       renderShortlistUI();
@@ -6834,11 +7116,238 @@
         ['Finition Cuir', 'PC anti-jaunissement + grain cuir plume continu sans couture (3 coloris)'],
         ['Compatibilité & OEM', 'Série iPhone 12–18 · Options double ou simple dock · Prix sur demande'],
       ],
+      pt: [
+        ['Formato Smart 4-em-1', 'Capa + 2 Fones Magnéticos de Tradução Integrados + Assistente IA + Selfie Remota'],
+        ['Tradução em Tempo Real', '165+ Idiomas · Face a Face, Chamadas e Foto · IA Vitalícia (Sem Assinatura)'],
+        ['Áudio & Proteção', 'Bluetooth 6.0 · Cancelamento de Ruído Duplo ENC · Resistência à Água IPX5'],
+        ['Bateria & Recarga', 'Fones 3,7V / 30mAh · Capa 3,7V / 150–230mAh · Pogo-Pin, Type-C e Sem Fio'],
+        ['Acabamento em Couro', 'PC Antiamarelamento + Textura Couro Pluma Contínua Sem Costura (3 Cores)'],
+        ['Compatibilidade & OEM', 'iPhone 12–18 Série Completa · Dock Duplo ou Simples · Cotação sob Consulta'],
+      ],
+      ar: [
+        ['تصميم ذكي 4 في 1', 'حافظة + سماعتا ترجمة مغناطيسيتان مدمجتان + مساعد ذكاء اصطناعي + تصوير عن بُعد'],
+        ['ترجمة فورية مباشرة', 'أكثر من 165 لغة · وجهاً لوجه والمكالمات والصور · مدى الحياة بدون اشتراك'],
+        ['الصوت والحماية', 'بلوتوث 6.0 · عزل ضوضاء مزدوج ENC · مقاومة للماء IPX5 · مريحة للنوم الجانبي'],
+        ['البطارية والشحن', 'السماعات 3.7V / 30mAh · الحافظة 3.7V / 150–230mAh · شحن ذاتي Type-C ولاسلكي'],
+        ['خامة الجلد الفاخرة', 'بولي كربونات مقاوم للاصفرار مع نسيج جلد فاخر سلس (3 ألوان)'],
+        ['التوافق والطلبات OEM', 'سلسلة iPhone 12–18 الكاملة · خيار المنفذ المزدوج أو المفرد · السعر عند الطلب'],
+      ],
     };
 
     function getK1lSrc(item) {
       if (!item) return '';
-      return (state.lang === 'zh' && item.src_zh) ? item.src_zh : item.src;
+      if (state.lang === 'zh' && item.src_zh) return item.src_zh;
+      if (state.lang === 'de' && item.src_de) return item.src_de;
+      if (state.lang === 'fr' && item.src_fr) return item.src_fr;
+      return item.src;
+    }
+
+
+    const K1L_PILLARS = {
+      en: [
+        ['01 · Protection', 'Precision Leather Case', 'Anti-yellowing polycarbonate shell with seamless bionic feather-grain texture and raised lens protection.'],
+        ['02 · Dual Earbuds', '2× Built-In Translation Buds', 'Symmetrical left & right hidden magnetic slots with gold pogo-pin self-charging—zero separate charging box needed.'],
+        ['03 · AI Assistant', 'Voice AI & Live Q&A', 'Instant travel, transit, weather, and business meeting queries right through your ear—no subscription fees.'],
+        ['04 · Remote Shutter', 'One-Tap Selfie Control', 'Tap either earbud to trigger your phone camera remotely for effortless travel and group shots.'],
+      ],
+      zh: [
+        ['01 · 精工保护', '仿生皮革压纹手机壳', '抗黄抗老化聚碳酸酯边框搭配无缝仿生羽毛纹理背板，亲肤耐磨防指纹，镜头精密全包护圈。'],
+        ['02 · 自带双耳机', '2 枚磁吸翻译耳机', '左右双侧隐形对称收纳槽，放入即通过镀金触点自动回充，告别额外耳机盒。'],
+        ['03 · AI 助手', '随身大模型语音智能体', '出行问路、天气查询、展会攻略、会议摘要耳边即答，购壳即享终身权益，无月租年费。'],
+        ['04 · 遥控自拍', '一触即拍远程快门', '轻敲耳机即可远程触发手机拍照，旅行合影、单人构图从此告别自拍杆。'],
+      ],
+      de: [
+        ['01 · Schutz', 'Präzise Leder-Hülle', 'Vergilbungsfreies PC mit nahtloser Federstruktur-Lederoptik und erhöhtem Kameraschutz.'],
+        ['02 · Dual-Ohrhörer', '2 Integrierte Ohrhörer', 'Symmetrische Magnetfächer mit Gold-Pogo-Pins laden automatisch – kein separates Etui nötig.'],
+        ['03 · KI-Assistent', 'Sprach-KI & Live-Antworten', 'Sofortige Hilfe zu Reise, Navigation, Wetter und Meetings direkt im Ohr – ohne Abo.'],
+        ['04 · Fernauslöser', 'Ein-Tipp-Selfie-Steuerung', 'Tippen Sie auf den Ohrhörer, um Fotos aus der Ferne auszulösen.'],
+      ],
+      fr: [
+        ['01 · Protection', 'Coque Cuir de Précision', 'PC anti-jaunissement au grain plume sans couture avec rebord caméra surélevé.'],
+        ['02 · Double Écouteur', '2 Écouteurs Intégrés', 'Logements magnétiques symétriques à broches dorées Pogo-Pin — sans boîtier séparé.'],
+        ['03 · Assistant IA', 'IA Vocale & Réponses Live', 'Itinéraires, météo et réunions directement à l’oreille — inclus à vie sans abonnement.'],
+        ['04 · Déclencheur', 'Selfie à Distance 1-Tap', 'Touchez l’écouteur pour déclencher l’appareil photo à distance sans perche.'],
+      ],
+    };
+
+    const K1L_DEEP_DIVE = {
+      en: [
+        ['ALL-SCENARIO TRANSLATION', '165+ Languages · Zero Fees', [
+          'Face-to-face dual-earbud live interpretation',
+          'Real-time audio & video call translation',
+          'Photo & menu recognition translation',
+          'Lifetime AI rights included (no monthly/annual fee)'
+        ]],
+        ['ACOUSTICS & SMART TOUCH', 'Side-Sleeper Friendly Comfort', [
+          'Micro-sealed acoustic cavity · ENC dual-mic noise reduction',
+          'Double-tap: answer / hang up, play / pause',
+          'Single-tap: volume − / +',
+          'Triple-tap: previous / next track · IPX5 water resistant'
+        ]],
+        ['DOCK & COLOR OPTIONS', 'Tailored for Global Retail', [
+          'Dual-side symmetrical dock OR single-side stacked dock',
+          '3 finishes: Obsidian Black, Sky Blue, Sakura Pink',
+          'Pogo-pin self-charging keeps both buds topped up',
+          'Compatible with wireless charging on supported models'
+        ]],
+      ],
+      zh: [
+        ['全场景智能翻译', '165+ 语种 · 终身免年费', [
+          '面对面双耳机一人一只实时双向同传',
+          '音视频通话实时双语字幕与语音翻译',
+          '拍照翻译：菜单、路牌、合同即拍即译',
+          '购壳享终身 AI 翻译权益，无月租无年费'
+        ]],
+        ['声学体验与触控交互', '高保真音质 · 侧睡友好', [
+          '微型密闭声学腔体 + ENC 智能双麦通话降噪',
+          '双击：接听/挂断电话、播放/暂停音乐',
+          '单击：音量 − / + 调节',
+          '三击：上一曲 / 下一曲 · IPX5 生活级防水'
+        ]],
+        ['结构与配色方案', '多规格适配批发定制', [
+          '可选双侧对称卡槽款 / 单侧双层叠槽款',
+          '三款高级配色：曜石黑、天空蓝、浅樱粉',
+          '镀金触点放入即充，随时保持满电待命',
+          '兼容支持无线充电的对应机型'
+        ]],
+      ],
+      de: [
+        ['ALLE SZENARIEN', '165+ Sprachen · Ohne Abo', [
+          'Echtzeit-Übersetzung mit 2 Ohrhörern zum Teilen',
+          'Audio- & Videoanruf-Übersetzung in Echtzeit',
+          'Foto-Übersetzung für Schilder & Menüs',
+          'Lebenslange KI-Rechte ohne Monats-/Jahresgebühr'
+        ]],
+        ['AKUSTIK & TOUCH', 'Komfort auch beim Schlafen', [
+          'Kompakte Akustikkammer · ENC Dual-Mic-Filter',
+          'Doppeltipp: Anruf annehmen / Musik pausieren',
+          'Einzeltipp: Lautstärke − / +',
+          'Dreifachtipp: Titel vor / zurück · IPX5'
+        ]],
+        ['DOCK & FARBEN', 'Ideal für B2B & Handel', [
+          'Doppel-Magnetdock (links/rechts) oder Single-Dock',
+          '3 Farben: Obsidianschwarz, Himmelblau, Sakura Rosa',
+          'Pogo-Pin-Selbstladung jederzeit einsatzbereit',
+          'Unterstützt kabelloses Laden bei kompatiblen Modellen'
+        ]],
+      ],
+      fr: [
+        ['TOUS SCÉNARIOS', '165+ Langues · Sans Frais', [
+          'Interprétation face-à-face avec 2 écouteurs partagés',
+          'Traduction d’appels audio et vidéo en direct',
+          'Traduction photo instantanée (menus, panneaux)',
+          'Droits IA inclus à vie sans abonnement'
+        ]],
+        ['ACOUSTIQUE & TACTILE', 'Confort Discret & Clair', [
+          'Cavité acoustique compacte · double micro ENC',
+          'Double tap : répondre / raccrocher, lecture / pause',
+          'Simple tap : volume − / +',
+          'Triple tap : piste préc. / suiv. · IPX5'
+        ]],
+        ['DOCK & COLORIS', 'Conçu pour la Distribution', [
+          'Dock symétrique double côté ou simple côté empilé',
+          '3 finitions : Noir Obsidienne, Bleu Ciel, Rose Sakura',
+          'Recharge auto par broches dorées Pogo-Pin',
+          'Compatible charge sans fil selon le modèle'
+        ]],
+      ],
+    };
+
+    const K1L_FULL_PARAMS = {
+      en: [
+        ['Product Form', 'Phone Case + 2× Translation Earbuds + AI Assistant + Remote Selfie'],
+        ['Bluetooth Version', 'Bluetooth 6.0'],
+        ['Primary Material', 'Polycarbonate (Anti-Yellowing & Anti-Aging)'],
+        ['Noise Reduction', 'ENC Intelligent Dual-Mic Noise Cancellation'],
+        ['Surface Finish', 'Seamless Embossing · High-Precision Continuous Leather Grain'],
+        ['Water Resistance', 'IPX5 Life-Grade Water Resistant'],
+        ['Earbud Battery', '3.7V / 30mAh (×2)'],
+        ['Charging Port', 'Type-C'],
+        ['Case Battery', '3.7V / 150–230mAh'],
+        ['Compatibility', 'iPhone 12–18 Full Series'],
+        ['Battery Type', 'Polymer Lithium Battery'],
+        ['Wireless Charging', 'Supported on Compatible Models'],
+      ],
+      zh: [
+        ['产品形态', '手机壳 + 自带 2 枚翻译耳机 + AI 助手 + 遥控自拍'],
+        ['蓝牙版本', 'Bluetooth 6.0'],
+        ['主料材质', '聚碳酸酯（抗黄抗老化）'],
+        ['通话降噪', 'ENC 智能双麦降噪'],
+        ['表面工艺', '无缝压纹 · 高精度连续仿生皮革纹理'],
+        ['防水等级', 'IPX5 生活级防水'],
+        ['耳机电池', '3.7V / 30mAh（×2 枚）'],
+        ['充电接口', 'Type-C 接口'],
+        ['机壳电池', '3.7V / 150–230mAh'],
+        ['适配机型', 'iPhone 12–18 全系列'],
+        ['电池类型', '聚合物锂电池'],
+        ['无线充电', '支持兼容机型无线充电'],
+      ],
+      de: [
+        ['Produktform', 'Hülle + 2 Übersetzungs-Ohrhörer + KI-Assistent + Fernauslöser'],
+        ['Bluetooth-Version', 'Bluetooth 6.0'],
+        ['Hauptmaterial', 'Polycarbonat (Anti-Vergilbung)'],
+        ['Geräuschunterdrückung', 'ENC Intelligente Dual-Mic-Filterung'],
+        ['Oberfläche', 'Nahtlose Prägung · Kontinuierliche Lederstruktur'],
+        ['Wasserschutz', 'IPX5 Spritzwassergeschützt'],
+        ['Ohrhörer-Akku', '3,7V / 30mAh (×2)'],
+        ['Ladeanschluss', 'Type-C'],
+        ['Hüllen-Akku', '3,7V / 150–230mAh'],
+        ['Kompatibilität', 'iPhone 12–18 Komplettserie'],
+        ['Akkutyp', 'Polymer-Lithium-Akku'],
+        ['Kabelloses Laden', 'Für kompatible Modelle unterstützt'],
+      ],
+      fr: [
+        ['Format', 'Coque + 2 Écouteurs Traduction + Assistant IA + Selfie'],
+        ['Version Bluetooth', 'Bluetooth 6.0'],
+        ['Matériau Principal', 'Polycarbonate (Anti-jaunissement)'],
+        ['Réduction de Bruit', 'ENC Double Micro Intelligent'],
+        ['Finition Surface', 'Gaufrage sans couture · grain cuir continu'],
+        ['Étanchéité', 'IPX5 résistant aux éclaboussures'],
+        ['Batterie Écouteurs', '3,7V / 30mAh (×2)'],
+        ['Port de Charge', 'Type-C'],
+        ['Batterie Coque', '3,7V / 150–230mAh'],
+        ['Compatibilité', 'Série complète iPhone 12–18'],
+        ['Type de Batterie', 'Batterie Lithium-Polymère'],
+        ['Charge Sans Fil', 'Compatible selon modèle'],
+      ],
+    };
+
+    function renderK1lRichSections() {
+      const lang = state.lang;
+      const pGrid = document.getElementById('k1l-pillars-grid');
+      if (pGrid) {
+        const pillars = K1L_PILLARS[lang] || K1L_PILLARS.en;
+        pGrid.innerHTML = pillars.map(([tag, title, desc]) => `
+          <div class="rounded-2xl bg-white/[0.06] border border-white/12 p-5 hover:border-gold-400/50 transition">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-gold-400 mb-2">${tag}</p>
+            <h4 class="font-serif text-lg text-ivory-50 mb-1.5">${title}</h4>
+            <p class="text-xs sm:text-[13px] text-ivory-200/80 leading-relaxed">${desc}</p>
+          </div>
+        `).join('');
+      }
+      const dGrid = document.getElementById('k1l-deep-dive');
+      if (dGrid) {
+        const cards = K1L_DEEP_DIVE[lang] || K1L_DEEP_DIVE.en;
+        dGrid.innerHTML = cards.map(([eyebrow, title, bullets]) => `
+          <div class="rounded-2xl bg-white border border-ivory-200 p-6 shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-gold-600 mb-1.5">${eyebrow}</p>
+            <h4 class="font-serif text-xl text-forest-950 mb-3">${title}</h4>
+            <ul class="space-y-2">
+              ${bullets.map(b => `<li class="text-xs sm:text-[13px] text-forest-800/85 flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold-500 mt-1.5 shrink-0"></span><span>${b}</span></li>`).join('')}
+            </ul>
+          </div>
+        `).join('');
+      }
+      const tGrid = document.getElementById('k1l-full-table');
+      if (tGrid) {
+        const rows = K1L_FULL_PARAMS[lang] || K1L_FULL_PARAMS.en;
+        tGrid.innerHTML = rows.map(([k, v]) => `
+          <div class="flex items-start justify-between gap-4 py-2.5 border-b border-ivory-100 text-xs sm:text-[13px]">
+            <span class="font-semibold text-gold-600 shrink-0">${k}</span>
+            <span class="text-forest-900 font-medium text-right">${v}</span>
+          </div>
+        `).join('');
+      }
     }
 
     function renderK1lSpecs() {
@@ -7704,6 +8213,42 @@
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
     })();
-  </script>
+  
+    // Background idle preloader for Flagship 01 (K1L) images so clicking thumbnails/language is instant
+    window.addEventListener('load', () => {
+      const preloadList = () => {
+        if (typeof K1L_GALLERY === 'undefined') return;
+        K1L_GALLERY.forEach(item => {
+          const im = new Image();
+          im.decoding = 'async';
+          im.src = item.src;
+          if (item.src_zh) {
+            const imZh = new Image();
+            imZh.decoding = 'async';
+            imZh.src = item.src_zh;
+          }
+        });
+      };
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(preloadList, { timeout: 2000 });
+      } else {
+        setTimeout(preloadList, 600);
+      }
+    });
+</script>
+  <a href="mobile.html" id="velnora-mobile-pill" style="position:fixed;left:14px;bottom:14px;z-index:45;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:#10231F;color:#FAF9F6;border:1px solid rgba(212,179,106,0.55);font-size:12px;font-weight:600;text-decoration:none;box-shadow:0 8px 24px rgba(10,22,20,0.28);">📱 手机版 / Mobile</a>
+
+  <!-- Mobile Sticky B2B Quick Action Bar -->
+  <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-ivory-50/95 backdrop-blur-md border-t border-ivory-200 px-3 py-2 shadow-[0_-6px_24px_rgba(10,22,20,0.08)]">
+    <div class="flex items-center gap-2 max-w-lg mx-auto">
+      <a href="#ai-translation-leather" class="hig-touch-target shrink-0 px-3 py-2.5 rounded-xl bg-ivory-100 border border-ivory-200 text-forest-900 text-xs font-semibold flex items-center justify-center" data-i18n="mob_bar_top">K1 AI</a>
+      <button type="button" onclick="document.getElementById('open-drawer-btn').click()" class="hig-touch-target flex-1 px-3 py-2.5 rounded-xl bg-forest-900 text-ivory-50 text-xs font-semibold flex items-center justify-center gap-1.5">
+        <span data-i18n="mob_bar_enquiry">Enquiry List</span>
+      </button>
+      <a href="https://wa.me/8613793288345?text=Hello%20VELNORA%2C%20I%20would%20like%20a%20wholesale%20quote." target="_blank" rel="noopener" class="hig-touch-target flex-1 px-3 py-2.5 rounded-xl bg-gold-500/20 border border-gold-500/45 text-gold-700 text-xs font-semibold flex items-center justify-center gap-1.5">
+        <span>WhatsApp</span>
+      </a>
+    </div>
+  </div>
 </body>
 </html>
