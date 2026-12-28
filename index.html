@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=1280, user-scalable=yes" />
   <title>VELNORA | Smart LED Pixel Accessories &amp; Wholesale Phone Cases</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -45,9 +45,8 @@
     };
   </script>
   <style>
-    html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
-    body { background-color: #FAF9F6; color: #34435A; max-width: 100%; overflow-x: hidden; padding-bottom: 0; }
-    @media (max-width: 1023px) { body { padding-bottom: 72px; } }
+    html { scroll-behavior: smooth; }
+    body { background-color: #FAF9F6; color: #34435A; overflow-x: hidden; }
     .font-editorial { font-family: 'Playfair Display', Georgia, serif; }
     .pixel-cell {
       aspect-ratio: 1 / 1;
@@ -397,37 +396,21 @@
       min-width: 44px;
     }
     @media (pointer: coarse) {
+      button,
       nav a,
       .mobile-nav-link,
       .flagship-dd-link,
-      .hig-touch-target {
+      [role="button"] {
         min-height: 44px;
         min-width: 44px;
       }
       .lang-btn {
-        min-height: 36px;
-        min-width: 34px;
-        padding-left: 0.55rem;
-        padding-right: 0.55rem;
-      }
-      /* Prevent touch-target rules from blowing up 16x16 pixel grid, thumbnails, and color dots on mobile */
-      .pixel-cell,
-      #pixel-grid button,
-      #pb-thumbs button,
-      #case-thumbs button,
-      #k1l-thumbs button,
-      #aroma-thumbs button,
-      #eink-thumbs button,
-      .shell-btn,
-      #pixel-palette button {
-        min-width: 0 !important;
-        min-height: 0 !important;
+        min-height: 38px;
+        min-width: 38px;
+        padding-left: 0.65rem;
+        padding-right: 0.65rem;
       }
     }
-    #pixel-grid { width: 100%; max-width: 100%; }
-    #pixel-grid .pixel-cell { width: 100%; height: auto; min-width: 0 !important; min-height: 0 !important; aspect-ratio: 1 / 1; }
-    section { max-width: 100vw; overflow-x: clip; }
-    .grid > * { min-width: 0; }
 
     /* Comprehensive Reduced-Motion Compliance */
     @media (prefers-reduced-motion: reduce) {
@@ -586,6 +569,18 @@
 
   </style>
 
+  <style id="velnora-desktop-parity">
+    /* Exact desktop-to-mobile proportional parity: keep every desktop control, nav item & grid intact */
+    html, body {
+      min-width: 1280px;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+    /* Ensure mobile menu button never shows since full desktop nav is always active */
+    #mobile-menu-btn, #mobile-menu {
+      display: none !important;
+    }
+  </style>
 </head>
 <body class="font-sans antialiased selection:bg-gold-500/20 selection:text-forest-900">
   <a href="#top" class="hig-skip-link">Skip to main content</a>
@@ -1977,7 +1972,7 @@
           <!-- Right: Real Photo Gallery -->
           <div class="lg:col-span-6 order-1 lg:order-2 space-y-3">
             <div class="relative bg-white rounded-2xl border border-ivory-200 p-3 sm:p-4 shadow-sm">
-              <div class="relative h-[300px] sm:h-[440px] lg:h-[520px] rounded-xl bg-ivory-50 flex items-center justify-center overflow-hidden">
+              <div class="relative h-[420px] sm:h-[520px] rounded-xl bg-ivory-50 flex items-center justify-center overflow-hidden">
                 <img decoding="async" loading="lazy" id="pb-main-img" src="assets/inline/9a2fd157d3ef9118.webp" alt="LED Pixel Mini Power Bank Detail" class="max-h-full max-w-full object-contain cursor-zoom-in transition-opacity duration-200" />
                 <button id="pb-prev-btn" type="button" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white shadow border border-ivory-200 flex items-center justify-center text-forest-900 transition" aria-label="Previous image">
                   <i data-lucide="chevron-left" class="w-4 h-4"></i>
@@ -8231,9 +8226,8 @@
       onScroll();
     })();
   
-    // Background idle preloader ONLY on desktop so mobile visible product photos load fast without bandwidth contention
+    // Background idle preloader for Flagship 01 (K1L) images so clicking thumbnails/language is instant
     window.addEventListener('load', () => {
-      if (window.innerWidth < 1024) return;
       const preloadList = () => {
         if (typeof K1L_GALLERY === 'undefined') return;
         K1L_GALLERY.forEach(item => {
@@ -8254,6 +8248,7 @@
       }
     });
 </script>
+  <a href="mobile.html" id="velnora-mobile-pill" style="position:fixed;left:14px;bottom:14px;z-index:45;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:#10231F;color:#FAF9F6;border:1px solid rgba(212,179,106,0.55);font-size:12px;font-weight:600;text-decoration:none;box-shadow:0 8px 24px rgba(10,22,20,0.28);">📱 手机版 / Mobile</a>
 
   <!-- Mobile Sticky B2B Quick Action Bar -->
   <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-ivory-50/95 backdrop-blur-md border-t border-ivory-200 px-3 py-2 shadow-[0_-6px_24px_rgba(10,22,20,0.08)]">
