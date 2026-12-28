@@ -7,6 +7,10 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
+  <link rel="preconnect" href="https://unpkg.com" crossorigin />
+  <link rel="preload" as="image" href="assets/k1l/k1l-01-hero.webp" fetchpriority="high" />
+
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
   <script>
@@ -838,14 +842,15 @@
       <nav class="hidden lg:flex items-center gap-5 text-[13px] font-medium text-forest-800/85 whitespace-nowrap">
         <a href="#pixel-studio" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-forest-900/5 hover:bg-forest-900 hover:text-ivory-50 text-forest-900 font-semibold transition-colors" data-i18n="nav_pixel_studio">16×16 Studio</a>
 
-        <!-- Flagships (15) Dropdown -->
+        <!-- Flagships (16) Dropdown -->
         <div class="relative group" id="flagships-menu-wrap">
           <button id="flagships-menu-btn" type="button" aria-expanded="false" class="inline-flex items-center gap-1 py-1 text-gold-600 hover:text-forest-950 font-semibold transition-colors">
-            <span data-i18n="nav_flagships_menu">Flagships (15)</span>
+            <span data-i18n="nav_flagships_menu">Flagships (16)</span>
             <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200"></i>
           </button>
           <div id="flagships-dropdown" class="hidden group-hover:block absolute left-1/2 -translate-x-1/2 top-full pt-2.5 w-[440px] z-50">
             <div class="bg-white/98 backdrop-blur-md rounded-2xl border border-ivory-200 shadow-xl p-3 grid grid-cols-2 gap-1 text-xs">
+              <a href="#ai-translation-leather" class="flagship-dd-link px-3 py-2 rounded-xl bg-forest-900/5 hover:bg-forest-900 hover:text-ivory-50 text-forest-900 font-semibold transition-colors col-span-2" data-i18n="nav_k1l">★ AI Translation Case (2× Earbuds)</a>
               <a href="#pixel-case" class="flagship-dd-link px-3 py-2 rounded-xl hover:bg-ivory-100 text-forest-900 font-medium transition-colors" data-i18n="nav_pixel_case">Pixel Cases</a>
               <a href="#cooling-stand" class="flagship-dd-link px-3 py-2 rounded-xl hover:bg-ivory-100 text-forest-900 font-medium transition-colors" data-i18n="nav_cooling_stand">Cooling Stand</a>
               <a href="#power-bank" class="flagship-dd-link px-3 py-2 rounded-xl hover:bg-ivory-100 text-forest-900 font-medium transition-colors" data-i18n="nav_power_bank">Power Bank</a>
@@ -900,6 +905,7 @@
     <!-- Mobile Nav Drawer -->
     <div id="mobile-menu" class="hidden lg:hidden border-t border-ivory-200 bg-ivory-50 px-4 py-3 space-y-1.5 text-sm font-medium max-h-[75vh] overflow-y-auto">
       <a href="#pixel-studio" class="mobile-nav-link block py-2 text-gold-600 font-semibold" data-i18n="nav_pixel_studio">16×16 Studio</a>
+      <a href="#ai-translation-leather" class="mobile-nav-link block py-2 text-forest-900 hover:text-gold-600 font-semibold" data-i18n="nav_k1l">★ AI Translation Case (2× Earbuds)</a>
       <a href="#pixel-case" class="mobile-nav-link block py-2 text-forest-900 hover:text-gold-600" data-i18n="nav_pixel_case">Pixel Cases</a>
       <a href="#cooling-stand" class="mobile-nav-link block py-2 text-forest-900 hover:text-gold-600" data-i18n="nav_cooling_stand">Cooling Stand</a>
       <a href="#power-bank" class="mobile-nav-link block py-2 text-forest-900 hover:text-gold-600" data-i18n="nav_power_bank">Power Bank</a>
@@ -944,7 +950,7 @@
             </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
-              <a href="#flagship-gallery" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-forest-900 hover:bg-forest-800 text-ivory-50 text-sm font-semibold shadow-md transition-all">
+              <a href="#ai-translation-leather" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-forest-900 hover:bg-forest-800 text-ivory-50 text-sm font-semibold shadow-md transition-all">
                 <span data-i18n="hero_cta_catalog">Explore Flagships</span>
                 <i data-lucide="arrow-down" class="w-4 h-4"></i>
               </a>
@@ -971,84 +977,114 @@
             </div>
           </div>
 
-          <!-- Right: Bright Apple-Style 4-Product Featured Showcase (2x2 Gallery) -->
-          <div class="lg:col-span-7">
+          <!-- Right: 5-Product Featured Showcase (#01 AI Translation Full-Width + All 4 Original Cards Restored in 2×2) -->
+          <div class="lg:col-span-7 space-y-4">
+            <!-- Featured 01 (NEW): AI Smart Translation Phone Case (Dual Built-In Earbuds) -->
+            <div class="vl-hero-poster-card group rounded-2xl p-3.5 border border-gold-500/45 shadow-sm">
+              <div class="flex flex-col sm:flex-row gap-4 items-center">
+                <a href="#ai-translation-leather" class="block relative w-full sm:w-48 aspect-square sm:aspect-[1/1] shrink-0 rounded-xl overflow-hidden bg-forest-950 flex items-center justify-center">
+                  <img id="hero-k1l-img" fetchpriority="high" loading="eager" decoding="async" src="assets/k1l/k1l-01-hero.webp" alt="VELNORA AI Smart Translation Phone Case with Dual Built-In Earbuds" class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500" />
+                </a>
+                <div class="flex-1 min-w-0 w-full">
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="text-xs font-semibold uppercase tracking-[0.14em] text-gold-600" data-i18n="hero_c1_tag">01 · NEW · AI TRANSLATION</span>
+                    <button type="button" onclick="if(typeof openLightbox==='function'){openLightbox(state.lang==='zh'?'assets/k1l/k1l-01-hero-zh.webp':'assets/k1l/k1l-01-hero.webp', 'VELNORA AI Smart Translation Phone Case (Dual Built-In Earbuds)');}" class="text-xs text-[#5C697C] hover:text-forest-950 inline-flex items-center gap-1" title="Zoom">
+                      <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                  <a href="#ai-translation-leather" class="block">
+                    <p class="text-base sm:text-lg font-semibold text-forest-950 leading-snug" data-i18n="hero_c1_title">AI Smart Translation Case (Leather · 2× Earbuds)</p>
+                    <p class="text-xs sm:text-sm text-[#5C697C] mt-1 leading-relaxed" data-i18n="hero_c1_sub">Dual built-in magnetic translation earbuds · 165+ languages real-time interpretation · No subscription · Remote shutter</p>
+                  </a>
+                  <div class="mt-3 flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-forest-900 text-ivory-50 text-xs font-medium" data-i18n="k1l_badge_1">2× Built-In Earbuds</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-ivory-100 border border-ivory-200 text-forest-900 text-xs font-medium" data-i18n="k1l_badge_2">165+ Languages</span>
+                    <a href="#ai-translation-leather" class="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-gold-600 hover:text-forest-950 transition-colors">
+                      <span data-i18n="hero_c1_cta">View Details</span>
+                      <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Original 4 Featured Products Restored (2×2 Grid) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <!-- Featured 01: AI Smart Touch Screen Case -->
+              <!-- Featured 02: AI Smart Touch Screen Case -->
               <div class="vl-hero-poster-card group rounded-2xl p-3 flex flex-col">
                 <div class="flex items-center justify-between gap-2 mb-2 px-0.5">
-                  <span class="text-xs font-semibold uppercase tracking-[0.14em] text-gold-600">01 · AI SMART TOUCH</span>
+                  <span class="text-xs font-semibold uppercase tracking-[0.14em] text-gold-600" data-i18n="hero_c2_tag">02 · AI SMART TOUCH</span>
                   <button type="button" onclick="if(typeof openLightbox==='function'){openLightbox('assets/inline/hero-1-ai-smart-touch.jpg', 'VELNORA AI Smart Touch Screen Case');}" class="text-xs text-[#5C697C] hover:text-forest-950 inline-flex items-center gap-1" title="Zoom">
                     <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
                   </button>
                 </div>
                 <a href="#smart-touch-case" class="block relative aspect-[4/3] rounded-xl overflow-hidden bg-[#F5F3EE] flex items-center justify-center">
-                  <img src="assets/inline/hero-1-ai-smart-touch.jpg" alt="VELNORA AI Smart Touch Screen Case" class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500" />
+                  <img decoding="async" loading="eager" src="assets/inline/hero-1-ai-smart-touch.jpg" alt="VELNORA AI Smart Touch Screen Case" class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500" />
                 </a>
                 <a href="#smart-touch-case" class="mt-2.5 px-0.5 flex items-center justify-between gap-2">
                   <div class="min-w-0">
-                    <p class="text-sm font-semibold text-forest-950 truncate">AI Smart Touch Screen Case</p>
-                    <p class="text-xs text-[#5C697C] truncate">1.52" HD Circular Display · Magnetic Stand</p>
+                    <p class="text-sm font-semibold text-forest-950 truncate" data-i18n="hero_c2_title">AI Smart Touch Screen Case</p>
+                    <p class="text-xs text-[#5C697C] truncate" data-i18n="hero_c2_sub">1.52" HD Circular Display · Magnetic Stand</p>
                   </div>
                   <i data-lucide="arrow-right" class="w-4 h-4 text-gold-600 shrink-0 group-hover:translate-x-0.5 transition-transform"></i>
                 </a>
               </div>
 
-              <!-- Featured 02: Light-Up Pixel Phone Case -->
+              <!-- Featured 03: Light-Up Pixel Phone Case -->
               <div class="vl-hero-poster-card group rounded-2xl p-3 flex flex-col">
                 <div class="flex items-center justify-between gap-2 mb-2 px-0.5">
-                  <span class="text-xs font-semibold uppercase tracking-[0.14em] text-gold-600">02 · LIGHT-UP PIXEL</span>
+                  <span class="text-xs font-semibold uppercase tracking-[0.14em] text-gold-600" data-i18n="hero_c3_tag">03 · LIGHT-UP PIXEL</span>
                   <button type="button" onclick="if(typeof openLightbox==='function'){openLightbox('assets/inline/hero-2-lightup-pixel.jpg', 'VELNORA Light-Up Pixel Phone Case');}" class="text-xs text-[#5C697C] hover:text-forest-950 inline-flex items-center gap-1" title="Zoom">
                     <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
                   </button>
                 </div>
                 <a href="#pixel-case-magsafe" class="block relative aspect-[4/3] rounded-xl overflow-hidden bg-[#F5F3EE] flex items-center justify-center">
-                  <img src="assets/inline/hero-2-lightup-pixel.jpg" alt="VELNORA Light-Up Pixel Phone Case" class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500" />
+                  <img decoding="async" loading="eager" src="assets/inline/hero-2-lightup-pixel.jpg" alt="VELNORA Light-Up Pixel Phone Case" class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500" />
                 </a>
                 <a href="#pixel-case-magsafe" class="mt-2.5 px-0.5 flex items-center justify-between gap-2">
                   <div class="min-w-0">
-                    <p class="text-sm font-semibold text-forest-950 truncate">Light-Up Pixel Phone Case</p>
-                    <p class="text-xs text-[#5C697C] truncate">Custom Pixel Screen · MagSafe · Built-In Stand</p>
+                    <p class="text-sm font-semibold text-forest-950 truncate" data-i18n="hero_c3_title">Light-Up Pixel Phone Case</p>
+                    <p class="text-xs text-[#5C697C] truncate" data-i18n="hero_c3_sub">Custom Pixel Screen · MagSafe · Built-In Stand</p>
                   </div>
                   <i data-lucide="arrow-right" class="w-4 h-4 text-gold-600 shrink-0 group-hover:translate-x-0.5 transition-transform"></i>
                 </a>
               </div>
 
-              <!-- Featured 03: Pixel Screen DIY Series -->
+              <!-- Featured 04: Pixel Screen DIY Series (RESTORED!) -->
               <div class="vl-hero-poster-card group rounded-2xl p-3 flex flex-col">
                 <div class="flex items-center justify-between gap-2 mb-2 px-0.5">
-                  <span class="text-xs font-semibold uppercase tracking-[0.14em] text-gold-600">03 · PIXEL DIY SERIES</span>
+                  <span class="text-xs font-semibold uppercase tracking-[0.14em] text-gold-600" data-i18n="hero_c4_tag">04 · PIXEL DIY SERIES</span>
                   <button type="button" onclick="if(typeof openLightbox==='function'){openLightbox('assets/inline/hero-3-pixel-diy.jpg', 'VELNORA Pixel Screen DIY Series');}" class="text-xs text-[#5C697C] hover:text-forest-950 inline-flex items-center gap-1" title="Zoom">
                     <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
                   </button>
                 </div>
                 <a href="#pixel-case" class="block relative aspect-[4/3] rounded-xl overflow-hidden bg-[#F5F3EE] flex items-center justify-center">
-                  <img src="assets/inline/hero-3-pixel-diy.jpg" alt="VELNORA Pixel Screen DIY Series" class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500" />
+                  <img decoding="async" loading="eager" src="assets/inline/hero-3-pixel-diy.jpg" alt="VELNORA Pixel Screen DIY Series" class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500" />
                 </a>
                 <a href="#pixel-case" class="mt-2.5 px-0.5 flex items-center justify-between gap-2">
                   <div class="min-w-0">
-                    <p class="text-sm font-semibold text-forest-950 truncate">Pixel Screen DIY Animations</p>
-                    <p class="text-xs text-[#5C697C] truncate">iPhone 16 Pro – 18 Pro Max · Wireless App</p>
+                    <p class="text-sm font-semibold text-forest-950 truncate" data-i18n="hero_c4_title">Pixel Screen DIY Animations</p>
+                    <p class="text-xs text-[#5C697C] truncate" data-i18n="hero_c4_sub">iPhone 16 Pro – 18 Pro Max · Wireless App</p>
                   </div>
                   <i data-lucide="arrow-right" class="w-4 h-4 text-gold-600 shrink-0 group-hover:translate-x-0.5 transition-transform"></i>
                 </a>
               </div>
 
-              <!-- Featured 04: AI LED Pixel Power Bank -->
+              <!-- Featured 05: AI LED Pixel Power Bank -->
               <div class="vl-hero-poster-card group rounded-2xl p-3 flex flex-col">
                 <div class="flex items-center justify-between gap-2 mb-2 px-0.5">
-                  <span class="text-xs font-semibold uppercase tracking-[0.14em] text-gold-600">04 · AI PIXEL POWER</span>
+                  <span class="text-xs font-semibold uppercase tracking-[0.14em] text-gold-600" data-i18n="hero_c5_tag">05 · AI PIXEL POWER</span>
                   <button type="button" onclick="if(typeof openLightbox==='function'){openLightbox('assets/inline/hero-4-ai-powerbank.jpg', 'VELNORA AI LED Pixel Power Bank');}" class="text-xs text-[#5C697C] hover:text-forest-950 inline-flex items-center gap-1" title="Zoom">
                     <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
                   </button>
                 </div>
                 <a href="#power-bank" class="block relative aspect-[4/3] rounded-xl overflow-hidden bg-[#F5F3EE] flex items-center justify-center">
-                  <img src="assets/inline/hero-4-ai-powerbank.jpg" alt="VELNORA AI LED Pixel Power Bank" class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500" />
+                  <img decoding="async" loading="eager" src="assets/inline/hero-4-ai-powerbank.jpg" alt="VELNORA AI LED Pixel Power Bank" class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500" />
                 </a>
                 <a href="#power-bank" class="mt-2.5 px-0.5 flex items-center justify-between gap-2">
                   <div class="min-w-0">
-                    <p class="text-sm font-semibold text-forest-950 truncate">AI LED Pixel Power Bank</p>
-                    <p class="text-xs text-[#5C697C] truncate">5,000 / 10,000 mAh · Built-In Cable · UN38.3</p>
+                    <p class="text-sm font-semibold text-forest-950 truncate" data-i18n="hero_c5_title">AI LED Pixel Power Bank</p>
+                    <p class="text-xs text-[#5C697C] truncate" data-i18n="hero_c5_sub">5,000 / 10,000 mAh · Built-In Cable · UN38.3</p>
                   </div>
                   <i data-lucide="arrow-right" class="w-4 h-4 text-gold-600 shrink-0 group-hover:translate-x-0.5 transition-transform"></i>
                 </a>
@@ -1215,6 +1251,112 @@
     </section>
 
     <!-- FLAGSHIP 01: 16x16 LED Pixel Screen Phone Case -->
+    <!-- FLAGSHIP 01 (NEW): K1 Leather-Edition AI Smart Translation Phone Case (Dual Built-In Earbuds) -->
+    <section id="ai-translation-leather" class="py-16 lg:py-24 bg-ivory-50 border-t border-ivory-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600 mb-2" data-i18n="k1l_eyebrow">NEW FLAGSHIP 01 · AI SMART TRANSLATION DUAL-EARBUD SERIES</p>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-forest-950 leading-tight" data-i18n="k1l_title">AI Smart Translation Phone Case (Leather Edition)</h2>
+            <p class="mt-3 text-forest-800/80 max-w-2xl text-sm sm:text-base leading-relaxed" data-i18n="k1l_sub">4-in-1 smart hardware engineered with two built-in magnetic translation earbuds, an AI voice assistant, and a one-tap remote selfie shutter—finished in seamless bionic feather-grain leather texture with pogo-pin self-charging docks. Supports 165+ languages with lifetime AI translation rights and zero subscription fees.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1.5 rounded-full bg-forest-900 text-ivory-50 text-xs font-medium tracking-wide" data-i18n="k1l_badge_1">2× Built-In Earbuds</span>
+            <span class="px-3 py-1.5 rounded-full bg-white border border-ivory-200 text-forest-900 text-xs font-medium" data-i18n="k1l_badge_2">165+ Languages</span>
+            <span class="px-3 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-600 text-xs font-semibold" data-i18n="k1l_badge_3">No Subscription</span>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <div class="lg:col-span-6">
+            <div class="bg-white rounded-3xl p-4 sm:p-6 border border-ivory-200 shadow-sm">
+              <div class="relative aspect-square rounded-2xl overflow-hidden bg-forest-950 flex items-center justify-center group">
+                <img decoding="async" loading="lazy" id="k1l-main-img" src="assets/k1l/k1l-01-hero.webp" alt="VELNORA AI Smart Translation Phone Case with Dual Built-In Earbuds (Leather Edition)" class="w-full h-full object-contain cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.02]" />
+                <button id="k1l-prev-btn" type="button" aria-label="Previous image" class="hig-touch-target absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-forest-950/80 hover:bg-forest-900 border border-white/15 flex items-center justify-center text-ivory-50 shadow-md transition">
+                  <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                </button>
+                <button id="k1l-next-btn" type="button" aria-label="Next image" class="hig-touch-target absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-forest-950/80 hover:bg-forest-900 border border-white/15 flex items-center justify-center text-ivory-50 shadow-md transition">
+                  <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                </button>
+                <button id="k1l-zoom-btn" type="button" aria-label="Zoom image" class="absolute right-3 bottom-3 px-3 py-1.5 rounded-full bg-forest-950/80 hover:bg-forest-900 text-ivory-50 text-xs font-medium flex items-center gap-1.5 border border-white/15 backdrop-blur-sm transition">
+                  <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                  <span data-i18n="zoom_btn">Zoom</span>
+                </button>
+              </div>
+              <div class="flex items-center justify-between mt-3 px-1">
+                <p id="k1l-img-caption" class="text-xs text-forest-800/80 font-medium"></p>
+                <span id="k1l-img-counter" class="text-xs font-mono text-forest-700/70 shrink-0 ml-3">1 / 8</span>
+              </div>
+              <div id="k1l-thumbs" class="grid grid-cols-4 sm:grid-cols-8 gap-2 mt-3"></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-ivory-200 shadow-sm">
+              <div class="flex items-center justify-between flex-wrap gap-3 pb-5 border-b border-ivory-200">
+                <div>
+                  <span class="text-xs uppercase tracking-widest text-gold-600 font-semibold" data-i18n="k1l_sku_label">SKU · VN-AI-K1L</span>
+                  <h3 class="font-serif text-2xl text-forest-950 mt-1" data-i18n="k1l_card_title">K1 Dual-Earbud AI Translation Case</h3>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-gold-500/15 text-gold-600 text-xs font-semibold border border-gold-500/30" data-i18n="quote_on_request">Quote on Request</span>
+              </div>
+
+              <div class="mt-5">
+                <p class="text-xs font-semibold uppercase tracking-wider text-forest-800/70 mb-2.5" data-i18n="k1l_view_label">Explore Dual-Earbud Features &amp; Finishes</p>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" data-k1l-swatch="0" class="k1l-swatch-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-forest-900 bg-forest-900 text-ivory-50 text-xs font-medium transition">
+                    <span class="w-2.5 h-2.5 rounded-full bg-gold-400"></span>
+                    <span data-i18n="k1l_v1">Hero Overview</span>
+                  </button>
+                  <button type="button" data-k1l-swatch="1" class="k1l-swatch-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-ivory-200 bg-ivory-50 text-forest-900 hover:border-forest-900 text-xs font-medium transition">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                    <span data-i18n="k1l_v2">Dual Magnetic Dock</span>
+                  </button>
+                  <button type="button" data-k1l-swatch="2" class="k1l-swatch-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-ivory-200 bg-ivory-50 text-forest-900 hover:border-forest-900 text-xs font-medium transition">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                    <span data-i18n="k1l_v3">3 Finishes</span>
+                  </button>
+                  <button type="button" data-k1l-swatch="3" class="k1l-swatch-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-ivory-200 bg-ivory-50 text-forest-900 hover:border-forest-900 text-xs font-medium transition">
+                    <span class="w-2.5 h-2.5 rounded-full bg-teal-500"></span>
+                    <span data-i18n="k1l_v4">165+ Translation</span>
+                  </button>
+                  <button type="button" data-k1l-swatch="4" class="k1l-swatch-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-ivory-200 bg-ivory-50 text-forest-900 hover:border-forest-900 text-xs font-medium transition">
+                    <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+                    <span data-i18n="k1l_v5">Remote Shutter</span>
+                  </button>
+                  <button type="button" data-k1l-swatch="5" class="k1l-swatch-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-ivory-200 bg-ivory-50 text-forest-900 hover:border-forest-900 text-xs font-medium transition">
+                    <span class="w-2.5 h-2.5 rounded-full bg-stone-800"></span>
+                    <span data-i18n="k1l_v6">Obsidian Black</span>
+                  </button>
+                  <button type="button" data-k1l-swatch="6" class="k1l-swatch-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-ivory-200 bg-ivory-50 text-forest-900 hover:border-forest-900 text-xs font-medium transition">
+                    <span class="w-2.5 h-2.5 rounded-full bg-blue-300"></span>
+                    <span data-i18n="k1l_v7">Sky Blue</span>
+                  </button>
+                  <button type="button" data-k1l-swatch="7" class="k1l-swatch-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-ivory-200 bg-ivory-50 text-forest-900 hover:border-forest-900 text-xs font-medium transition">
+                    <span class="w-2.5 h-2.5 rounded-full bg-pink-200"></span>
+                    <span data-i18n="k1l_v8">Sakura Pink</span>
+                  </button>
+                </div>
+              </div>
+
+              <div id="k1l-spec-grid" class="grid sm:grid-cols-2 gap-3 mt-6"></div>
+
+              <div class="mt-6 pt-5 border-t border-ivory-200 flex flex-wrap gap-3">
+                <button id="add-k1l-btn" type="button" class="flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-forest-900 text-ivory-50 text-sm font-medium hover:bg-forest-800 transition">
+                  <i data-lucide="plus-circle" class="w-4 h-4 text-gold-400"></i>
+                  <span data-i18n="add_to_shortlist">Add to Enquiry Shortlist</span>
+                </button>
+                <a href="https://wa.me/8613793288345?text=Hello%20VELNORA%2C%20I%20would%20like%20a%20wholesale%20quote%20for%20the%20AI%20Smart%20Translation%20Phone%20Case%20with%20Dual%20Built-In%20Earbuds%20(Leather%20Edition%2C%20VN-AI-K1L)." target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-forest-900/25 text-forest-950 bg-ivory-50 text-sm font-medium hover:bg-ivory-100 transition">
+                  <i data-lucide="message-circle" class="w-4 h-4 text-gold-600"></i>
+                  <span data-i18n="cta_whatsapp_quote">WhatsApp Quote</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="pixel-case" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
         <div>
@@ -1509,7 +1651,7 @@
               </div>
               <div class="relative rounded-xl overflow-hidden bg-black aspect-video border border-white/10">
                 <span class="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-forest-950/85 border border-gold-400/75 text-ivory-50 text-xs font-semibold tracking-[0.2em] uppercase pointer-events-none select-none">VELNORA</span>
-                <video id="sg-video-player" controls playsinline preload="metadata" poster="assets/inline/0da3984adb56a505.webp" class="w-full h-full object-contain bg-black">
+                <video id="sg-video-player" controls playsinline preload="none" poster="assets/inline/0da3984adb56a505.webp" class="w-full h-full object-contain bg-black">
                   <source id="sg-video-source" src="" type="video/mp4" />
                 </video>
               </div>
@@ -3422,6 +3564,7 @@
     const SCULPT_GALLERY = [{"key": "chronos", "src": "assets/inline/de16d3dc72fe9983.webp", "caption": {"en": "VELNORA Chronos Watch-Dial Edition — Frameless CNC Aluminum with Fluted Gold Bezel (Deep Navy / Lunar Silver / Cosmic Orange)", "zh": "VELNORA 腕表表盘镂空金属壳 — CNC 铝合金无边框设计配金色齿纹表圈（星瀚蓝 / 皓月银 / 星宇橙）", "de": "VELNORA Chronos Zifferblatt-Edition — Rahmenloses CNC-Aluminium mit geriffelter Goldlünette", "fr": "Édition Cadran Chronos VELNORA — Aluminium CNC sans cadre avec lunette dorée cannelée"}}, {"key": "skeleton", "src": "assets/inline/cfa9d82f15fd941d.webp", "caption": {"en": "Skeletonized Frameless Chassis — Hollow CNC Aluminum Alloy with 4-Corner Shock-Absorbing Impact Guards", "zh": "镂空无边框金属骨架 — 精密中空铝合金结构，四角加固防摔护角兼顾裸机散热手感", "de": "Skelettiertes Rahmenloses Chassis — CNC-Aluminiumlegierung mit 4-Ecken-Aufprallschutz", "fr": "Châssis Squelette Sans Cadre — Alliage d'aluminium CNC ajouré avec 4 coins antichoc"}}, {"key": "skull_angle", "src": "assets/inline/56087ebe3adff186.webp", "caption": {"en": "VELNORA Cyber Skull Relief Edition — 3D CNC-Machined Sculptural Aluminum with Open-Side Bare-Metal Grip", "zh": "VELNORA 立体骷髅浮雕金属壳 — 3D CNC 精雕几何骷髅背板，无边框裸机金属握持手感", "de": "VELNORA Cyber Skull Relief-Edition — 3D-CNC-gefrästes Aluminium mit offenem Rahmen-Griff", "fr": "Édition Relief Crâne Cyber VELNORA — Aluminium sculpté CNC 3D à prise en main ouverte"}}, {"key": "skull_lineup", "src": "assets/inline/003fb1bbb63ffa70.webp", "caption": {"en": "Three Anodized Metallic Finishes — Deep Navy, Lunar Silver & Cosmic Orange with Raised Camera Frame", "zh": "三款阳极氧化金属配色 — 深邃星瀚蓝、皓月银与星宇橙，加高镜头全框保护", "de": "Drei Eloxierte Metallfarben — Tiefblau, Lunar Silber & Cosmic Orange mit erhöhtem Kamerarahmen", "fr": "Trois Finitions Métalliques Anodisées — Bleu Nuit, Argent Lunaire et Orange Cosmique"}}];
     const P1_GALLERY = [{"key": "lineup", "src": "assets/inline/9dd2f0c34d4b87af.webp", "caption": {"en": "VELNORA P1 Smart Rear-Screen Case — 4 Finishes (Cosmic Orange / Crystal Clear / Obsidian Black / Titanium Gray) & Retail Box", "zh": "VELNORA P1 智能后置小屏手机壳 — 橙色 / 透明 / 黑色 / 灰色四色可选及 VELNORA 定制包装", "de": "VELNORA P1 Smart-Rückdisplay-Hülle — 4 Farben (Orange / Transparent / Schwarz / Grau) mit Verpackung", "fr": "Coque Écran Arrière Intelligent P1 VELNORA — 4 Coloris (Orange / Transparent / Noir / Gris) et Coffret"}}, {"key": "screen", "src": "assets/inline/f418a89475a819b2.webp", "caption": {"en": "Built-In Rear Smart Mini-Screen — Live Notifications, One-Tap Voice Recorder, Camera Preview & Quick Controls", "zh": "后置全彩智能小屏 — 支持消息通知、快捷录音、后置拍照预览与亮度控制，可玩性拉满", "de": "Integriertes Smart-Mini-Display — Benachrichtigungen, Sprachaufnahme, Kamera-Vorschau & Steuerung", "fr": "Mini-Écran Intelligent Intégré — Notifications, Enregistreur Vocal, Aperçu Caméra et Commandes Rapides"}}, {"key": "frame", "src": "assets/inline/846214e5b79ceb19.webp", "caption": {"en": "Crystal Shockproof Soft-Edge Frame — Live Rear Camera Preview, Raised Lens Protection & MagSafe Charging Ring", "zh": "清透软边防摔边框 — 后置实时拍照预览、加高镜头防护与内置强力磁吸无线充电环", "de": "Transparenter Stoßschutz-Rahmen — Live-Kamera-Vorschau, erhöhter Linsenschutz & MagSafe-Ring", "fr": "Cadre Antichoc Transparent — Aperçu Caméra en Direct, Protection Objectif et Anneau MagSafe"}}, {"key": "diy", "src": "assets/inline/037fdbac4330c0d3.webp", "caption": {"en": "Custom DIY Wallpapers & Clock Faces — Personalize the Full-Color Rear Display Across All 4 Finishes", "zh": "DIY 个性壁纸随心设置 — 四色壳体均支持自定义全彩后置壁纸与时钟表盘", "de": "Individuelle DIY-Hintergründe — Personalisierbares Farb-Rückdisplay in allen 4 Ausführungen", "fr": "Fonds d'Écran DIY Personnalisables — Écran arrière couleur personnalisable sur les 4 finitions"}}];
     const AROMA_GALLERY = [{"key": "overview", "src": "assets/inline/e8fef6bd41490667.webp", "caption": {"en": "VELNORA 5-in-1 Aroma Magnetic Case — Aromatherapy, Hidden Kickstand, MagSafe, Thermal Cooling & Drop Protection", "zh": "VELNORA 香薰磁吸支架五合一手机壳 — 香薰、支架、磁吸、散热、防摔一机多能", "de": "VELNORA 5-in-1 Aroma-Magnethülle — Aromatherapie, Ständer, MagSafe, Kühlung & Fallschutz", "fr": "Coque Magnétique Arôme 5-en-1 VELNORA — Aromathérapie, Béquille, MagSafe, Refroidissement et Antichoc"}}, {"key": "aroma", "src": "assets/inline/97e4c7b26d2b8ca8.webp", "caption": {"en": "Frosted Matte Aroma Diffuser — Built-In Fragrance Tablet with Silky Anti-Fingerprint Touch", "zh": "磨砂质感背板内置芳香片 — 持久自然留香，细腻亲肤不留指纹", "de": "Mattierter Aroma-Diffuser — Integriertes Duftplättchen mit seidiger Anti-Fingerprint-Oberfläche", "fr": "Diffuseur d'Arôme Mat — Pastille parfumée intégrée et toucher soyeux anti-traces"}}, {"key": "stand", "src": "assets/inline/2c6975f151c708ac.webp", "caption": {"en": "Hidden Multi-Angle Kickstand — Flush Fold-Away Support for Hands-Free Streaming & Office Calls", "zh": "隐形折叠多角度支架 — 横竖屏自由切换，收纳平整不突兀，追剧办公解放双手", "de": "Versteckter Multi-Winkel-Ständer — Flach einklappbare Stütze für Hoch- & Querformat", "fr": "Béquille Invisible Multi-Angles — Support pliable affleurant pour streaming et bureau mains libres"}}, {"key": "cooling", "src": "assets/inline/e5c6cc26f43606e1.webp", "caption": {"en": "Magnetic Rapid Thermal Cooling — Strong MagSafe Alignment & Perforated Metal Heat-Sink Grille", "zh": "磁吸稳固快充与金属散热格栅 — 强磁吸附不移位，导热散热玩机不烫手", "de": "Magnetische Schnellkühlung — Starker MagSafe-Halt & perforiertes Metall-Kühlgitter", "fr": "Refroidissement Magnétique Rapide — Alignement MagSafe puissant et grille métallique thermique"}}, {"key": "drop", "src": "assets/inline/ebfe2d25f0b6d28b.webp", "caption": {"en": "Upgraded Drop Defense — 4-Corner Shock Airbags & Precision Raised Camera Bezel Protection", "zh": "升级防摔保护 — 四角气囊缓冲防撞 + 加高镜头护圈，日常使用更安心", "de": "Verstärkter Fallschutz — 4-Ecken-Airbags & erhöhter Kamerarahmen", "fr": "Protection Antichute Renforcée — Airbags 4 coins et rebord caméra surélevé"}}];
+    const K1L_GALLERY = [{"key": "hero", "src": "assets/k1l/k1l-01-hero.webp", "src_zh": "assets/k1l/k1l-01-hero-zh.webp", "caption": {"en": "VELNORA K1 Leather AI Translation Case — Dual Built-In Magnetic Earbuds, 165+ Languages & Pogo-Pin Self-Charging", "zh": "VELNORA K1 皮革款 AI 智能翻译手机壳 — 自带两枚磁吸翻译耳机，165+ 语种同声传译，磁吸触点随充", "de": "VELNORA K1 Leder KI-Übersetzungshülle — 2 integrierte magnetische Ohrhörer, 165+ Sprachen & Pogo-Pin-Ladung", "fr": "Coque Traduction IA Cuir K1 VELNORA — 2 écouteurs magnétiques intégrés, 165+ langues et charge Pogo-Pin"}}, {"key": "dock", "src": "assets/k1l/k1l-02-dual-dock.webp", "caption": {"en": "Symmetrical Dual-Side Magnetic Dock — Blind One-Hand Retrieval, Gold Pogo-Pin Charging & Feather-Grain Leather", "zh": "左右双侧对称隐形收纳仓 — 单手盲操轻推即取，金属触点放入即充，仿生羽毛皮革压纹", "de": "Symmetrisches Doppel-Magnetdock — Einhändige Entnahme, Gold-Pogo-Pins & Federstruktur-Leder", "fr": "Dock Magnétique Double Côté Symétrique — Prise à une main, broches dorées et grain cuir plume"}}, {"key": "finishes", "src": "assets/k1l/k1l-03-finishes.webp", "caption": {"en": "Three Signature Finishes — Obsidian Black, Sky Blue & Sakura Pink in Seamless Anti-Yellowing PC + Leather Texture", "zh": "三色随心选 — 曜石黑、天空蓝、浅樱粉，抗黄聚碳酸酯与细腻连续皮革纹理", "de": "Drei Signatur-Farben — Obsidianschwarz, Himmelblau & Kirschblütenrosa in vergilbungsfreiem PC", "fr": "Trois Finitions Signature — Noir Obsidienne, Bleu Ciel & Rose Sakura en PC anti-jaunissement"}}, {"key": "translation", "src": "assets/k1l/k1l-04-translation.webp", "caption": {"en": "165+ Languages Face-to-Face Real-Time Translation — Dual Earbuds Sharing with Lifetime AI Rights (No Subscription)", "zh": "165+ 语种面对面同声传译 — 双耳机一人一只实时双向对话，购壳享终身 AI 翻译权益，无月租年费", "de": "165+ Sprachen Echtzeit-Übersetzung — Zwei Ohrhörer zum Teilen, lebenslange KI-Nutzung ohne Abo", "fr": "Traduction Temps Réel 165+ Langues — Deux écouteurs à partager, IA incluse à vie sans abonnement"}}, {"key": "shutter", "src": "assets/k1l/k1l-05-shutter.webp", "caption": {"en": "One-Tap Remote Selfie Shutter — Tap Either Earbud to Capture Effortless Travel & Group Photos Without a Selfie Stick", "zh": "一触即拍远程快门 — 轻敲耳机即可远程遥控拍照，合影、旅行构图告别自拍杆", "de": "Ein-Tipp-Fernauslöser — Tippen auf den Ohrhörer für mühelose Gruppenfotos ohne Selfie-Stick", "fr": "Déclencheur Photo à Distance — Un tap sur l’écouteur pour vos photos de groupe sans perche à selfie"}}, {"key": "black", "src": "assets/k1l/k1l-06-dual-black.webp", "caption": {"en": "Studio Authentic View — Obsidian Black Dual-Side Dock Edition (2× Built-In Translation Earbuds)", "zh": "棚拍实景 — 曜石黑双侧卡槽款（自带左右两枚磁吸翻译耳机）", "de": "Studio-Ansicht — Obsidianschwarz Dual-Dock Edition (2 integrierte Ohrhörer)", "fr": "Vue Studio — Édition Double Dock Noir Obsidienne (2 écouteurs intégrés)"}}, {"key": "blue", "src": "assets/k1l/k1l-07-dual-blue.webp", "caption": {"en": "Studio Authentic View — Sky Blue Dual-Side Dock Edition (2× Built-In Translation Earbuds)", "zh": "棚拍实景 — 天空蓝双侧卡槽款（自带左右两枚磁吸翻译耳机）", "de": "Studio-Ansicht — Himmelblau Dual-Dock Edition (2 integrierte Ohrhörer)", "fr": "Vue Studio — Édition Double Dock Bleu Ciel (2 écouteurs intégrés)"}}, {"key": "pink", "src": "assets/k1l/k1l-08-dual-pink.webp", "caption": {"en": "Studio Authentic View — Sakura Pink Dual-Side Dock Edition (2× Built-In Translation Earbuds)", "zh": "棚拍实景 — 浅樱粉双侧卡槽款（自带左右两枚磁吸翻译耳机）", "de": "Studio-Ansicht — Kirschblütenrosa Dual-Dock Edition (2 integrierte Ohrhörer)", "fr": "Vue Studio — Édition Double Dock Rose Sakura (2 écouteurs intégrés)"}}];
 
     const I18N = {
       en: {
@@ -3619,6 +3762,49 @@
         p1_v3: 'Live Preview Frame',
         p1_v4: 'DIY Wallpapers',
         nav_aroma: 'Aroma 5-in-1',
+        nav_k1l: '★ AI Translation Case (2× Earbuds)',
+        add_to_shortlist: 'Add to Enquiry Shortlist',
+        cta_whatsapp_quote: 'WhatsApp Quote',
+        zoom_btn: 'Zoom',
+        sg_vid_desc_1: 'Product Demo Video',
+        hero_badge: 'Official B2B Factory · OEM & ODM',
+        hero_title: 'Precision Smart Cases & Interactive Power.',
+        hero_sub: 'Direct manufacturer of dual-earbud AI smart translation cases, AI smart touch screen cases, 16×16 RGB pixel cases, and UN38.3 certified LED pixel power banks—engineered for global retail and OEM partners.',
+        hero_cta_catalog: 'Explore Flagships',
+        hero_cta_quote: 'Request B2B Quote',
+        hero_c1_tag: '01 · NEW · AI TRANSLATION',
+        hero_c1_title: 'AI Smart Translation Case (Leather · 2× Earbuds)',
+        hero_c1_sub: 'Dual built-in magnetic translation earbuds · 165+ languages real-time interpretation · No subscription · Remote shutter',
+        hero_c1_cta: 'View Details',
+        hero_c2_tag: '02 · AI SMART TOUCH',
+        hero_c2_title: 'AI Smart Touch Screen Case',
+        hero_c2_sub: '1.52" HD Circular Display · Magnetic Stand',
+        hero_c3_tag: '03 · LIGHT-UP PIXEL',
+        hero_c3_title: 'Light-Up Pixel Phone Case',
+        hero_c3_sub: 'Custom Pixel Screen · MagSafe · Built-In Stand',
+        hero_c4_tag: '04 · PIXEL DIY SERIES',
+        hero_c4_title: 'Pixel Screen DIY Animations',
+        hero_c4_sub: 'iPhone 16 Pro – 18 Pro Max · Wireless App',
+        hero_c5_tag: '05 · AI PIXEL POWER',
+        hero_c5_title: 'AI LED Pixel Power Bank',
+        hero_c5_sub: '5,000 / 10,000 mAh · Built-In Cable · UN38.3',
+        k1l_eyebrow: 'NEW FLAGSHIP 01 · AI SMART TRANSLATION DUAL-EARBUD SERIES',
+        k1l_title: 'AI Smart Translation Phone Case (Leather Edition)',
+        k1l_sub: '4-in-1 smart hardware engineered with two built-in magnetic translation earbuds, an AI voice assistant, and a one-tap remote selfie shutter—finished in seamless bionic feather-grain leather texture with pogo-pin self-charging docks. Supports 165+ languages with lifetime AI translation rights and zero subscription fees.',
+        k1l_badge_1: '2× Built-In Earbuds',
+        k1l_badge_2: '165+ Languages',
+        k1l_badge_3: 'No Subscription',
+        k1l_sku_label: 'SKU · VN-AI-K1L',
+        k1l_card_title: 'K1 Dual-Earbud AI Translation Case',
+        k1l_view_label: 'Explore Dual-Earbud Features & Finishes',
+        k1l_v1: 'Hero Overview',
+        k1l_v2: 'Dual Magnetic Dock',
+        k1l_v3: '3 Finishes',
+        k1l_v4: '165+ Translation',
+        k1l_v5: 'Remote Shutter',
+        k1l_v6: 'Obsidian Black',
+        k1l_v7: 'Sky Blue',
+        k1l_v8: 'Sakura Pink',
         badge_flagship_15: 'NEW · Aroma 5-in-1',
         hero_card_aroma_title: 'Aroma 5-in-1 Stand',
         hero_card_aroma_sub: 'Aroma · Cooling · Stand',
@@ -3724,7 +3910,7 @@
         brand_sub: 'B2B Wholesale',
         nav_pixel_case: 'Pixel Cases',
         nav_power_bank: 'Power Bank',
-        nav_flagships_menu: 'Flagships (15)',
+        nav_flagships_menu: 'Flagships (16)',
         nav_classic: 'Classic (46)',
         nav_factory: 'Factory',
         nav_contact: 'Contact',
@@ -4030,6 +4216,49 @@
         p1_v3: '实时预览与边框',
         p1_v4: 'DIY 壁纸阵列',
         nav_aroma: '香薰五合一',
+        nav_k1l: '★ AI 翻译双耳机壳（新品）',
+        add_to_shortlist: '加入询盘清单',
+        cta_whatsapp_quote: 'WhatsApp 询盘报价',
+        zoom_btn: '放大查看',
+        sg_vid_desc_1: '产品实拍演示视频',
+        hero_badge: 'B2B 源头工厂 · OEM / ODM 定制',
+        hero_title: '精工智能手机壳与交互像素电源。',
+        hero_sub: '专业研发制造自带双耳机 AI 智能翻译手机壳、AI 触控副屏壳、16×16 RGB 像素屏手机壳与 UN38.3 认证 LED 像素充电宝，面向全球零售与 OEM 合作伙伴。',
+        hero_cta_catalog: '浏览旗舰系列',
+        hero_cta_quote: '获取 B2B 报价',
+        hero_c1_tag: '01 · 新品 · AI 智能翻译',
+        hero_c1_title: 'AI 智能翻译手机壳（皮革款 · 自带双耳机）',
+        hero_c1_sub: '自带两枚磁吸翻译耳机 · 165+ 语种实时同声传译 · 无月租年费 · 遥控自拍快门',
+        hero_c1_cta: '查看详情',
+        hero_c2_tag: '02 · AI 智能触控屏',
+        hero_c2_title: 'AI 智能触控副屏手机壳',
+        hero_c2_sub: '1.52" 高清圆屏 · 磁吸旋转支架',
+        hero_c3_tag: '03 · 发光像素壳',
+        hero_c3_title: '发光像素屏磁吸手机壳',
+        hero_c3_sub: '自定义像素动画 · MagSafe · 内置支架',
+        hero_c4_tag: '04 · 像素 DIY 系列',
+        hero_c4_title: '像素屏 DIY 动态手机壳',
+        hero_c4_sub: 'iPhone 16 Pro – 18 Pro Max · 无线 App',
+        hero_c5_tag: '05 · AI 像素充电宝',
+        hero_c5_title: 'AI LED 像素屏充电宝',
+        hero_c5_sub: '5,000 / 10,000 mAh · 自带线 · UN38.3',
+        k1l_eyebrow: '新品旗舰 01 · AI 智能翻译手机壳（自带双耳机 · 皮革款）',
+        k1l_title: 'AI 智能翻译手机壳（皮革款 · 自带双耳机）',
+        k1l_sub: '集手机壳、两枚磁吸翻译耳机、AI 语音助手与遥控自拍于一体的四合一智能硬件；采用无缝仿生羽毛皮革压纹与双侧触点自充收纳仓，支持全球 165+ 语种实时双向同传，购壳即享终身 AI 翻译权益，无月租无年费。',
+        k1l_badge_1: '自带 2 枚翻译耳机',
+        k1l_badge_2: '165+ 语种同传',
+        k1l_badge_3: '无月租年费',
+        k1l_sku_label: '型号 · VN-AI-K1L',
+        k1l_card_title: 'K1 皮革款双耳机 AI 智能翻译壳',
+        k1l_view_label: '查看双耳机核心卖点与配色',
+        k1l_v1: '主视觉总览',
+        k1l_v2: '双侧磁吸充舱',
+        k1l_v3: '三色皮革质感',
+        k1l_v4: '165+ 面对面同传',
+        k1l_v5: '远程自拍快门',
+        k1l_v6: '曜石黑（双槽）',
+        k1l_v7: '天空蓝（双槽）',
+        k1l_v8: '浅樱粉（双槽）',
         badge_flagship_15: '新品 · 香薰支架',
         hero_card_aroma_title: '香薰磁吸支架壳',
         hero_card_aroma_sub: '香薰 · 散热 · 隐形支架',
@@ -4135,7 +4364,7 @@
         brand_sub: 'B2B 外贸源头厂',
         nav_pixel_case: '像素屏手机壳',
         nav_power_bank: '像素屏充电宝',
-        nav_flagships_menu: '旗舰系列 (15)',
+        nav_flagships_menu: '旗舰系列 (16)',
         nav_classic: '经典手机壳 (46)',
         nav_factory: '工厂与专利',
         nav_contact: '联系我们',
@@ -4441,6 +4670,49 @@
         p1_v3: 'Live-Vorschau & Rahmen',
         p1_v4: 'DIY-Hintergründe',
         nav_aroma: 'Aroma 5-in-1',
+        nav_k1l: '★ KI-Übersetzung (2 Ohrhörer)',
+        add_to_shortlist: 'Zur Anfrageliste',
+        cta_whatsapp_quote: 'WhatsApp-Angebot',
+        zoom_btn: 'Zoom',
+        sg_vid_desc_1: 'Produkt-Demo-Video',
+        hero_badge: 'Offizielle B2B-Fabrik · OEM & ODM',
+        hero_title: 'Präzise Smart-Hüllen & Interaktive Power.',
+        hero_sub: 'Direkthersteller von KI-Übersetzungshüllen mit 2 Ohrhörern, Smart-Touch-Hüllen, 16×16-RGB-Pixel-Hüllen und UN38.3-zertifizierten LED-Pixel-Powerbanks.',
+        hero_cta_catalog: 'Flaggschiffe entdecken',
+        hero_cta_quote: 'B2B-Angebot anfragen',
+        hero_c1_tag: '01 · NEU · KI-ÜBERSETZUNG',
+        hero_c1_title: 'KI-Übersetzungshülle (Leder · 2 Ohrhörer)',
+        hero_c1_sub: '2 integrierte magnetische Ohrhörer · 165+ Sprachen Echtzeit · Kein Abo · Fernauslöser',
+        hero_c1_cta: 'Details ansehen',
+        hero_c2_tag: '02 · KI-SMART-TOUCH',
+        hero_c2_title: 'KI-Smart-Touchscreen-Hülle',
+        hero_c2_sub: '1,52" HD-Runddisplay · Magnetständer',
+        hero_c3_tag: '03 · LEUCHT-PIXEL',
+        hero_c3_title: 'Leuchtende Pixel-Hülle',
+        hero_c3_sub: 'Pixel-Screen · MagSafe · Ständer',
+        hero_c4_tag: '04 · PIXEL DIY-SERIE',
+        hero_c4_title: 'Pixel-Screen DIY-Animationen',
+        hero_c4_sub: 'iPhone 16 Pro – 18 Pro Max · App',
+        hero_c5_tag: '05 · KI-PIXEL-POWER',
+        hero_c5_title: 'KI LED-Pixel-Powerbank',
+        hero_c5_sub: '5.000 / 10.000 mAh · Kabel · UN38.3',
+        k1l_eyebrow: 'NEU FLAGGSCHIFF 01 · KI-ÜBERSETZUNGSHÜLLE MIT 2 OHRHÖRERN',
+        k1l_title: 'KI-Smart-Übersetzungshülle (Leder-Edition)',
+        k1l_sub: '4-in-1-Smart-Hardware mit zwei integrierten magnetischen Übersetzungs-Ohrhörern, KI-Sprachassistent und Ein-Tipp-Fernauslöser – veredelt mit nahtloser Federstruktur-Lederoptik und Pogo-Pin-Selbstladung. Unterstützt 165+ Sprachen lebenslang ohne Abo.',
+        k1l_badge_1: '2 Integrierte Ohrhörer',
+        k1l_badge_2: '165+ Sprachen',
+        k1l_badge_3: 'Kein Abo',
+        k1l_sku_label: 'SKU · VN-AI-K1L',
+        k1l_card_title: 'K1 Dual-Ohrhörer KI-Übersetzungshülle',
+        k1l_view_label: 'Funktionen & Farben entdecken',
+        k1l_v1: 'Übersicht',
+        k1l_v2: 'Doppel-Magnetdock',
+        k1l_v3: '3 Farben',
+        k1l_v4: '165+ Übersetzung',
+        k1l_v5: 'Fernauslöser',
+        k1l_v6: 'Obsidianschwarz',
+        k1l_v7: 'Himmelblau',
+        k1l_v8: 'Kirschblütenrosa',
         badge_flagship_15: 'NEU · Aroma 5-in-1',
         hero_card_aroma_title: 'Aroma 5-in-1 Ständer',
         hero_card_aroma_sub: 'Aroma · Kühlung · Ständer',
@@ -4546,7 +4818,7 @@
         brand_sub: 'B2B Großhandel',
         nav_pixel_case: 'Pixel-Hülle',
         nav_power_bank: 'Pixel-Powerbank',
-        nav_flagships_menu: 'Flaggschiffe (15)',
+        nav_flagships_menu: 'Flaggschiffe (16)',
         nav_classic: 'Klassiker (46)',
         nav_factory: 'Werk & Patente',
         nav_contact: 'Kontakt',
@@ -4834,6 +5106,49 @@
         p1_v3: 'Cadre & Aperçu Direct',
         p1_v4: 'Fonds d’Écran DIY',
         nav_aroma: 'Arôme 5-en-1',
+        nav_k1l: '★ Traduction IA (2 Écouteurs)',
+        add_to_shortlist: 'Ajouter à la sélection',
+        cta_whatsapp_quote: 'Devis WhatsApp',
+        zoom_btn: 'Zoom',
+        sg_vid_desc_1: 'Vidéo de démonstration',
+        hero_badge: 'Usine B2B Officielle · OEM & ODM',
+        hero_title: 'Coques Intelligentes & Énergie Interactive.',
+        hero_sub: 'Fabricant direct de coques de traduction IA à 2 écouteurs, coques tactiles intelligentes, coques LED Pixel 16×16 et batteries Pixel certifiées UN38.3.',
+        hero_cta_catalog: 'Découvrir la Gamme',
+        hero_cta_quote: 'Demander un Devis B2B',
+        hero_c1_tag: '01 · NOUVEAU · TRADUCTION IA',
+        hero_c1_title: 'Coque Traduction IA (Cuir · 2 Écouteurs)',
+        hero_c1_sub: '2 écouteurs magnétiques intégrés · 165+ langues temps réel · Sans abonnement · Déclencheur photo',
+        hero_c1_cta: 'Voir Détails',
+        hero_c2_tag: '02 · ÉCRAN TACTILE IA',
+        hero_c2_title: 'Coque Écran Tactile IA',
+        hero_c2_sub: 'Écran Rond HD 1,52" · Support Magnétique',
+        hero_c3_tag: '03 · PIXEL LUMINEUX',
+        hero_c3_title: 'Coque Pixel Lumineuse',
+        hero_c3_sub: 'Écran Pixel · MagSafe · Support Intégré',
+        hero_c4_tag: '04 · SÉRIE PIXEL DIY',
+        hero_c4_title: 'Animations Pixel Screen DIY',
+        hero_c4_sub: 'iPhone 16 Pro – 18 Pro Max · App sans fil',
+        hero_c5_tag: '05 · BATTERIE PIXEL IA',
+        hero_c5_title: 'Batterie Externe LED Pixel IA',
+        hero_c5_sub: '5 000 / 10 000 mAh · Câble Intégré · UN38.3',
+        k1l_eyebrow: 'NOUVEAU FLAGSHIP 01 · COQUE DE TRADUCTION IA À DOUBLE ÉCOUTEUR',
+        k1l_title: 'Coque de Traduction IA Intelligente (Édition Cuir)',
+        k1l_sub: 'Matériel intelligent 4-en-1 intégrant deux écouteurs magnétiques de traduction, un assistant vocal IA et un déclencheur photo à distance — finition texture cuir plume sans couture avec charge Pogo-Pin. Prend en charge 165+ langues à vie sans abonnement.',
+        k1l_badge_1: '2 Écouteurs Intégrés',
+        k1l_badge_2: '165+ Langues',
+        k1l_badge_3: 'Sans Abonnement',
+        k1l_sku_label: 'SKU · VN-AI-K1L',
+        k1l_card_title: 'Coque Traduction IA Double Écouteur K1',
+        k1l_view_label: 'Explorer les fonctions et finitions',
+        k1l_v1: 'Vue Générale',
+        k1l_v2: 'Dock Double Côté',
+        k1l_v3: '3 Finitions',
+        k1l_v4: 'Traduction 165+',
+        k1l_v5: 'Déclencheur Photo',
+        k1l_v6: 'Noir Obsidienne',
+        k1l_v7: 'Bleu Ciel',
+        k1l_v8: 'Rose Sakura',
         badge_flagship_15: 'NOUVEAU · Arôme',
         hero_card_aroma_title: 'Coque Arôme 5-en-1',
         hero_card_aroma_sub: 'Arôme · Refroidissement · Stand',
@@ -5058,6 +5373,7 @@
       sculptIdx: 0,
       p1Idx: 0,
       aromaIdx: 0,
+      k1lIdx: 0,
       category: 'all',
       query: '',
       expanded: false,
@@ -5101,7 +5417,7 @@
         if (I18N[lang] && I18N[lang][key]) el.textContent = I18N[lang][key];
       });
       
-      // Flagships (15) dropdown click toggle & auto-close
+      // Flagships (16) dropdown click toggle & auto-close
       const ddBtn = document.getElementById('flagships-menu-btn');
       const ddPanel = document.getElementById('flagships-dropdown');
       const ddWrap = document.getElementById('flagships-menu-wrap');
@@ -5161,6 +5477,8 @@
       renderP1Specs();
       renderAromaGallery();
       renderAromaSpecs();
+      renderK1lGallery();
+      renderK1lSpecs();
       renderCategoryFilters();
       renderClassicGrid();
       renderShortlistUI();
@@ -6481,6 +6799,92 @@
       });
     }
 
+
+    // --- Flagship 01 (NEW): K1 Leather-Edition AI Smart Translation Phone Case (Dual Built-In Earbuds) ---
+    const K1L_SPECS = {
+      en: [
+        ['4-in-1 Smart Form', 'Phone Case + 2× Built-In Magnetic Translation Earbuds + AI Assistant + Remote Selfie'],
+        ['Real-Time Translation', '165+ Languages · Face-to-Face, Call & Photo Translation · Lifetime AI (No Subscription)'],
+        ['Audio & Protection', 'Bluetooth 6.0 · ENC Dual-Mic Noise Reduction · IPX5 Water Resistant · Side-Sleeper Friendly'],
+        ['Battery & Charging', 'Earbuds 3.7V / 30mAh · Case 3.7V / 150–230mAh · Pogo-Pin Self-Charge · Type-C & Wireless'],
+        ['Leather Craftsmanship', 'Anti-Yellowing PC + Seamless Bionic Feather-Grain Leather Texture (3 Colors)'],
+        ['Compatibility & OEM', 'iPhone 12–18 Full Series · Dual-Side & Single-Side Dock Options · Quote on Request'],
+      ],
+      zh: [
+        ['四合一智能形态', '手机壳 + 自带 2 枚磁吸翻译耳机 + AI 语音助手 + 遥控自拍快门'],
+        ['全球同声传译', '165+ 语种面对面 / 音视频通话 / 拍照翻译 · 终身 AI 权益无月租年费'],
+        ['声学与防护', 'Bluetooth 6.0 · ENC 智能双麦降噪 · IPX5 生活级防水 · 侧睡友好微腔'],
+        ['电池与充电', '耳机 3.7V/30mAh · 机壳 3.7V/150–230mAh · 触点自充 + Type-C + 无线充'],
+        ['皮革压纹工艺', '抗黄抗老化聚碳酸酯 + 无缝仿生羽毛连续纹理（曜石黑 / 天空蓝 / 浅樱粉）'],
+        ['机型与批发定制', 'iPhone 12–18 全系列 · 可选双侧对称槽 / 单侧叠槽 · 欢迎询盘报价'],
+      ],
+      de: [
+        ['4-in-1 Smart-Form', 'Hülle + 2 integrierte magnetische Übersetzungs-Ohrhörer + KI-Assistent + Fernauslöser'],
+        ['Echtzeit-Übersetzung', '165+ Sprachen · Direkt, Anruf & Foto · Lebenslange KI-Nutzung ohne Abo'],
+        ['Audio & Schutz', 'Bluetooth 6.0 · ENC Dual-Mic Geräuschunterdrückung · IPX5 spritzwassergeschützt'],
+        ['Akku & Laden', 'Ohrhörer 3,7V/30mAh · Hülle 3,7V/150–230mAh · Pogo-Pin, Type-C & Kabellos'],
+        ['Leder-Verarbeitung', 'Vergilbungsfreies PC + nahtlose Federstruktur-Lederoptik in 3 Farben'],
+        ['Kompatibilität & OEM', 'iPhone 12–18 Serie · Dual- & Single-Dock-Optionen · Preis auf Anfrage'],
+      ],
+      fr: [
+        ['Format Smart 4-en-1', 'Coque + 2 écouteurs magnétiques de traduction intégrés + IA vocale + déclencheur selfie'],
+        ['Traduction Temps Réel', '165+ langues · Face-à-face, appels et photo · IA incluse à vie sans abonnement'],
+        ['Audio & Protection', 'Bluetooth 6.0 · Réduction de bruit double micro ENC · Résistant à l’eau IPX5'],
+        ['Batterie & Charge', 'Écouteurs 3,7V/30mAh · Coque 3,7V/150–230mAh · Pogo-Pin, Type-C & sans fil'],
+        ['Finition Cuir', 'PC anti-jaunissement + grain cuir plume continu sans couture (3 coloris)'],
+        ['Compatibilité & OEM', 'Série iPhone 12–18 · Options double ou simple dock · Prix sur demande'],
+      ],
+    };
+
+    function getK1lSrc(item) {
+      if (!item) return '';
+      return (state.lang === 'zh' && item.src_zh) ? item.src_zh : item.src;
+    }
+
+    function renderK1lSpecs() {
+      const rows = K1L_SPECS[state.lang] || K1L_SPECS.en;
+      const grid = document.getElementById('k1l-spec-grid');
+      if (!grid) return;
+      grid.innerHTML = rows.map(([label, val]) => `
+        <div class="p-3.5 rounded-xl bg-ivory-50 border border-ivory-200">
+          <p class="text-xs font-semibold uppercase tracking-wider text-gold-600 mb-1">${label}</p>
+          <p class="text-xs sm:text-[13px] font-medium text-forest-900 leading-snug">${val}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderK1lGallery() {
+      const heroImg = document.getElementById('hero-k1l-img');
+      if (heroImg && K1L_GALLERY[0]) {
+        heroImg.src = getK1lSrc(K1L_GALLERY[0]);
+      }
+      const item = K1L_GALLERY[state.k1lIdx];
+      const imgEl = document.getElementById('k1l-main-img');
+      if (!imgEl || !item) return;
+      imgEl.src = getK1lSrc(item);
+      document.getElementById('k1l-img-caption').textContent = item.caption[state.lang] || item.caption.en;
+      document.getElementById('k1l-img-counter').textContent = `${state.k1lIdx + 1} / ${K1L_GALLERY.length}`;
+      const thumbs = document.getElementById('k1l-thumbs');
+      thumbs.innerHTML = K1L_GALLERY.map((g, i) => `
+        <button type="button" data-k1l-thumb="${i}" class="h-12 sm:h-14 rounded-lg overflow-hidden border bg-forest-950 p-0.5 transition ${i === state.k1lIdx ? 'border-gold-500 ring-2 ring-gold-500/40 opacity-100' : 'border-ivory-200 opacity-65 hover:opacity-100'}">
+          <img decoding="async" loading="lazy" src="${getK1lSrc(g)}" alt="K1L Thumb ${i + 1}" class="w-full h-full object-cover rounded-md" />
+        </button>
+      `).join('');
+      thumbs.querySelectorAll('[data-k1l-thumb]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.k1lIdx = Number(btn.getAttribute('data-k1l-thumb'));
+          renderK1lGallery();
+        });
+      });
+      document.querySelectorAll('.k1l-swatch-btn').forEach(btn => {
+        const idx = Number(btn.getAttribute('data-k1l-swatch'));
+        const active = idx === state.k1lIdx;
+        btn.className = active
+          ? 'k1l-swatch-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-forest-900 bg-forest-900 text-ivory-50 text-xs font-medium transition'
+          : 'k1l-swatch-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-ivory-200 bg-ivory-50 text-forest-900 hover:border-forest-900 text-xs font-medium transition';
+      });
+    }
+
     const SMART_SPECS = {
       '185': {
         sku: 'SKU: VN-SMART-185',
@@ -7154,6 +7558,27 @@
       });
       document.getElementById('add-aroma-btn').addEventListener('click', () => {
         addShortlistItem({ code: 'VN-AROMA-5IN1', name: '5-in-1 Aromatherapy Magnetic Cooling Stand Case (Frosted Matte)', category: 'flagship' });
+      });
+
+      // Flagship 01 (NEW): K1 Leather-Edition AI Smart Translation Phone Case (Dual Built-In Earbuds)
+      document.getElementById('k1l-prev-btn').addEventListener('click', () => {
+        state.k1lIdx = (state.k1lIdx - 1 + K1L_GALLERY.length) % K1L_GALLERY.length;
+        renderK1lGallery();
+      });
+      document.getElementById('k1l-next-btn').addEventListener('click', () => {
+        state.k1lIdx = (state.k1lIdx + 1) % K1L_GALLERY.length;
+        renderK1lGallery();
+      });
+      document.getElementById('k1l-main-img').addEventListener('click', () => openLightbox(getK1lSrc(K1L_GALLERY[state.k1lIdx])));
+      document.getElementById('k1l-zoom-btn').addEventListener('click', () => openLightbox(getK1lSrc(K1L_GALLERY[state.k1lIdx])));
+      document.querySelectorAll('.k1l-swatch-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.k1lIdx = Number(btn.getAttribute('data-k1l-swatch'));
+          renderK1lGallery();
+        });
+      });
+      document.getElementById('add-k1l-btn').addEventListener('click', () => {
+        addShortlistItem({ code: 'VN-AI-K1L', name: 'AI Smart Translation Phone Case with Dual Built-In Earbuds (Leather Edition)', category: 'flagship' });
       });
 
       // Pixel studio presets
