@@ -48,10 +48,27 @@
     html { scroll-behavior: smooth; }
     body { background-color: #FAF9F6; color: #34435A; overflow-x: hidden; }
     .font-editorial { font-family: 'Playfair Display', Georgia, serif; }
+    #pixel-grid {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+    }
     .pixel-cell {
       aspect-ratio: 1 / 1;
+      width: 100%;
+      height: auto;
+      min-width: 0 !important;
+      min-height: 0 !important;
+      padding: 0 !important;
+      margin: 0 !important;
       border-radius: 2px;
       transition: transform 0.08s ease, background-color 0.12s ease;
+    }
+    .shell-btn {
+      min-width: 24px !important;
+      min-height: 24px !important;
+      width: 24px;
+      height: 24px;
+      padding: 0 !important;
     }
     .pixel-cell:hover { transform: scale(1.12); z-index: 2; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -396,11 +413,11 @@
       min-width: 44px;
     }
     @media (pointer: coarse) {
-      button,
+      button:not(.pixel-cell):not(.shell-btn):not(.color-btn):not([data-color]),
       nav a,
       .mobile-nav-link,
       .flagship-dd-link,
-      [role="button"] {
+      [role="button"]:not(.pixel-cell) {
         min-height: 44px;
         min-width: 44px;
       }
